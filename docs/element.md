@@ -5,7 +5,7 @@
 Every option of `renderJersey` is an attribute. The drawing is in an open shadow root.
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/senshu-jerseys@0/dist/element-define.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/senshu-jerseys@1/dist/element-define.js"></script>
 
 <senshu-jersey cut="hockey" colors="#af1e2d,#ffffff,#192168" number="9" name="Beaumont" turnable autoplay speed="30"></senshu-jersey>
 ```

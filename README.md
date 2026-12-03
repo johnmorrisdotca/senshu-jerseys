@@ -189,7 +189,7 @@ Needs Node 22 or later on a server; in a browser, any current one.
 ### In a page
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/senshu-jerseys@0/dist/element-define.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/senshu-jerseys@1/dist/element-define.js"></script>
 
 <senshu-jersey cut="soccer" colors="#c8102e,#ffffff" pattern="stripes" number="10" name="Gray" view="both"></senshu-jersey>
 ```

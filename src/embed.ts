@@ -71,7 +71,7 @@ export const SITE = "https://johnmorrisdotca.github.io/senshu-jerseys/";
  * console.log(CDN);
  * ```
  */
-export const CDN = "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/senshu-jerseys@0";
+export const CDN = "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/senshu-jerseys@1";
 
 const attr = (k: string, v: string): string => `${k}="${esc(v)}"`;
 
