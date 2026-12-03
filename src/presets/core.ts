@@ -4,7 +4,7 @@ import type { CutId } from "../cuts.ts";
 import { bandsOf, type JerseyOptions } from "../options.ts";
 
 /**
- * One preset, decoded. `id` is `league:team-years-way` (`nhl:montreal-1950s-home`).
+ * One preset, decoded. `id` is `league:team-years-way` (`nhl:montreal-1909-1910-home`).
  *
  * @example
  * ```ts
@@ -55,8 +55,8 @@ export interface PresetRevision {
  * ```ts
  * import type { RevisionsFile } from "@johnmorrisdotca/senshu-jerseys/presets";
  *
- * const file: RevisionsFile = { version: "1.0.0", presets: { "nhl:montreal-1950s-home": { revision: 1, revisedIn: "1.0.0", history: [{ revision: 1, version: "1.0.0", hash: "735b69e81d003ad8" }] } } };
- * console.log(file.presets["nhl:montreal-1950s-home"]?.revision);
+ * const file: RevisionsFile = { version: "1.0.0", presets: { "nhl:montreal-1909-1910-home": { revision: 1, revisedIn: "1.0.0", history: [{ revision: 1, version: "1.0.0", hash: "735b69e81d003ad8" }] } } };
+ * console.log(file.presets["nhl:montreal-1909-1910-home"]?.revision);
  * ```
  */
 export interface RevisionsFile {

@@ -2,10 +2,30 @@
 title: Upgrading
 section: upgrading
 order: 12
-description: "What changed between versions and what to do about it. The package is 0.x: read this before a minor version."
+description: "What changed between versions and what to do about it, and how the package is versioned from 1.0.0."
 ---
 
-The package is at 0.x, so a minor version (0.37 to 0.38) may change behaviour. Each release's notes are in the [changelog](../../CHANGELOG.md); this page lists what needs your action.
+From 1.0.0 the package follows semantic versioning (see [To 1.0](#to-10-versions-and-ids) below). Before it, at 0.x, a minor version (0.37 to 0.38) could change behaviour. Each release's notes are in the [changelog](../../CHANGELOG.md); this page lists what needs your action.
+
+## To 1.0: versions and ids
+
+Nothing you have breaks. From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+
+- Patch (1.0.1): fixes that do not change any drawing.
+- Minor (1.1.0): new presets and options, and presets redrawn. A redrawn preset is always named in the changelog.
+- Major (2.0.0): removing a preset id or an export, or a breaking change to the API.
+
+A preset id is a promise: it is never removed, and never renamed so that it stops working. If a preset is renamed, the old id finds the same preset in `presetOf`, `presetOptions` and the element's `preset`, and `RENAMED_IDS` in `/presets` lists it. None is renamed yet.
+
+```ts
+import { RENAMED_IDS } from "@johnmorrisdotca/senshu-jerseys/presets";
+
+console.log(Object.keys(RENAMED_IDS).length);
+```
+
+A preset has no stored drawing: it is drawn from its options. So each preset has a reference drawing, and a `revision` that goes up each time that drawing changes. `@johnmorrisdotca/senshu-jerseys/revisions.json` lists, for every preset, its `revision`, `revisedIn` (the version where it first shipped) and every revision before it. A change to a cut changes every preset on it, so each of them takes a new revision.
+
+To keep a jersey looking exactly as it does now, pin one exact version of the package, not a range or `@1`. Old versions stay on npm and on the CDN, and the package does not carry old drawings.
 
 ## To 0.37: speed buttons
 

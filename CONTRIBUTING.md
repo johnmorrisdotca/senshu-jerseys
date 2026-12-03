@@ -57,10 +57,26 @@ pnpm test:usage     # every way to use the package (CDN, ESM, Vite, webpack, Rea
 pnpm docs:check     # the doc comments, the guides and their examples
 pnpm docs:site      # the documentation site into site/docs (after pnpm site)
 pnpm presets:doc    # rewrite docs/presets.md from the built package
+pnpm revisions      # after pnpm build: keep the revision ledger (scripts/revisions.json) from the presets' reference drawings
+pnpm revisions --release   # at a release only: as pnpm revisions, and stamps the revisions marked next with package.json's new version
 pnpm screenshots    # the README's pictures, into docs/images
 pnpm sheets         # contact sheets of every cut, pattern, cap, helmet and banner
 pnpm dev            # the demo on http://127.0.0.1:7300/
 ```
+
+## Versions, revisions and ids
+
+From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+
+- **Patch**: fixes that do not change any drawing.
+- **Minor**: new presets and options, and presets redrawn (always listed in `CHANGELOG.md` and in `revisions.json`).
+- **Major**: removing a preset id or an export, or a breaking change to the API.
+
+Anyone who needs a frozen look pins an exact version. Old versions stay on npm and on the CDN, and old drawings are not kept inside the package.
+
+- **A preset id is permanent.** Never remove one, and never change a row's team key, years or way in a way that changes its id (`league:team-years-way`). To rename a preset, change its id and add the old id to `RENAMED_IDS` in `src/presets/renamed.ts` (old id, then new id). `presetOf`, `presetOptions` and the element's `preset` then give the preset it became, and `test/renamed.test.ts` shows what is held. The revisions move to the new id. `pnpm revisions` refuses a released id that is neither a preset nor in that map.
+- **Revisions are counted, not typed.** A preset has no stored drawing, so `pnpm revisions` draws each preset's reference drawing (`renderJersey` of its options, front view) from the built package and fingerprints it: the first 16 digits of the SHA-256 of the text. The drawing carries no version and its default id comes from its options, so a release that changes only the version changes no fingerprint. `scripts/revisions.json` is the ledger: for each id, a list of `{ revision, version, hash }`. When a fingerprint changes, `pnpm revisions` adds a revision marked `next`, and a drawing changed again before the release is still the one revision. Run `pnpm build` first, commit the ledger with the change, never edit it by hand, and list the redrawn presets, or the cut whose drawing moved, in the changelog. A change that leaves the reference drawing as it was (a doc, a word, the turn) changes no revision.
+- **At a release**, after the version is bumped and *Unreleased* is moved in `CHANGELOG.md`, run `pnpm build` and `pnpm revisions --release`: it stamps each revision marked `next` with the new version, and a test fails until it is done. `pnpm build` writes the ledger into the package as `revisions.json`, with each preset's current revision, the version it first shipped in, and its history.
 
 ## A release that adds something to look at
 

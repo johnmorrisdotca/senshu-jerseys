@@ -537,6 +537,30 @@ console.log(embedCode(options, "iframe").includes("embed.html?cut=rugby")); // t
 
 The `cloth` and `flat` styles carry their own colours. The `line` style is drawn in `currentColor`, so it takes the text colour of the page and follows light and dark mode. The custom element's drawing sits in an open shadow root with a `part="box"`.
 
+## Versions
+
+From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+
+| Version | What changes in it |
+| --- | --- |
+| Patch (1.0.**1**) | Fixes that do not change any drawing. |
+| Minor (1.**1**.0) | New presets and options, and presets redrawn. A redrawn preset is always named in the [changelog](./CHANGELOG.md) and its `revision` goes up in `revisions.json`. |
+| Major (**2**.0.0) | Removing a preset id or an export, or a breaking change to the API. |
+
+A preset id is a promise: it is never removed, and never renamed so that it stops working. If a preset is renamed, the old id finds the same preset in `presetOf`, `presetOptions` and the element's `preset`, and `RENAMED_IDS` (in `/presets`) lists it.
+
+A jersey is drawn from its options, and a preset is a name for a set of them, so a preset has no stored drawing. Its reference drawing is `renderJersey` of its options, front view, and its `revision` (1, 2, 3 and on) goes up when that drawing changes. `@johnmorrisdotca/senshu-jerseys/revisions.json` holds each preset's current `revision`, `revisedIn` (the version where it first shipped) and every revision before it. A change to a cut moves the drawing of every preset on it, so each of them takes a new revision.
+
+```ts no-run
+import type { RevisionsFile } from "@johnmorrisdotca/senshu-jerseys/presets";
+
+const address = "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/senshu-jerseys@1/dist/revisions.json";
+const file: RevisionsFile = await (await fetch(address)).json();
+console.log(file.presets["nhl:montreal-1909-1910-home"]?.revision);
+```
+
+If your pages need a jersey to look exactly as it does today, pin an exact version (`"@johnmorrisdotca/senshu-jerseys": "1.0.0"`, or `senshu-jerseys@1.0.0` in a CDN address) rather than a range or `@1`. Old versions stay on npm and on the CDN. The package does not keep old drawings inside itself.
+
 ## Limits
 
 Every limit here is held by a test.
