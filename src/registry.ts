@@ -1,6 +1,7 @@
 // The presets a page has loaded, by id: `usePresets(NHL)` once, then `preset: "nhl:montreal-1950s-home"` anywhere, and `preset="..."` on the element.
 import type { JerseyOptions } from "./options.ts";
 import type { Preset } from "./presets/core.ts";
+import { currentId } from "./presets/renamed.ts";
 
 const table = new Map<string, Preset>();
 
@@ -36,7 +37,7 @@ export function usePresets(list: readonly Preset[]): void {
  * console.log(first ? presetOf(first.id)?.team : undefined, presetOf("none"));
  * ```
  */
-export const presetOf = (id: string): Preset | undefined => table.get(id);
+export const presetOf = (id: string): Preset | undefined => table.get(currentId(id));
 
 /**
  * The options of a loaded preset, or `undefined`.
@@ -53,7 +54,7 @@ export const presetOf = (id: string): Preset | undefined => table.get(id);
  * console.log(first ? presetOptions(first.id)?.cut : undefined);
  * ```
  */
-export const presetOptions = (id: string): JerseyOptions | undefined => table.get(id)?.options;
+export const presetOptions = (id: string): JerseyOptions | undefined => table.get(currentId(id))?.options;
 
 /**
  * Every loaded preset.

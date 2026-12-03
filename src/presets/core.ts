@@ -28,6 +28,44 @@ export interface Preset {
 }
 
 /**
+ * One drawing of a preset, as `revisions.json` lists it.
+ *
+ * @example
+ * ```ts
+ * import type { PresetRevision } from "@johnmorrisdotca/senshu-jerseys/presets";
+ *
+ * const first: PresetRevision = { revision: 1, version: "1.0.0", hash: "735b69e81d003ad8" };
+ * console.log(first.version);
+ * ```
+ */
+export interface PresetRevision {
+  /** 1 for the first drawing, then 2, 3 and on. */
+  revision: number;
+  /** The package version this drawing first shipped in. */
+  version: string;
+  /** A fingerprint of the preset's reference drawing (the first 16 hex digits of the SHA-256 of `renderJersey` of its options): it changes when the drawing does, and for nothing else. */
+  hash: string;
+}
+
+/**
+ * The file `@johnmorrisdotca/senshu-jerseys/revisions.json`: for every preset, the revision it is at now, the version that revision first shipped in, and every revision it has had. A release that
+ * redraws a preset adds a revision, and the changelog names it.
+ *
+ * @example
+ * ```ts
+ * import type { RevisionsFile } from "@johnmorrisdotca/senshu-jerseys/presets";
+ *
+ * const file: RevisionsFile = { version: "1.0.0", presets: { "nhl:montreal-1950s-home": { revision: 1, revisedIn: "1.0.0", history: [{ revision: 1, version: "1.0.0", hash: "735b69e81d003ad8" }] } } };
+ * console.log(file.presets["nhl:montreal-1950s-home"]?.revision);
+ * ```
+ */
+export interface RevisionsFile {
+  /** The package version the file belongs to. */
+  version: string;
+  presets: Record<string, { revision: number; revisedIn: string; history: PresetRevision[] }>;
+}
+
+/**
  * `[team key, years, way, spec]`: the spec is described in `docs/presets.md`.
  *
  * @example

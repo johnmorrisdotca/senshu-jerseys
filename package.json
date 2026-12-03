@@ -78,6 +78,7 @@
       "import": "./dist/presets-entry.js",
       "default": "./dist/presets-entry.js"
     },
+    "./revisions.json": "./dist/revisions.json",
     "./presets/*": {
       "types": "./dist/presets/*.d.ts",
       "import": "./dist/presets/*.js",
@@ -95,7 +96,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && node scripts/write-revisions.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.check.json",
     "test": "node --test test/*.test.ts",
@@ -105,6 +106,7 @@
     "prepublishOnly": "pnpm check",
     "family:readme": "node scripts/family-readme.mjs",
     "dev": "pnpm build && node scripts/dev.mjs",
+    "revisions": "node scripts/make-revisions.mjs",
     "presets:doc": "pnpm build && node scripts/make-presets-doc.mjs",
     "site": "pnpm build && node scripts/site.mjs",
     "test:demo": "pnpm site && node scripts/docs-site.mjs build && playwright test",

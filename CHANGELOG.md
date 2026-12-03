@@ -6,6 +6,9 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- **A revision for each preset.** A preset has no stored drawing, it is drawn from its options, so `pnpm revisions` counts a revision from a fingerprint of its reference drawing (`renderJersey` of its options, front view), kept in `scripts/revisions.json`: a redrawn preset takes the next revision, and nothing else changes one. Every preset starts at revision 1.
+- **`revisions.json`.** The package ships `@johnmorrisdotca/senshu-jerseys/revisions.json`: for every preset its current revision, the version that revision first shipped in, and its history. `PresetRevision` and `RevisionsFile` in `/presets` type it.
+- **Ids that never go.** A preset id is never removed or renamed so that it stops working. A renamed preset keeps its old id: `presetOf`, `presetOptions` and the element's `preset` give the preset it became, and `RENAMED_IDS` in `/presets` lists them. No preset is renamed yet, so the list is empty. `pnpm revisions` stops if a released id is neither a preset nor renamed.
 - **Test only**: the gift box's e2e test loads the judogi page four times in software WebGL, so on a slow WebKit runner it ran past its 30 s and failed at a `page.goto`; it is marked slow like the demo's other heavy tests (it failed at 0.4 CPU every time before, passes after).
 
 ## [0.38.0] - 2026-11-04

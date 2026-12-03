@@ -81,6 +81,7 @@ const frame = localTurn.jerseyFrame({ cut: "soccer", number: 10, yaw: 140 });
 // 4. Every entry in `exports`, by ESM; a wildcard entry once for each module in its folder.
 const entries = [];
 for (const key of Object.keys(pkg.exports)) {
+  if (key.endsWith(".json")) continue;
   if (!key.includes("*")) {
     entries.push(key === "." ? pkg.name : `${pkg.name}/${key.slice(2)}`);
     continue;
@@ -92,6 +93,7 @@ for (const key of Object.keys(pkg.exports)) {
 writeFileSync(
   join(project, "esm.mjs"),
   `${entries.map((entry, i) => `import * as m${i} from ${JSON.stringify(entry)};`).join("\n")}
+import revisions from ${JSON.stringify(`${pkg.name}/revisions.json`)} with { type: "json" };
 const all = [${entries.map((_, i) => `m${i}`).join(", ")}];
 const names = ${JSON.stringify(entries)};
 all.forEach((m, i) => { if (Object.keys(m).length === 0 && !names[i].endsWith("/define")) throw new Error(names[i] + " exports nothing"); });
@@ -102,6 +104,13 @@ if (VERSION !== ${JSON.stringify(pkg.version)}) throw new Error("VERSION is " + 
 const byName = Object.fromEntries(names.map((name, i) => [name, all[i]]));
 if (byName[${JSON.stringify(`${pkg.name}/turn`)}].jerseyFrame({ cut: "soccer", number: 10, yaw: 140 }) !== ${JSON.stringify(frame)}) throw new Error("the installed package turned the jersey another way");
 if (typeof byName[${JSON.stringify(`${pkg.name}/element`)}].SenshuJersey !== "function") throw new Error("the element's class is missing");
+const { PRESETS, RENAMED_IDS } = byName[${JSON.stringify(`${pkg.name}/presets`)}];
+if (revisions.version !== ${JSON.stringify(pkg.version)} || Object.keys(revisions.presets).length !== PRESETS.length) throw new Error("revisions.json is wrong");
+for (const preset of PRESETS) {
+  const one = revisions.presets[preset.id];
+  if (one === undefined || one.revision !== one.history.at(-1).revision || one.revisedIn !== one.history.at(-1).version) throw new Error("revisions.json does not hold " + preset.id);
+}
+if (typeof RENAMED_IDS !== "object" || Object.keys(RENAMED_IDS).some((old) => revisions.presets[RENAMED_IDS[old]] === undefined)) throw new Error("the renamed ids are wrong");
 console.log(names.length + " entries");
 `,
 );
