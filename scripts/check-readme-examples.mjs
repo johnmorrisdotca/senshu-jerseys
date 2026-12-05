@@ -16,7 +16,10 @@ rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 
 const pages = [["README.md", readFileSync(join(root, "README.md"), "utf8")]];
-for (const name of readdirSync(join(root, "docs")).filter((n) => n.endsWith(".md"))) pages.push([`docs/${name}`, readFileSync(join(root, "docs", name), "utf8")]);
+for (const name of readdirSync(join(root, "docs"), { recursive: true }).filter((n) => n.endsWith(".md")).sort()) {
+  const file = join("docs", name);
+  pages.push([file, readFileSync(join(root, file), "utf8")]);
+}
 
 let failed = 0;
 let ran = 0;

@@ -622,7 +622,7 @@ Made for [itsutsu.com](https://itsutsu.com) and the sports pages of its sister s
 
 ### Used by
 
-Nothing yet: it is not published. Kyogijo Stadiums can plug it in to draw the players on a field, the way it plugs in Dougu Sports.
+Senshu Jerseys is available on [npm](https://www.npmjs.com/package/@johnmorrisdotca/senshu-jerseys). Kyogijo Stadiums can use it to draw the players on a field.
 
 ### The family
 

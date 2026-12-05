@@ -47,4 +47,4 @@ The query is the element's attributes. Colours may leave out the `#`.
 
 ## Size and colours
 
-The page has a transparent background and draws in dark or light ink to suit the reader's colour scheme, so it sits on any page. Give the frame the shape of the picture: `width="420" height="232"` suits a jersey seen from the front. A frame that is too small scales the drawing down to fit.
+The page has a transparent background and draws in dark or light ink to suit the reader's colour scheme. The example uses `width="420" height="232"` for a hockey sweater shown front and back. For one view of that sweater, use `width="200" height="232"`. Cuts with wider sleeves need more room. `embedCode` calculates the aspect ratio for the cut and view.
