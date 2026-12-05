@@ -13,6 +13,8 @@ All notable changes to this project are written here. The format follows
 - Preserved chest badge SVG artwork containing delimiters in HTML and iframe embeds and fixed links in the cuffs and text guide.
 - Made changes to `autoplay`, `speed` and `yaw` apply to an already turnable `<senshu-jersey>`.
 - Redrew `nhl:blues-2025-home` from the club's 2025 uniform references and added `nhl:blues-2025-away`.
+- Added belt grade data and drawings for Aikikai Hombu Dojo aikido, DJJV Ju-Jutsu and FIKM civilian Krav Maga, each from the governing body's own text. Documented ABCAP capoeira cords in the martial arts belt guide.
+- Updated the English and Japanese CDN guides to describe versioning from 1.0.0.
 
 ## [1.1.0] - 2026-12-06
 

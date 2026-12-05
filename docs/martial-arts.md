@@ -1,6 +1,6 @@
 # Martial arts belts
 
-The belt systems the package knows, as data (`BELT_SYSTEMS` in `src/beltSystems.ts`) and as this page, which is written from it by `node scripts/make-martial-arts-doc.mjs`. Each system lists its grades, what the belt looks like in a plain declarative form (a body of one or two colours, a stripe along it, a block at one end with bars across it, tags), the usual width and the ends' hang, and the pages it was read from with the day. **Sourced** means a governing body's own text was read; **lead** means a retailer's chart or a picture only, to be confirmed before it is drawn. Pictures of each belt are not here yet: they are made once the belt drawing takes these fields.
+The package exposes its belt systems through the BELT_SYSTEMS export. This generated page lists each system’s grades, belt colours and marks, dimensions, and dated sources. **Sourced** means a governing body’s own text was read. **Partly** indicates that some details still come from leads. **Lead** means the system needs confirmation. The belt sheets show the package’s drawings.
 
 ```js
 import { BELT_SYSTEMS, beltSystem } from "@johnmorrisdotca/senshu-jerseys";
@@ -281,8 +281,94 @@ Status: lead. Worn at the waist; width 4 to 5 cm (usually 4.5); ends hang 20 to 
 Notes:
 
 - The chart in the references shows aikido and ju-jutsu on the six-kyu colours (white, yellow, orange, green, blue, brown) with black for dan, ju-jutsu's 6th to 8th dan red and white, 9th and 10th red; capoeira's cordas (white, yellow, orange, blue, green, purple, brown, black) and krav maga's levels (white, yellow, orange, green, blue, brown, black).
-- Nothing here is read from a governing body: aikido's main bodies use white and black only with a hakama, and a cord belt (capoeira) is a different object. Not drawn until sourced.
+- These chart entries are leads. See the separately sourced systems for the named organisations' colours.
 
 Sources:
 
 - [John's reference: 'Martial arts belt ranks' chart (picture, Dropbox belt-stripes)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-martial-arts-belt-ranks-by-art.png), read 2026-10-27 (lead): Aikido, BJJ, capoeira, ju-jutsu, ITF taekwondo, shotokan karate, krav maga and judo belt orders as an infographic; a lead, unsourced.
+
+## Aikido: Aikikai Hombu Dojo
+
+![Every grade of Aikido: Aikikai Hombu Dojo, drawn from its data](images/belts/aikido-aikikai.webp)
+
+Status: sourced. Worn at the waist; width 4 to 5 cm (usually 4.5); ends hang 20 to 30 cm from the knot (usually 25).
+
+| Grade | Colours | Marks | Ages |
+|---|---|---|---|
+| 5th kyu | white | plain |  |
+| 4th kyu | white | plain |  |
+| 3rd kyu | white | plain |  |
+| 2nd kyu | white | plain |  |
+| 1st kyu | white | plain |  |
+| 1st to 8th dan | black | plain |  |
+
+Notes:
+
+- The colours follow Aikikai guidance for adults. Local dojos and children's classes may use their own colour progressions.
+- The width and hang are drawing defaults.
+
+Sources:
+
+- [Aikikai Hombu Dojo, Examination Guidelines](https://aikikai.or.jp/eng/hombudojo/grading/), read 2026-12-06 (primary): The Hombu Dojo examination schedule starts at 5th kyu and proceeds through 1st kyu to dan.
+- [Aikikai, International Regulations, Article 6](https://aikikai.or.jp/images/image_from_db/138/International%2BRegulations.pdf#page=3), read 2026-12-06 (primary): The Aikikai awards dan grades from 1st through 8th.
+- [Aikikai Hombu Dojo, Regular Class](https://aikikai.or.jp/eng/hombudojo/classes/), read 2026-12-06 (primary): The dojo describes a dan holder as a black belt holder.
+- [Aikikai, 62nd All Japan Aikido Embukai programme](https://aikikai.or.jp/pdf/2025/shinkoe.pdf#page=17), read 2026-12-06 (primary): The adult event dress instructions specify white belts for participants below dan. Children and students through high school are exempted.
+
+## Ju-Jutsu: DJJV full grades
+
+![Every grade of Ju-Jutsu: DJJV full grades, drawn from its data](images/belts/ju-jutsu-djjv.webp)
+
+Status: sourced. Worn at the waist; width 4 to 5 cm (usually 4.5); ends hang 20 to 30 cm from the knot (usually 25).
+
+| Grade | Colours | Marks | Ages |
+|---|---|---|---|
+| 6th kyu | white | plain |  |
+| 5th kyu | yellow | plain |  |
+| 4th kyu | orange | plain |  |
+| 3rd kyu | green | plain |  |
+| 2nd kyu | blue | plain |  |
+| 1st kyu | brown | plain |  |
+| 1st to 5th dan | black | plain |  |
+| 6th to 8th dan | red and white (alternating panels) | plain. Black and red-and-black belts are also allowed. |  |
+| 9th and 10th dan | red | plain |  |
+
+Notes:
+
+- These are the full grades in the 2021 examination regulations. The regulations also specify intermediate grades for children.
+- The dan belts are shown without their optional end stripes.
+
+Sources:
+
+- [Deutscher Ju-Jutsu Verband, Examination Regulations (2021), B1 §1](https://www.djjv.de/fileadmin/DJJV_Dateistruktur/Downloads/BS-Pruefungswesen/Pruefungsordnung_DJJV_2021.pdf#page=11), read 2026-12-06 (primary): Full kyu colours and dan colours in Ju-Jutsu, with optional end stripes for dan grades.
+- [Deutscher Ju-Jutsu Verband, Kinderpass guide](https://www.djjv.de/fileadmin/DJJV_Dateistruktur/Downloads/Jugend/Einsteigertraining/kinderpass-info_2020.pdf#page=3), read 2026-12-06 (primary): The federation's introductory guide gives a belt width of 4 to 5 cm and ends of 20 to 30 cm after tying.
+
+## Krav Maga: FIKM civilian belts
+
+![Every grade of Krav Maga: FIKM civilian belts, drawn from its data](images/belts/krav-maga-fikm.webp)
+
+Status: sourced. Worn at the waist; width 4 to 5 cm (usually 4.5); ends hang 20 to 30 cm from the knot (usually 25).
+
+| Grade | Colours | Marks | Ages |
+|---|---|---|---|
+| White | white | plain |  |
+| Yellow | yellow | plain |  |
+| Orange | orange | plain |  |
+| Green | green | plain |  |
+| Blue | blue | plain |  |
+| Brown | brown | plain |  |
+| Black | black | plain |  |
+
+Notes:
+
+- The order follows the civilian programme of the Federação Internacional de Krav Magá. The drawings show belt colours without the federation's marks.
+- The width and hang are drawing defaults.
+
+Sources:
+
+- [Federação Internacional de Krav Magá, Faixas](https://kravmaga.org.br/krav-maga/faixas), read 2026-12-06 (primary): The federation lists seven colours for its civilian belts, from white to black.
+
+## Capoeira: ABCAP adult cords
+
+The Associação Brasileira de Capoeiristas uses cords for its adult grades. Its progression starts with unbleached cord, then unbleached and green, green, green and grey, green and yellow, unbleached and yellow, yellow, yellow and grey, unbleached and blue, blue and grey, blue and yellow, blue, white and grey, and white and green. This cord system is documented here separately from the fabric belt data and drawings.
+
+- [ABCAP, Sistema de Graduação](https://www.abcap.com.br/sistema-graduacao-capoeira), read 2026-12-06 (primary).

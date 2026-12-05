@@ -203,6 +203,13 @@ export const BELT_SOURCES: Record<string, BeltSource> = {
   itfApp2: { id: "itfApp2", title: "ITF Umpire Rules, Appendix 2, Approved Clothing (in force January 1st, 2015)", url: "https://itftkd.sport/wp-content/uploads/2014/10/2015-Appendix-2-ITF-Approved-Clothing-Jan-20.pdf", read: "2026-10-30", kind: "primary", note: "Junior (under 18) and senior black belts: of sufficient length to wrap only one time around the waist; at most 5 cm wide; the degree in gold coloured Roman numerals positioned transversally across one end; the junior belt with a 1 cm white stripe lengthwise down the centre of one face; a name and the federation's name optional, in gold." },
   wtIdent: { id: "wtIdent", title: "World Taekwondo, 2022 Guidelines of Identifications", url: "https://www.worldtaekwondo.org/att_file_up/partners_suppliers/2022/2022_WT_Guidelines_of_Identifications.pdf", read: "2026-10-30", kind: "primary", note: "Poomsae uniforms: a Black and Red (Poom Belt) for cadets and juniors, a Black (Dan Belt) for the older divisions; the maker's identification at the end of the belt within 6 cm2; nothing on how a belt is tied or how long its ends are." },
   chartArts: { id: "chartArts", title: "John's reference: 'Martial arts belt ranks' chart (picture, Dropbox belt-stripes)", url: "dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-martial-arts-belt-ranks-by-art.png", read: READ, kind: "lead", note: "Aikido, BJJ, capoeira, ju-jutsu, ITF taekwondo, shotokan karate, krav maga and judo belt orders as an infographic; a lead, unsourced." },
+  aikikaiExams: { id: "aikikaiExams", title: "Aikikai Hombu Dojo, Examination Guidelines", url: "https://aikikai.or.jp/eng/hombudojo/grading/", read: "2026-12-06", kind: "primary", note: "The Hombu Dojo examination schedule starts at 5th kyu and proceeds through 1st kyu to dan." },
+  aikikaiDan: { id: "aikikaiDan", title: "Aikikai, International Regulations, Article 6", url: "https://aikikai.or.jp/images/image_from_db/138/International%2BRegulations.pdf#page=3", read: "2026-12-06", kind: "primary", note: "The Aikikai awards dan grades from 1st through 8th." },
+  aikikaiBlack: { id: "aikikaiBlack", title: "Aikikai Hombu Dojo, Regular Class", url: "https://aikikai.or.jp/eng/hombudojo/classes/", read: "2026-12-06", kind: "primary", note: "The dojo describes a dan holder as a black belt holder." },
+  aikikaiWhite: { id: "aikikaiWhite", title: "Aikikai, 62nd All Japan Aikido Embukai programme", url: "https://aikikai.or.jp/pdf/2025/shinkoe.pdf#page=17", read: "2026-12-06", kind: "primary", note: "The adult event dress instructions specify white belts for participants below dan. Children and students through high school are exempted." },
+  djjvGrades: { id: "djjvGrades", title: "Deutscher Ju-Jutsu Verband, Examination Regulations (2021), B1 §1", url: "https://www.djjv.de/fileadmin/DJJV_Dateistruktur/Downloads/BS-Pruefungswesen/Pruefungsordnung_DJJV_2021.pdf#page=11", read: "2026-12-06", kind: "primary", note: "Full kyu colours and dan colours in Ju-Jutsu, with optional end stripes for dan grades." },
+  djjvBelt: { id: "djjvBelt", title: "Deutscher Ju-Jutsu Verband, Kinderpass guide", url: "https://www.djjv.de/fileadmin/DJJV_Dateistruktur/Downloads/Jugend/Einsteigertraining/kinderpass-info_2020.pdf#page=3", read: "2026-12-06", kind: "primary", note: "The federation's introductory guide gives a belt width of 4 to 5 cm and ends of 20 to 30 cm after tying." },
+  fikColours: { id: "fikColours", title: "Federação Internacional de Krav Magá, Faixas", url: "https://kravmaga.org.br/krav-maga/faixas", read: "2026-12-06", kind: "primary", note: "The federation lists seven colours for its civilian belts, from white to black." },
   chartKarate: { id: "chartKarate", title: "John's reference: karate belt ranking (picture, social media)", url: "dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-karate-kyu-dan-bars.png", read: READ, kind: "lead", note: "Nine kyu from white to brown (brown with 1 to 3 bars), dan belts black with 1 to 7 bars across one end; a lead, unsourced." },
   chartDegrees: { id: "chartDegrees", title: "John's references: black belt with tip bars (pictures)", url: "dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-black-tip-red-bars-degrees.png", read: READ, kind: "lead", note: "Black belts sold with red or white bars across them (martial-arts supplier); a lead." },
 };
@@ -269,7 +276,7 @@ const ITF: [string, string, number, BeltColour, BeltColour | undefined][] = [
 const itfGrades: BeltGrade[] = ITF.map(([id, name, n, body, tip]) => g(`gup-${id}`, `${name} (${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"} gup)`, n, "kyu", [body], tip === undefined ? {} : { tags: { colour: tip, count: 1, form: "tip" } }));
 itfGrades.push(g("dan-1", "Black (1st to 9th degree)", 1, "dan", ["black"], { note: "Black for 1st to 9th degree; the degree in gold Roman numerals across one end, the belt once round the waist and at most 5 cm wide (ITF Umpire Rules, Appendix 2); under 18, a junior black belt with a 1 cm white stripe down the middle of one face. Drawn with the `numeral` of beltStyle (the `itf-*` presets)." }));
 
-const leadKyu = (rows: [string, number, BeltColour][], kind: BeltGrade["rankKind"] = "kyu"): BeltGrade[] => rows.map(([name, n, c]) => g(`${kind}-${n}`, name, n, kind, [c]));
+const kyuGrades = (rows: [string, number, BeltColour][]): BeltGrade[] => rows.map(([name, n, c]) => g(`kyu-${n}`, name, n, "kyu", [c]));
 
 /**
  * The belt systems of the martial arts the package draws, with their grades.
@@ -383,7 +390,7 @@ export const BELT_SYSTEMS: BeltSystem[] = [
     ends: { hangCm: cm(20, 45, 30), widthCm: cm(4, 5, 4.5), worn: "waist" },
     customary: [{ text: "空手道", script: "kanji", font: "kaisho", meaning: "karate-do, 'the way of the empty hand'", basis: "lead" }],
     grades: [
-      ...leadKyu([["9th kyu", 9, "white"], ["8th kyu", 8, "yellow"], ["7th kyu", 7, "orange"], ["6th kyu", 6, "green"], ["5th kyu", 5, "blue"], ["4th kyu", 4, "purple"], ["3rd kyu", 3, "brown"], ["2nd kyu", 2, "brown"], ["1st kyu", 1, "brown"]]),
+      ...kyuGrades([["9th kyu", 9, "white"], ["8th kyu", 8, "yellow"], ["7th kyu", 7, "orange"], ["6th kyu", 6, "green"], ["5th kyu", 5, "blue"], ["4th kyu", 4, "purple"], ["3rd kyu", 3, "brown"], ["2nd kyu", 2, "brown"], ["1st kyu", 1, "brown"]]),
       ...[1, 2, 3, 4, 5, 6, 7].map((n) => g(`dan-${n}`, `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"} dan`, n, "dan", ["black"], { tip: { colour: "black", lengthCm: 8, fromEndCm: 1, bars: { colour: "gold", max: n, widthCm: 0.5 } } })),
     ],
     sources: ["chartKarate", "chartArts", "jka"],
@@ -400,13 +407,64 @@ export const BELT_SYSTEMS: BeltSystem[] = [
     ends: { hangCm: cm(20, 30, 25), widthCm: cm(4, 5, 4.5), worn: "waist" },
     customary: [],
     grades: [
-      ...leadKyu([["6th kyu", 6, "white"], ["5th kyu", 5, "yellow"], ["4th kyu", 4, "orange"], ["3rd kyu", 3, "green"], ["2nd kyu", 2, "blue"], ["1st kyu", 1, "brown"]]),
+      ...kyuGrades([["6th kyu", 6, "white"], ["5th kyu", 5, "yellow"], ["4th kyu", 4, "orange"], ["3rd kyu", 3, "green"], ["2nd kyu", 2, "blue"], ["1st kyu", 1, "brown"]]),
       g("dan-1", "1st dan and up", 1, "dan", ["black"]),
     ],
     sources: ["chartArts"],
     notes: [
       "The chart in the references shows aikido and ju-jutsu on the six-kyu colours (white, yellow, orange, green, blue, brown) with black for dan, ju-jutsu's 6th to 8th dan red and white, 9th and 10th red; capoeira's cordas (white, yellow, orange, blue, green, purple, brown, black) and krav maga's levels (white, yellow, orange, green, blue, brown, black).",
-      "Nothing here is read from a governing body: aikido's main bodies use white and black only with a hakama, and a cord belt (capoeira) is a different object. Not drawn until sourced.",
+      "These chart entries are leads. See the separately sourced systems for the named organisations' colours.",
+    ],
+  },
+  {
+    id: "aikido-aikikai",
+    name: "Aikido: Aikikai Hombu Dojo",
+    art: "aikido",
+    status: "sourced",
+    ends: { hangCm: cm(20, 30, 25), widthCm: cm(4, 5, 4.5), worn: "waist" },
+    customary: [],
+    grades: [
+      ...kyuGrades([["5th kyu", 5, "white"], ["4th kyu", 4, "white"], ["3rd kyu", 3, "white"], ["2nd kyu", 2, "white"], ["1st kyu", 1, "white"]]),
+      g("dan-1", "1st to 8th dan", 1, "dan", ["black"]),
+    ],
+    sources: ["aikikaiExams", "aikikaiDan", "aikikaiBlack", "aikikaiWhite"],
+    notes: [
+      "The colours follow Aikikai guidance for adults. Local dojos and children's classes may use their own colour progressions.",
+      "The width and hang are drawing defaults.",
+    ],
+  },
+  {
+    id: "ju-jutsu-djjv",
+    name: "Ju-Jutsu: DJJV full grades",
+    art: "ju-jutsu",
+    status: "sourced",
+    ends: { hangCm: cm(20, 30, 25), widthCm: cm(4, 5, 4.5), worn: "waist" },
+    customary: [],
+    grades: [
+      ...kyuGrades([["6th kyu", 6, "white"], ["5th kyu", 5, "yellow"], ["4th kyu", 4, "orange"], ["3rd kyu", 3, "green"], ["2nd kyu", 2, "blue"], ["1st kyu", 1, "brown"]]),
+      g("dan-1", "1st to 5th dan", 1, "dan", ["black"]),
+      g("dan-6", "6th to 8th dan", 6, "dan", ["red", "white"], { split: "alternating", note: "Black and red-and-black belts are also allowed." }),
+      g("dan-9", "9th and 10th dan", 9, "dan", ["red"]),
+    ],
+    sources: ["djjvGrades", "djjvBelt"],
+    notes: [
+      "These are the full grades in the 2021 examination regulations. The regulations also specify intermediate grades for children.",
+      "The dan belts are shown without their optional end stripes.",
+    ],
+  },
+  {
+    id: "krav-maga-fikm",
+    name: "Krav Maga: FIKM civilian belts",
+    art: "krav-maga",
+    status: "sourced",
+    ends: { hangCm: cm(20, 30, 25), widthCm: cm(4, 5, 4.5), worn: "waist" },
+    customary: [],
+    grades: (["white", "yellow", "orange", "green", "blue", "brown", "black"] as const).map((colour) =>
+      g(colour, colour[0].toUpperCase() + colour.slice(1), 0, "colour", [colour])),
+    sources: ["fikColours"],
+    notes: [
+      "The order follows the civilian programme of the Federação Internacional de Krav Magá. The drawings show belt colours without the federation's marks.",
+      "The width and hang are drawing defaults.",
     ],
   },
 ];

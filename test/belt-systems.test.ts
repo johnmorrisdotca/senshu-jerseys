@@ -49,6 +49,21 @@ test("the systems read from governing bodies have the grades those bodies list",
   // ITF: ten gup and black.
   assert.equal(ids("taekwondo-itf").length, 11);
   assert.deepEqual(beltSystem("taekwondo-itf")!.grades.find((g) => g.id === "gup-red-black")?.tags, { colour: "black", count: 1, form: "tip" });
+  // Aikikai: white across all five Hombu kyu grades and black for dan.
+  const aikikai = beltSystem("aikido-aikikai")!.grades;
+  assert.deepEqual(aikikai.map((g) => [g.id, ...g.body]), [
+    ["kyu-5", "white"], ["kyu-4", "white"], ["kyu-3", "white"], ["kyu-2", "white"], ["kyu-1", "white"], ["dan-1", "black"],
+  ]);
+  // DJJV: six full kyu grades and the drawn colours for the three dan ranges.
+  const djjv = beltSystem("ju-jutsu-djjv")!.grades;
+  assert.deepEqual(djjv.map((g) => g.body), [
+    ["white"], ["yellow"], ["orange"], ["green"], ["blue"], ["brown"], ["black"], ["red", "white"], ["red"],
+  ]);
+  // FIKM: the federation supplies colours without numbered ranks.
+  const fikm = beltSystem("krav-maga-fikm")!.grades;
+  assert.deepEqual(fikm.map((g) => [g.number, ...g.body]), [
+    [0, "white"], [0, "yellow"], [0, "orange"], [0, "green"], [0, "blue"], [0, "brown"], [0, "black"],
+  ]);
 });
 
 test("docs/martial-arts.md is the page the data makes", () => {
