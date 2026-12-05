@@ -22,6 +22,7 @@ import { karateMarks, karateNotes, readKarate, type JudogiKarate, type ReadKarat
 import { BJJ_HEM_CM, bjjMarks, bjjNotes, readBjj, type JudogiBjj, type ReadBjj } from "./bjjgi.ts";
 import { dobokFlag, dobokMarks, dobokNotes, dobokPantsMarks, readDobok, type JudogiDobok, type ReadDobok } from "./dobok.ts";
 import { GARMENT_TIES, isJudoTie, readTie, tieReach, wrapsOf, type BeltKnot, type BeltTie } from "./beltTie.ts";
+import { LANGUAGE_IDS, type LanguageId } from "./options.ts";
 import { n2 } from "./path.ts";
 import { wrapSvg } from "./svg.ts";
 import { FACE_BOX, pieceMarkup, type Draw } from "./pieceVolume.ts";
@@ -151,7 +152,7 @@ export const JUDOGI_SIZES = [
 export type JudogiSize = (typeof JUDOGI_SIZES)[number];
 
 /**
- * Each belt colour's name in English and Japanese.
+ * Each belt colour's name in English, Japanese and French.
  *
  * @example
  * ```ts
@@ -160,16 +161,16 @@ export type JudogiSize = (typeof JUDOGI_SIZES)[number];
  * console.log(Object.keys(JUDOGI_BELT_LABELS).length);
  * ```
  */
-export const JUDOGI_BELT_LABELS: Record<Exclude<JudogiBelt, "none">, { en: string; ja: string }> = {
-  white: { en: "White", ja: "白" },
-  yellow: { en: "Yellow", ja: "黄" },
-  orange: { en: "Orange", ja: "橙" },
-  green: { en: "Green", ja: "緑" },
-  blue: { en: "Blue", ja: "青" },
-  brown: { en: "Brown", ja: "茶" },
-  black: { en: "Black", ja: "黒" },
-  "red-white": { en: "Red-white", ja: "紅白" },
-  red: { en: "Red", ja: "赤" },
+export const JUDOGI_BELT_LABELS: Record<Exclude<JudogiBelt, "none">, { en: string; ja: string; fr: string }> = {
+  white: { en: "White", ja: "白", fr: "Blanche" },
+  yellow: { en: "Yellow", ja: "黄", fr: "Jaune" },
+  orange: { en: "Orange", ja: "橙", fr: "Orange" },
+  green: { en: "Green", ja: "緑", fr: "Verte" },
+  blue: { en: "Blue", ja: "青", fr: "Bleue" },
+  brown: { en: "Brown", ja: "茶", fr: "Brune" },
+  black: { en: "Black", ja: "黒", fr: "Noire" },
+  "red-white": { en: "Red-white", ja: "紅白", fr: "Rouge et blanche" },
+  red: { en: "Red", ja: "赤", fr: "Rouge" },
 };
 
 /**
@@ -189,7 +190,7 @@ export interface JudogiOptions {
   size?: JudogiSize;
   mode?: JudogiMode;
   view?: JudogiView;
-  language?: "en" | "ja";
+  language?: LanguageId;
   title?: string;
   /** Width of the drawing in CSS pixels. Default 320. */
   width?: number;
@@ -482,7 +483,7 @@ interface Ready {
   size: JudogiSize;
   mode: JudogiMode;
   view: JudogiView;
-  language: "en" | "ja";
+  language: LanguageId;
   title: string;
   description: string;
   width: number;
@@ -541,7 +542,7 @@ function read(options?: JudogiOptions): Ready {
   const size = pick(JUDOGI_SIZES, o.size, "170");
   const mode = pick(JUDOGI_MODES, o.mode, "pieces");
   const view = pick(JUDOGI_VIEWS, o.view, "front");
-  const language = o.language === "ja" ? "ja" : "en";
+  const language = pick(LANGUAGE_IDS, o.language, "en");
   const width = typeof o.width === "number" && Number.isFinite(o.width) ? Math.max(48, Math.min(2400, o.width)) : 320;
   const yaw = typeof o.yaw === "number" && Number.isFinite(o.yaw) ? o.yaw : 0;
   const thickness = typeof o.thickness === "number" && Number.isFinite(o.thickness) ? Math.max(0, Math.min(28, o.thickness)) : 12;
@@ -583,23 +584,31 @@ function read(options?: JudogiOptions): Ready {
     colour, belt, size, mode, view, language, title, width, yaw, thickness, beltCm, style, tie, beltRows, beltT: BELT_T[beltThickness], beltCover, endTags, cloth, uid, karate, dobok, bjj, cut: karate?.gi ?? dobok?.gi ?? bjj?.gi ?? JUDO_CUT, patch, marks, beltSize, boxType, boxState, boxText, boxWood, boxSize, band, bare, knee, hem,
     beltEmb: { left: (o.embroidery ?? []).some((e) => e?.place === "belt-end-left"), right: (o.embroidery ?? []).some((e) => e?.place === "belt-end-right") },
     description: karate !== undefined
-      ? language === "ja" ? "空手着。上衣、ズボン、帯。メーカーや連盟のマークは描いていません。" : "A karate gi: jacket, trousers and belt. No maker or federation marks."
+      ? language === "ja" ? "空手着。上衣、ズボン、帯。メーカーや連盟のマークは描いていません。" : language === "fr" ? "Un karatégi\u00a0: veste, pantalon et ceinture. Aucune marque de fabricant ni de fédération." : "A karate gi: jacket, trousers and belt. No maker or federation marks."
       : dobok !== undefined
-        ? language === "ja" ? "テコンドーの道着。上衣、ズボン、帯。メーカーや連盟のマークは描いていません。" : "A taekwondo dobok: jacket, trousers and belt. No maker or federation marks."
+        ? language === "ja" ? "テコンドーの道着。上衣、ズボン、帯。メーカーや連盟のマークは描いていません。" : language === "fr" ? "Un dobok de taekwondo\u00a0: veste, pantalon et ceinture. Aucune marque de fabricant ni de fédération." : "A taekwondo dobok: jacket, trousers and belt. No maker or federation marks."
       : bjj !== undefined
-        ? language === "ja" ? "ブラジリアン柔術の道着。上衣、ズボン、帯、ワッペン。メーカーや連盟のマークは描いていません。" : "A jiu-jitsu gi: jacket, trousers and belt, with sewn patches. No maker or federation marks."
+        ? language === "ja" ? "ブラジリアン柔術の道着。上衣、ズボン、帯、ワッペン。メーカーや連盟のマークは描いていません。" : language === "fr" ? "Un kimono de jiu-jitsu brésilien\u00a0: veste, pantalon et ceinture, avec écussons cousus. Aucune marque de fabricant ni de fédération." : "A jiu-jitsu gi: jacket, trousers and belt, with sewn patches. No maker or federation marks."
       : language === "ja"
         ? "柔道着。上衣、ズボン、帯。メーカーや連盟のマークは描いていません。"
-        : "A judogi: jacket, trousers and belt. No maker or federation marks.",
+        : language === "fr"
+          ? "Un judogi\u00a0: veste, pantalon et ceinture. Aucune marque de fabricant ni de fédération."
+          : "A judogi: jacket, trousers and belt. No maker or federation marks.",
   };
 }
 
-function defaultTitle(language: "en" | "ja", colour: JudogiColour | "black", mode: JudogiMode, view: JudogiView, kind: "judo" | "karate" | "dobok" | "bjj" = "judo"): string {
+function defaultTitle(language: LanguageId, colour: JudogiColour | "black", mode: JudogiMode, view: JudogiView, kind: "judo" | "karate" | "dobok" | "bjj" = "judo"): string {
   if (language === "ja") {
     const c = colour === "blue" ? "青" : colour === "black" ? "黒" : "白";
     const m = { pieces: "上衣とズボン", suit: "着用", jacket: "上衣", pants: "ズボン", belt: "帯", folded: "畳んだ帯", box: "帯の箱" }[mode];
     const v = { front: "前", back: "後ろ", flat: "平置き", "flat-back": "平置き（後ろ）" }[view];
     return `${c}の${{ judo: "柔道着", karate: "空手着", dobok: "テコンドーの道着", bjj: "柔術着" }[kind]}、${m}、${v}`;
+  }
+  if (language === "fr") {
+    const c = colour === "blue" ? "bleu" : colour === "black" ? "noir" : "blanc";
+    const m = { pieces: "veste et pantalon", suit: "porté", jacket: "veste", pants: "pantalon", belt: "ceinture", folded: "ceinture pliée", box: "coffret de ceinture" }[mode];
+    const v = { front: "devant", back: "dos", flat: "à plat", "flat-back": "à plat, dos" }[view];
+    return `${{ judo: "Judogi", karate: "Karatégi", dobok: "Dobok", bjj: "Kimono de jiu-jitsu" }[kind]} ${c}, ${m}, ${v}`;
   }
   const c = colour === "blue" ? "Blue" : colour === "black" ? "Black" : "White";
   const m = { pieces: "jacket and trousers", suit: "suit", jacket: "jacket", pants: "trousers", belt: "belt", folded: "belt folded flat", box: "belt gift box" }[mode];

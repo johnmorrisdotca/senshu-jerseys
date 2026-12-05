@@ -171,8 +171,8 @@ export function helmetParts(options?: HelmetOptions): { id: string; defs: string
   // Text is never mirrored: for a helmet facing left the shell is flipped and the text is drawn again at the mirrored place.
   const final = facing === "left" ? `<g transform="translate(200 0) scale(-1 1)">${g}</g>${text === "" ? "" : `<g transform="translate(${200 - 2 * mx} 0)">${text}</g>`}` : g + text;
   const w = TITLE_WORDS[language];
-  const kindName = { football: ["football", "アメリカンフットボール"], hockey: ["hockey", "アイスホッケー"], batting: ["batting", "打者用"] }[kind];
-  const title = clean(o.title, 120) ?? (language === "ja" ? `${kindName[1]}の${w.helmet}` : `${kindName[0][0]?.toUpperCase()}${kindName[0].slice(1)} ${w.helmet.toLowerCase()}`);
+  const kindName = { football: ["football", "アメリカンフットボール", "de football"], hockey: ["hockey", "アイスホッケー", "de hockey"], batting: ["batting", "打者用", "de frappeur"] }[kind];
+  const title = clean(o.title, 120) ?? (language === "ja" ? `${kindName[1]}の${w.helmet}` : language === "fr" ? `${w.helmet} ${kindName[2]}` : `${kindName[0][0]?.toUpperCase()}${kindName[0].slice(1)} ${w.helmet.toLowerCase()}`);
   return { id: uid, defs, body: final, title, size, w: 200, h: 170 };
 }
 

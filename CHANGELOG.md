@@ -6,11 +6,22 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-06
+
 - Corrected the README's npm status, clarified the preset catalogue and iframe dimensions, and extended the README example check to nested guides.
 - Fixed HTML and iframe embeds that lost accessible descriptions, RGB colours, shrinking stripes, sawtooth sleeves or explicitly disabled options.
 - Preserved chest badge SVG artwork containing delimiters in HTML and iframe embeds and fixed links in the cuffs and text guide.
 - Made changes to `autoplay`, `speed` and `yaw` apply to an already turnable `<senshu-jersey>`.
 - Redrew `nhl:blues-2025-home` from the club's 2025 uniform references and added `nhl:blues-2025-away`.
+
+## [1.1.0] - 2026-12-06
+
+French, as a third language for the package's own words.
+
+- **`language: "fr"`.** `LANGUAGE_IDS` is `["en", "ja", "fr"]`. A jersey's, a kit's, a cap's, a helmet's, a banner's and a judogi's accessible title (and a judogi's description) are written in French when asked, for every renderer and the element's `language` attribute. A womens fit reads *Chandail de hockey pour femmes*.
+- **French names** in `CUT_NAMES`, `PATTERN_NAMES`, `JUDOGI_BELT_LABELS`, `THREAD_LABELS`, `PATCH_COLOUR_LABELS`, `ZEKKEN_INK_LABELS` and `LABEL_COLOUR_LABELS` (each entry is now `{ en, ja, fr }`). The French follows Canadian usage where it differs: *chandail*, *soccer*, *bas*, a *brune* belt.
+- `test/languages.test.ts` holds every name table to all three languages, with no entry left empty or copied from the English where the words differ, and checks the French titles.
+- Unchanged: the demo stays in English and Japanese, and the preset team names stay in English and Japanese.
 
 ## [1.0.0] - 2026-12-03
 

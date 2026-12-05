@@ -162,7 +162,7 @@ Put the string in a page (`element.innerHTML = svg`), write it to a file, or sen
 - **Officials**: referees, linesmen and umpires of hockey, basketball, football, soccer, baseball, rugby and lacrosse, with armbands, a chest pocket, a plain badge spot, zip and long-point collars, and a few historic looks ([docs/officials.md](./docs/officials.md)).
 - **Turning** (`./turn`): drag, arrow keys, Home and Space, or an automatic turn that waits for you, in either direction (`direction: "clockwise"` or `"counterclockwise"`).
 - **A custom element** (`./element`) and an **embed page** for sites that cannot run script. The demo's "Put it in your page" and the builder (the family's `<kazoku-embed-panel>`) write the code for HTML, an ES module, React, Vue, Angular, Svelte, an iframe, the SVG and a data URI, with the size, Turnable, the drawing beside the code, Open the embed page and Read the docs.
-- English and Japanese labels. TypeScript types. No dependencies.
+- English, Japanese and French labels. TypeScript types. No dependencies.
 
 ### What's in it
 
@@ -522,7 +522,7 @@ console.log(embedCode(options, "iframe").includes("embed.html?cut=rugby")); // t
 | `embedCode`, `EMBED_KINDS`, `SITE`, `CDN` | The text that puts a jersey in a page: element, iframe, module, SVG or data address. |
 | `OPTION_ATTRIBUTES`, `attributesFromOptions`, `optionsFromAttributes`, `jerseyToParams`, `jerseyFromParams` | Options as attributes and as a query. |
 | `CUT_IDS`, `CUTS`, `COLLAR_IDS`, `SLEEVE_IDS`, `BADGE_IDS`, `PATTERN_IDS`, `TEXT_ANGLE_IDS`, `YOKE_IDS`, `CLOSURE_IDS`, `VIEW_IDS`, `LOOK_IDS`, `ARCH_IDS`, `PATCH_IDS`, `CHEST_KINDS`, `LANGUAGE_IDS` | The lists of what an option may be, and each cut's measures. |
-| `CUT_NAMES`, `PATTERN_NAMES` | English and Japanese names. |
+| `CUT_NAMES`, `PATTERN_NAMES` | English, Japanese and French names. |
 | `NATIONAL_COUNTRIES`, `NATIONAL_LAYOUTS`, `NATIONAL_DIRECTIONS`, `NATIONAL_NAMES` | The twelve countries, the eight national layouts, the way the diagonal's name runs (`down`, `up`), and the words each country sets on the chest: [national layouts](./docs/national.md). |
 | `FIT_IDS`, `cutSpec` | The fits (`mens`, `womens`) and a cut's table in a fit: [men's and women's cuts](./docs/fit.md). |
 | `HELMET_KINDS`, `HELMET_MARKS`, `BANNER_SHAPES`, `BANNER_KINDS`, `TITLE_BANNER_KINDS`, `logoHref`, `yearLines` | The helmets, their marks, the banner shapes, the rafter or hanging kind, championship pennant or garden, a check of a caller-supplied logo, and championship years split onto lines. |
@@ -574,7 +574,7 @@ Every limit here is held by a test.
 
 ## Accessibility
 
-Each drawing is `role="img"` with a `<title>` that says the cut, the number and the view, in English or Japanese (`language`). A turning container is a focusable group that says it turns, with the arrow keys, Home and Space; it starts still under `prefers-reduced-motion`, stops while a tab is hidden, and does nothing while nobody asks. Every control in the demo is 44 pixels or more.
+Each drawing is `role="img"` with a `<title>` that says the cut, the number and the view, in English, Japanese or French (`language`: `"en"`, `"ja"` or `"fr"`). A turning container is a focusable group that says it turns, with the arrow keys, Home and Space; it starts still under `prefers-reduced-motion`, stops while a tab is hidden, and does nothing while nobody asks. Every control in the demo is 44 pixels or more.
 
 ## Browser and runtime support
 
@@ -582,7 +582,7 @@ Node 22 or later, and any current browser. The turn needs `requestAnimationFrame
 
 ## Languages
 
-The package's own words (cut and pattern names, accessible titles) are in English and Japanese; the demo is too. Corrections are welcome: [docs/references.md](./docs/references.md) lists where the facts come from.
+The package's own words (cut, pattern and colour names, accessible titles and descriptions) are in English, Japanese and French; the demo is in English and Japanese. The French follows Canadian usage where it differs: *chandail* for a hockey or baseball sweater, *soccer* for association football and *football* for the gridiron game, *bas* for socks. Team names in the presets stay in English and Japanese. Corrections are welcome: [docs/references.md](./docs/references.md) lists where the facts come from.
 
 ## Presets
 

@@ -89,7 +89,7 @@ export const ZEKKEN_INKS = ["black", "vermilion"] as const;
 export type ZekkenInk = (typeof ZEKKEN_INKS)[number];
 
 /**
- * Each back-patch colour's name in English and Japanese.
+ * Each back-patch colour's name in English, Japanese and French.
  *
  * @example
  * ```ts
@@ -98,16 +98,16 @@ export type ZekkenInk = (typeof ZEKKEN_INKS)[number];
  * console.log(Object.keys(PATCH_COLOUR_LABELS));
  * ```
  */
-export const PATCH_COLOUR_LABELS: Record<PatchColour, { en: string; ja: string }> = {
-  blue: { en: "Blue", ja: "青" },
-  gold: { en: "Gold", ja: "金" },
-  red: { en: "Red", ja: "赤" },
-  black: { en: "Black", ja: "黒" },
-  white: { en: "White", ja: "白" },
+export const PATCH_COLOUR_LABELS: Record<PatchColour, { en: string; ja: string; fr: string }> = {
+  blue: { en: "Blue", ja: "青", fr: "Bleu" },
+  gold: { en: "Gold", ja: "金", fr: "Or" },
+  red: { en: "Red", ja: "赤", fr: "Rouge" },
+  black: { en: "Black", ja: "黒", fr: "Noir" },
+  white: { en: "White", ja: "白", fr: "Blanc" },
 };
 
 /**
- * Each zekken ink's name in English and Japanese.
+ * Each zekken ink's name in English, Japanese and French.
  *
  * @example
  * ```ts
@@ -116,9 +116,9 @@ export const PATCH_COLOUR_LABELS: Record<PatchColour, { en: string; ja: string }
  * console.log(Object.keys(ZEKKEN_INK_LABELS));
  * ```
  */
-export const ZEKKEN_INK_LABELS: Record<ZekkenInk, { en: string; ja: string }> = {
-  black: { en: "Black", ja: "黒" },
-  vermilion: { en: "Vermilion", ja: "朱色" },
+export const ZEKKEN_INK_LABELS: Record<ZekkenInk, { en: string; ja: string; fr: string }> = {
+  black: { en: "Black", ja: "黒", fr: "Noir" },
+  vermilion: { en: "Vermilion", ja: "朱色", fr: "Vermillon" },
 };
 
 /**

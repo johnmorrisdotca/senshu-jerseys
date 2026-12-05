@@ -220,7 +220,7 @@ export type BadgeId = (typeof BADGE_IDS)[number];
  * console.log(LANGUAGE_IDS.length, LANGUAGE_IDS[0]);
  * ```
  */
-export const LANGUAGE_IDS = ["en", "ja"] as const;
+export const LANGUAGE_IDS = ["en", "ja", "fr"] as const;
 /**
  * A language of the titles and descriptions.
  *

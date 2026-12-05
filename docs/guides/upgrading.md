@@ -7,6 +7,10 @@ description: "What changed between versions and what to do about it, and how the
 
 From 1.0.0 the package follows semantic versioning (see [To 1.0](#to-10-versions-and-ids) below). Before it, at 0.x, a minor version (0.37 to 0.38) could change behaviour. Each release's notes are in the [changelog](../../CHANGELOG.md); this page lists what needs your action.
 
+## To 1.1: French
+
+Nothing you have breaks. `language` takes `"fr"` as well as `"en"` and `"ja"`, and the name tables (`CUT_NAMES`, `PATTERN_NAMES` and the judogi colour labels) have an `fr` name beside `en` and `ja`. If your own code keeps a `Record<LanguageId, ...>`, TypeScript asks for its `fr` entry.
+
 ## To 1.0: versions and ids
 
 Nothing you have breaks. From 1.0.0 the package follows [semantic versioning](https://semver.org/):
