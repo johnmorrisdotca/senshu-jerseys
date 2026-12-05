@@ -14,7 +14,7 @@ const cell = (s) => String(s ?? "").replace(/\|/g, "/");
 
 let md = `# Martial arts belts
 
-The belt systems the package knows, as data (\`BELT_SYSTEMS\` in \`src/beltSystems.ts\`) and as this page, which is written from it by \`node scripts/make-martial-arts-doc.mjs\`. Each system lists its grades, what the belt looks like in a plain declarative form (a body of one or two colours, a stripe along it, a block at one end with bars across it, tags), the usual width and the ends' hang, and the pages it was read from with the day. **Sourced** means a governing body's own text was read; **lead** means a retailer's chart or a picture only, to be confirmed before it is drawn. Pictures of each belt are not here yet: they are made once the belt drawing takes these fields.
+The package exposes its belt systems through the BELT_SYSTEMS export. This generated page lists each system’s grades, belt colours and marks, dimensions, and dated sources. **Sourced** means a governing body’s own text was read. **Partly** indicates that some details still come from leads. **Lead** means the system needs confirmation. The belt sheets show the package’s drawings.
 
 \`\`\`js
 import { BELT_SYSTEMS, beltSystem } from "@johnmorrisdotca/senshu-jerseys";
@@ -33,6 +33,12 @@ for (const s of BELT_SYSTEMS) {
   }
   md += `\nNotes:\n\n${s.notes.map((n) => `- ${n}`).join("\n")}\n\nSources:\n\n${beltSystemSources(s).map((x) => `- [${x.title}](${x.url}), read ${x.read} (${x.kind}): ${x.note}`).join("\n")}\n\n`;
 }
+md += `## Capoeira: ABCAP adult cords
+
+The Associação Brasileira de Capoeiristas uses cords for its adult grades. Its progression starts with unbleached cord, then unbleached and green, green, green and grey, green and yellow, unbleached and yellow, yellow, yellow and grey, unbleached and blue, blue and grey, blue and yellow, blue, white and grey, and white and green. This cord system is documented here separately from the fabric belt data and drawings.
+
+- [ABCAP, Sistema de Graduação](https://www.abcap.com.br/sistema-graduacao-capoeira), read 2026-12-06 (primary).
+`;
 md = md.trimEnd() + "\n";
 if (process.argv.includes("--check")) {
   if (readFileSync(new URL("../docs/martial-arts.md", import.meta.url), "utf8") !== md) { console.error("docs/martial-arts.md is stale: run node scripts/make-martial-arts-doc.mjs"); process.exit(1); }

@@ -7,6 +7,7 @@ All notable changes to this project are written here. The format follows
 ## [Unreleased]
 
 - Added dated Toronto and Winnipeg CFL uniforms, the Chargers' 2020 and 2025 sets, Arsenal's 2025–26 home kit and New Zealand's 2024 and 2025 rugby home shirts from club, league and maker references.
+- Added belt grade data and illustrations for Aikikai Hombu Dojo aikido, DJJV Ju-Jutsu and FIKM civilian Krav Maga. Documented ABCAP capoeira cords in the martial arts belt guide.
 
 ## [1.2.0] - 2026-12-06
 
