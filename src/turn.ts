@@ -11,6 +11,8 @@ import { esc } from "./colour.ts";
 import { n2 } from "./path.ts";
 import { applyVolume, cellsOf, volumeDesc, volumeDetails, volumeMarkup, type VolumeDesc } from "./volume.ts";
 
+export const DEFAULT_TURN_SPEED = 40;
+
 /**
  * A jersey to turn: the options of `renderJersey` with the angle, the thickness of the cloth, whether to draw it with depth and how far to tip it.
  *
@@ -352,7 +354,7 @@ export function bindTurn(container: HTMLElement, options?: TurnOptions, settings
   const win = doc.defaultView;
   let opts: TurnOptions = { ...options };
   let yaw = normalYaw(settings.yaw ?? opts.yaw ?? 0);
-  let speed = typeof settings.speed === "number" && Number.isFinite(settings.speed) ? settings.speed : 40;
+  let speed = typeof settings.speed === "number" && Number.isFinite(settings.speed) ? settings.speed : DEFAULT_TURN_SPEED;
   let way = turnDirection(settings.direction);
   let svg: Element | null = null;
   let alive = true;

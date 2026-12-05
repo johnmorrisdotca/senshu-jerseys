@@ -95,7 +95,8 @@ export function embedCode(o: JerseyOptions, kind: EmbedKind = "element", s: Embe
   if (kind === "svg") return renderJersey(o);
   if (kind === "data") return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(renderJersey(o))}`;
   if (kind === "iframe") {
-    const q = jerseyToParams(o, s.turnable === true ? { turn: s.autoplay === true ? "auto" : "1" } : {}).toString();
+    const turn = s.autoplay === true ? "auto" : s.turnable === true ? "1" : undefined;
+    const q = jerseyToParams(o, turn === undefined ? {} : { turn }).toString();
     const both = o.view === "both";
     // The frame is the shape of the cut's box: the body's 200 units and the room its sleeves need (none for most cuts), once for one view and twice for both.
     const room = Math.round((jerseyBox(resolve(o).cut).w - 200) * (both ? 2 : 1) * 10) / 10;

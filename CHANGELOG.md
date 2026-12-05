@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Corrected the README's npm status, clarified the preset catalogue and iframe dimensions, and extended the README example check to nested guides.
+- Fixed HTML and iframe embeds that lost accessible descriptions, RGB colours, shrinking stripes, sawtooth sleeves or explicitly disabled options.
+- Preserved chest badge SVG artwork containing delimiters in HTML and iframe embeds and fixed links in the cuffs and text guide.
+- Made changes to `autoplay`, `speed` and `yaw` apply to an already turnable `<senshu-jersey>`.
+- Redrew `nhl:blues-2025-home` from the club's 2025 uniform references and added `nhl:blues-2025-away`.
+
 ## [1.0.0] - 2026-12-03
 
 This is the first stable version. From here the package follows semantic versioning: a patch fixes without changing any drawing, a minor adds presets and options and redraws presets (always listed here and in `revisions.json`), and a major removes an id or an export or breaks the API. A preset id is never removed. To keep a jersey looking exactly as it does, pin an exact version: old versions stay on npm and on the CDN.

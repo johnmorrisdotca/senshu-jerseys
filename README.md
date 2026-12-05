@@ -531,7 +531,7 @@ console.log(embedCode(options, "iframe").includes("embed.html?cut=rugby")); // t
 
 ### Options
 
-`cut`, `colors` or `body`, `trim`, `accent`, `numberFill`, `numberOutline`, `pattern`, `repeat`, `stripeCount`, `patternSleeves`, `collar`, `sleeve`, `yoke`, `closure`, `raglan`, `piping`, `armStripes`, `sleeveStripes`, `hemStripes`, `cuffs`, `armbands`, `pocket`, `badge`, `protector`, `plate`, `chestBand`, `chestY`, `collarColor`, `sleeveColor`, `panels`, `number`, `name`, `nameArch`, `national`, `frontText`, `frontTextAngle`, `frontNumber`, `patch`, `sleeveNumbers`, `sleeveLeft`, `sleeveRight`, `chestBadges`, `crest`, `view`, `look`, `size`, `language`, `title`, `description`, `kit`, `pants`, `pantsTrim`, `pantsBands`, `socks`, `socksTrim`, `socksBands` and `helmet`. A value that is not one of the allowed ones is replaced by the default; nothing throws. `size` is the width of one jersey's body in pixels (200 by default); a cut whose sleeves reach past the body (football, rugby, soccer, baseball and handball) is drawn in a box a little wider, so its document is a little wider than `size`.
+`cut`, `fit`, `colors` or `body`, `trim`, `accent`, `numberFill`, `numberOutline`, `pattern`, `repeat`, `stripeCount`, `patternSleeves`, `collar`, `sleeve`, `yoke`, `closure`, `raglan`, `piping`, `armStripes`, `sleeveStripes`, `hemStripes`, `sleeveTeeth`, `cuffs`, `armbands`, `pocket`, `badge`, `protector`, `plate`, `chestBand`, `chestY`, `collarColor`, `sleeveColor`, `panels`, `number`, `name`, `nameArch`, `national`, `frontText`, `frontTextAngle`, `frontNumber`, `patch`, `patchStyle`, `sleeveNumbers`, `sleeveLeft`, `sleeveRight`, `chestBadges`, `crest`, `view`, `look`, `size`, `language`, `title`, `description`, `kit`, `pants`, `pantsTrim`, `pantsBands`, `socks`, `socksTrim`, `socksBands` and `helmet`. A value that is not one of the allowed ones is replaced by the default; nothing throws. `size` is the width of one jersey's body in pixels (200 by default); a cut whose sleeves reach past the body (football, rugby, soccer, baseball and handball) is drawn in a box a little wider, so its document is a little wider than `size`.
 
 ## Theming
 
@@ -622,7 +622,7 @@ Made for [itsutsu.com](https://itsutsu.com) and the sports pages of its sister s
 
 ### Used by
 
-Nothing yet: it is not published. Kyogijo Stadiums can plug it in to draw the players on a field, the way it plugs in Dougu Sports.
+Senshu Jerseys is available on [npm](https://www.npmjs.com/package/@johnmorrisdotca/senshu-jerseys). Kyogijo Stadiums can use it to draw the players on a field.
 
 ### The family
 

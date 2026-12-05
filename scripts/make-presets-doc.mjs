@@ -14,17 +14,17 @@ for (const file of modules) {
   const mod = await import(`${dir}${file}`);
   for (const [name, list] of Object.entries(mod)) if (Array.isArray(list) && list.length > 0 && list[0].options !== undefined) groups.push({ name, file, list });
 }
-const order = ["NHL_CLASSIC", "NHL", "HOCKEY_NATIONS", "HOCKEY_PATTERNS", "MLB", "NBA", "NFL", "CFL", "IFAF", "SOCCER", "SOCCER_NATIONS", "RUGBY", "OFFICIALS"];
+const order = ["NHL_CLASSIC", "NHL", "HOCKEY_NATIONS", "HOCKEY_PATTERNS", "HOCKEY_STYLES", "MLB", "NBA", "NFL", "CFL", "IFAF", "SOCCER", "SOCCER_NATIONS", "RUGBY", "OFFICIALS"];
 groups.sort((a, b) => (order.indexOf(a.name) + 1 || 99) - (order.indexOf(b.name) + 1 || 99) || a.name.localeCompare(b.name));
 const dot = (c) => (c === undefined ? "" : `\`${c}\``);
 let out = `# Presets
 
-A preset is a team's uniform of one era written as colours and stripes: the body, the trim, the sleeve, hem and chest bands, the yoke, the collar and the number's colours, with the matching pants, socks and helmet where they are known.
+A preset records the colours and stripes of a team uniform, an official's shirt or an original design. A team uniform represents one era, with matching pants, socks and helmet where the sources identify them.
 **A preset never draws a crest, a logo, a monogram, a wordmark or a sponsor's mark**, and nothing on it is a team's mark: the chest stays empty or takes the caller's own \`crest\`. This holds for defunct teams too, whose marks
 are still owned and sold today. The colours and the stripe layouts are facts taken from the uniform sections of Wikipedia articles, Wikidata and the clubs' published colour codes and recorded here as data; no picture is copied.
 They are an honest reading, not a proof: where a layout could not be said with the stripes the renderer draws, the nearest plain one is used.
 
-Made from the built package by \`node scripts/make-presets-doc.mjs\`; \`pnpm test:readme\` checks that it is current. ${groups.reduce((n, g) => n + g.list.length, 0)} presets in ${groups.length} modules.
+Made from the built package by \`node scripts/make-presets-doc.mjs\`. \`pnpm test:readme\` checks that it is current. ${groups.reduce((n, g) => n + g.list.length, 0)} presets across ${groups.length} lists in ${new Set(groups.map((g) => g.file)).size} modules.
 
 ## What the one-line spec can say
 

@@ -1,3 +1,5 @@
+[日本語](element.ja.md) · English
+
 # The element and the embed page
 
 ## `<senshu-jersey>`
@@ -12,17 +14,22 @@ Every option of `renderJersey` is an attribute. The drawing is in an open shadow
 
 | Attribute | Meaning |
 | --- | --- |
-| `cut`, `colors`, `body`, `trim`, `accent`, `number-fill`, `number-outline` | The shirt and its colours (`colors` is a comma list). |
+| `cut`, `fit`, `colors`, `body`, `trim`, `accent`, `number-fill`, `number-outline` | The shirt, its [fit](./fit.md) and its colours. Separate the colours in `colors` with commas. |
 | `pattern`, `repeat`, `stripe-count`, `pattern-sleeves`, `collar`, `sleeve`, `yoke`, `closure`, `raglan`, `piping` | What it carries. |
-| `sleeve-stripes`, `hem-stripes`, `arm-stripes`, `cuffs`, `chest-band`, `chest-y`, `collar-color`, `sleeve-color`, `panels` | Bands: a number, or a list of width and colour pairs (`cuffs` is a length, or a length and a colour). |
-| `number`, `name`, `name-arch`, `front-text`, `front-text-angle` (`straight`, `arch`, `diagonal-up`, `diagonal-down`), `front-number`, `patch`, `sleeve-numbers`, `crest` | What is written on it. |
+| `sleeve-stripes`, `hem-stripes`, `arm-stripes`, `cuffs`, `chest-band`, `chest-y`, `collar-color`, `sleeve-color`, `panels` | Bands and trim. `attributesFromOptions` expands shrinking bands to width and colour pairs. |
+| `sleeve-teeth` | A JSON object for [sawtooth sleeves](./hockey-patterns.md), such as `{"at":58,"colour":2,"count":7,"depth":9}`. |
+| `number`, `name`, `name-arch`, `front-text`, `front-text-angle`, `front-number`, `patch`, `patch-style`, `sleeve-numbers`, `sleeve-left`, `sleeve-right`, `chest-badges`, `national`, `crest` | Lettering, badges and emblems. See [sleeves](./sleeves.md), [chest badges](./chest.md) and [national layouts](./national.md). |
+| `armbands`, `pocket`, `badge`, `protector`, `plate` | [Officials' shirts](./officials.md). |
 | `view`, `look`, `size`, `language`, `title`, `description` | How it is drawn. |
 | `kit`, `pants`, `pants-trim`, `pants-bands`, `socks`, `socks-trim`, `socks-bands`, `helmet` | The whole uniform. |
 | `preset` | The id of a preset loaded with `usePresets`. |
 | `turnable` | The reader can turn it (drag, arrow keys, Home, Space). |
-| `autoplay`, `speed`, `direction`, `yaw` | Turn by itself (not under `prefers-reduced-motion`), how fast, which way (`clockwise` or `counterclockwise`, the default), and where from. |
+| `autoplay`, `speed`, `direction`, `yaw` | Automatic turning, degrees per second (40 by default), direction (`counterclockwise` by default) and angle. Automatic turning respects `prefers-reduced-motion`. |
+| `volume`, `pitch` | [Turn with depth](./turning.md#volume-the-shirt-as-a-garment) and set the camera's downward angle. |
 
-Setting `options` as a property lays an object under the attributes. `play()`, `pause()` and `togglePlay()` start and stop the turn. The element cleans up when it is removed from the page.
+The element starts with the preset's options, applies the `options` property and then applies its attributes. Write `chest-band="false"` or `sleeve-numbers="false"` to clear those options. `play()`, `pause()` and `togglePlay()` control the turn. Changing `autoplay`, `speed`, `direction` or `yaw` applies to an active turn. The element cleans up when it is removed from the page.
+
+In `chest-badges`, use `art-uri` with percent-encoded SVG artwork when it contains either delimiter (`;` or `|`). The embed helpers encode these automatically.
 
 ```js
 import { SENSHU_ATTRIBUTES, SENSHU_TAG } from "@johnmorrisdotca/senshu-jerseys/element";

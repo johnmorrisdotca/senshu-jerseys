@@ -39,6 +39,8 @@ console.log(captain.length < alternate.length + 1000, flagOnly.includes("clipPat
 At most four badges are read. A value that is not allowed is replaced by the default; nothing throws. The element and `embed.html` take the same words as one attribute, `chest-badges`: badges separated by `|`, each of `key:value` pairs separated by `;`, with a flag's colours joined by `+`:
 `chest-badges="kind:C|kind:flag;side:right;flag:d52b1e+ffffff+d52b1e;flag-direction:vertical"`. Colours are with or without a `#`.
 
+For SVG artwork containing `;` or `|`, use `art-uri` with a percent-encoded value. `attributesFromOptions` and `jerseyToParams` do this when they write badge artwork.
+
 ## Where a badge goes, and what it keeps clear of
 
 A badge starts at the cut's own place for its side, moved by `dx` and `dy`. Unless it says `nudge: false` it then **slides down** until it is clear of everything else on the chest, and if its side has no room it tries the other side. What it keeps clear of:

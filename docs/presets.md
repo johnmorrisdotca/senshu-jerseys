@@ -1,11 +1,11 @@
 # Presets
 
-A preset is a team's uniform of one era written as colours and stripes: the body, the trim, the sleeve, hem and chest bands, the yoke, the collar and the number's colours, with the matching pants, socks and helmet where they are known.
+A preset records the colours and stripes of a team uniform, an official's shirt or an original design. A team uniform represents one era, with matching pants, socks and helmet where the sources identify them.
 **A preset never draws a crest, a logo, a monogram, a wordmark or a sponsor's mark**, and nothing on it is a team's mark: the chest stays empty or takes the caller's own `crest`. This holds for defunct teams too, whose marks
 are still owned and sold today. The colours and the stripe layouts are facts taken from the uniform sections of Wikipedia articles, Wikidata and the clubs' published colour codes and recorded here as data; no picture is copied.
 They are an honest reading, not a proof: where a layout could not be said with the stripes the renderer draws, the nearest plain one is used.
 
-Made from the built package by `node scripts/make-presets-doc.mjs`; `pnpm test:readme` checks that it is current. 1541 presets in 14 modules.
+Made from the built package by `node scripts/make-presets-doc.mjs`. `pnpm test:readme` checks that it is current. 1542 presets across 14 lists in 13 modules.
 
 ## What the one-line spec can say
 
@@ -34,9 +34,10 @@ A preset is a line of colours (body, trim, second trim, number fill, number outl
 | Module | Import | Presets |
 | --- | --- | --- |
 | `NHL_CLASSIC` | `@johnmorrisdotca/senshu-jerseys/presets/nhl-classic` | 208 |
-| `NHL` | `@johnmorrisdotca/senshu-jerseys/presets/nhl` | 211 |
+| `NHL` | `@johnmorrisdotca/senshu-jerseys/presets/nhl` | 212 |
 | `HOCKEY_NATIONS` | `@johnmorrisdotca/senshu-jerseys/presets/hockey-nations` | 139 |
 | `HOCKEY_PATTERNS` | `@johnmorrisdotca/senshu-jerseys/presets/hockey-patterns` | 4 |
+| `HOCKEY_STYLES` | `@johnmorrisdotca/senshu-jerseys/presets/hockey-styles` | 24 |
 | `MLB` | `@johnmorrisdotca/senshu-jerseys/presets/mlb` | 182 |
 | `NBA` | `@johnmorrisdotca/senshu-jerseys/presets/nba` | 184 |
 | `NFL` | `@johnmorrisdotca/senshu-jerseys/presets/nfl` | 169 |
@@ -46,7 +47,6 @@ A preset is a line of colours (body, trim, second trim, number fill, number outl
 | `SOCCER_NATIONS` | `@johnmorrisdotca/senshu-jerseys/presets/soccer-nations` | 85 |
 | `RUGBY` | `@johnmorrisdotca/senshu-jerseys/presets/rugby` | 54 |
 | `OFFICIALS` | `@johnmorrisdotca/senshu-jerseys/presets/officials` | 40 |
-| `HOCKEY_STYLES` | `@johnmorrisdotca/senshu-jerseys/presets/hockey-styles` | 24 |
 
 The officials' shirts (`OFFICIALS`, ids that start with `ref:`) are described, with their sources, in [officials.md](./officials.md).
 
@@ -325,7 +325,8 @@ The officials' shirts (`OFFICIALS`, ids that start with `ref:`) are described, w
 | `nhl:blues-1994-1998-blue` | St. Louis Blues | 1994-1998 | `#002a6e` `#c8102e` `#fcb514` |
 | `nhl:blues-1998-2025-blue` | St. Louis Blues | 1998-2025 | `#002f87` `#fcb514` `#041e42` |
 | `nhl:blues-1998-2025-white` | St. Louis Blues | 1998-2025 | `#fff` `#002f87` `#fcb514` |
-| `nhl:blues-2025-home` | St. Louis Blues | 2025- | `#002f87` `#fcb514` `#fff` |
+| `nhl:blues-2025-home` | St. Louis Blues | 2025- | `#0072ce` `#ffb81c` `#fff` |
+| `nhl:blues-2025-away` | St. Louis Blues | 2025- | `#fff` `#0072ce` `#ffb81c` |
 | `nhl:kings-1967-1980-purple` | Los Angeles Kings | 1967-1980 | `#4d2f8a` `#ffc72c` `#fff` |
 | `nhl:kings-1967-1980-gold` | Los Angeles Kings | 1967-1980 | `#ffc72c` `#4d2f8a` `#fff` |
 | `nhl:kings-1980-1988-purple` | Los Angeles Kings | 1980-1988 | `#4d2f8a` `#ffc72c` `#fff` |
@@ -631,6 +632,35 @@ The officials' shirts (`OFFICIALS`, ids that start with `ref:`) are described, w
 | `hockey:shrinking-bands-2026-away` | Shrinking bands | 2026 | `#1b2a6b` `#fff` `#c8102e` |
 | `hockey:sawtooth-sleeves-2026-home` | Sawtooth sleeves | 2026 | `#151515` `#c8102e` `#fff` |
 | `hockey:sawtooth-sleeves-2026-away` | Sawtooth sleeves | 2026 | `#fff` `#151515` `#c8102e` |
+
+## HOCKEY_STYLES
+
+| Id | Team | Years | Colours (body, trim, second trim) |
+| --- | --- | --- | --- |
+| `style:canada-2026-home` | Canada | 2026 | `#d52b1e` `#fff` `#111` |
+| `style:canada-2026-away` | Canada | 2026 | `#fff` `#d52b1e` `#111` |
+| `style:usa-2026-home` | United States | 2026 | `#0a3161` `#fff` `#b31942` |
+| `style:usa-2026-away` | United States | 2026 | `#fff` `#0a3161` `#b31942` |
+| `style:sweden-2026-home` | Sweden | 2026 | `#006aa7` `#fecc00` `#fff` |
+| `style:sweden-2026-away` | Sweden | 2026 | `#fecc00` `#006aa7` `#fff` |
+| `style:finland-2026-home` | Finland | 2026 | `#fff` `#003580` |
+| `style:finland-2026-away` | Finland | 2026 | `#003580` `#fff` |
+| `style:czechia-2026-home` | Czechia | 2026 | `#d7141a` `#fff` `#11457e` |
+| `style:czechia-2026-away` | Czechia | 2026 | `#fff` `#d7141a` `#11457e` |
+| `style:slovakia-2026-home` | Slovakia | 2026 | `#fff` `#0b4ea2` `#ee1c25` |
+| `style:slovakia-2026-away` | Slovakia | 2026 | `#0b4ea2` `#fff` `#ee1c25` |
+| `style:switzerland-2026-home` | Switzerland | 2026 | `#d52b1e` `#fff` |
+| `style:switzerland-2026-away` | Switzerland | 2026 | `#fff` `#d52b1e` |
+| `style:germany-2026-home` | Germany | 2026 | `#fff` `#111` `#dd0000` |
+| `style:germany-2026-away` | Germany | 2026 | `#111` `#fff` `#dd0000` |
+| `style:latvia-2026-home` | Latvia | 2026 | `#9e3039` `#fff` |
+| `style:latvia-2026-away` | Latvia | 2026 | `#fff` `#9e3039` |
+| `style:norway-2026-home` | Norway | 2026 | `#ba0c2f` `#fff` `#00205b` |
+| `style:norway-2026-away` | Norway | 2026 | `#fff` `#ba0c2f` `#00205b` |
+| `style:japan-2026-home` | Japan | 2026 | `#fff` `#bc002d` `#1b2a6b` |
+| `style:japan-2026-away` | Japan | 2026 | `#bc002d` `#fff` `#1b2a6b` |
+| `style:france-2026-home` | France | 2026 | `#0055a4` `#fff` `#ef4135` |
+| `style:france-2026-away` | France | 2026 | `#fff` `#0055a4` `#ef4135` |
 
 ## MLB
 
@@ -1631,32 +1661,3 @@ The officials' shirts (`OFFICIALS`, ids that start with `ref:`) are described, w
 | `ref:rugby-union-yellow` | Rugby union referee, yellow | 2020s | `#f7e017` `#111` |
 | `ref:lacrosse-boys` | Lacrosse official, boys' game | 2020s | `#fff` `#101010` |
 | `ref:lacrosse-girls` | Lacrosse official, girls' game | 2020s | `#fff` `#101010` |
-
-## HOCKEY_STYLES
-
-| Id | Team | Years | Colours (body, trim, second trim) |
-| --- | --- | --- | --- |
-| `style:canada-2026-home` | Canada | 2026 | `#d52b1e` `#fff` `#111` |
-| `style:canada-2026-away` | Canada | 2026 | `#fff` `#d52b1e` `#111` |
-| `style:usa-2026-home` | United States | 2026 | `#0a3161` `#fff` `#b31942` |
-| `style:usa-2026-away` | United States | 2026 | `#fff` `#0a3161` `#b31942` |
-| `style:sweden-2026-home` | Sweden | 2026 | `#006aa7` `#fecc00` `#fff` |
-| `style:sweden-2026-away` | Sweden | 2026 | `#fecc00` `#006aa7` `#fff` |
-| `style:finland-2026-home` | Finland | 2026 | `#fff` `#003580` |
-| `style:finland-2026-away` | Finland | 2026 | `#003580` `#fff` |
-| `style:czechia-2026-home` | Czechia | 2026 | `#d7141a` `#fff` `#11457e` |
-| `style:czechia-2026-away` | Czechia | 2026 | `#fff` `#d7141a` `#11457e` |
-| `style:slovakia-2026-home` | Slovakia | 2026 | `#fff` `#0b4ea2` `#ee1c25` |
-| `style:slovakia-2026-away` | Slovakia | 2026 | `#0b4ea2` `#fff` `#ee1c25` |
-| `style:switzerland-2026-home` | Switzerland | 2026 | `#d52b1e` `#fff` |
-| `style:switzerland-2026-away` | Switzerland | 2026 | `#fff` `#d52b1e` |
-| `style:germany-2026-home` | Germany | 2026 | `#fff` `#111` `#dd0000` |
-| `style:germany-2026-away` | Germany | 2026 | `#111` `#fff` `#dd0000` |
-| `style:latvia-2026-home` | Latvia | 2026 | `#9e3039` `#fff` |
-| `style:latvia-2026-away` | Latvia | 2026 | `#fff` `#9e3039` |
-| `style:norway-2026-home` | Norway | 2026 | `#ba0c2f` `#fff` `#00205b` |
-| `style:norway-2026-away` | Norway | 2026 | `#fff` `#ba0c2f` `#00205b` |
-| `style:japan-2026-home` | Japan | 2026 | `#fff` `#bc002d` `#1b2a6b` |
-| `style:japan-2026-away` | Japan | 2026 | `#bc002d` `#fff` `#1b2a6b` |
-| `style:france-2026-home` | France | 2026 | `#0055a4` `#fff` `#ef4135` |
-| `style:france-2026-away` | France | 2026 | `#fff` `#0055a4` `#ef4135` |
