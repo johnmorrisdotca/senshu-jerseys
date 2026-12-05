@@ -29,6 +29,8 @@ Every option of `renderJersey` is an attribute. The drawing is in an open shadow
 
 The element starts with the preset's options, applies the `options` property and then applies its attributes. Write `chest-band="false"` or `sleeve-numbers="false"` to clear those options. `play()`, `pause()` and `togglePlay()` control the turn. Changing `autoplay`, `speed`, `direction` or `yaw` applies to an active turn. The element cleans up when it is removed from the page.
 
+In `chest-badges`, use `art-uri` with percent-encoded SVG artwork when it contains either delimiter (`;` or `|`). The embed helpers encode these automatically.
+
 ```js
 import { SENSHU_ATTRIBUTES, SENSHU_TAG } from "@johnmorrisdotca/senshu-jerseys/element";
 

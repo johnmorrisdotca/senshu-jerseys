@@ -29,6 +29,8 @@
 
 プリセットの設定に `options` プロパティを重ね、最後に属性を適用します。`chest-band="false"` や `sleeve-numbers="false"` で設定を解除できます。`play()`、`pause()`、`togglePlay()` で回転を操作できます。回転表示中の `autoplay`、`speed`、`direction`、`yaw` の変更はその場で反映されます。要素をページから削除すると回転も終了します。
 
+`chest-badges` の SVG に区切り文字（`;` または `|`）が含まれる場合は、パーセントエンコードして `art-uri` に指定します。埋め込みコードを生成する関数は自動で変換します。
+
 ```js
 import { SENSHU_ATTRIBUTES, SENSHU_TAG } from "@johnmorrisdotca/senshu-jerseys/element";
 

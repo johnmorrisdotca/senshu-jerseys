@@ -44,6 +44,18 @@ test("false attributes can override an enabled preset or options property", () =
   assert.deepEqual(S.optionsFromAttributes((name) => attrs[name] ?? null), options);
 });
 
+test("chest badge artwork can contain SVG style and text delimiters", () => {
+  const art = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><title>A|B</title><circle cx="5" cy="5" r="4" style="fill:blue;stroke:white" opacity="50%"/></svg>';
+  const options: S.JerseyOptions = { chestBadges: [{ kind: "patch", art }, { kind: "A", side: "right" }] };
+  const attrs = S.attributesFromOptions(options);
+  const markup = S.renderJersey(options);
+  assert.ok(markup.includes("<image "));
+  assert.match(attrs["chest-badges"] ?? "", /art-uri:/);
+  assert.equal(S.renderJersey(S.optionsFromAttributes((name) => attrs[name] ?? null)), markup);
+  assert.equal(S.renderJersey(S.jerseyFromParams(S.jerseyToParams(options))), markup);
+  assert.deepEqual(S.jerseyFromParams(new URLSearchParams("chest-badges=kind%3Apatch%3Bart-uri%3A%25")).chestBadges, [{ kind: "patch" }]);
+});
+
 test("an attribute that is not valid is ignored, never thrown at", () => {
   const read = (name: string): string | null => ({ cut: "curling", colors: "red,#zzz", number: "<b>", "sleeve-stripes": "x", "sleeve-teeth": "not JSON", size: "-5", "chest-band": "1 2 3", view: "up" } as Record<string, string>)[name] ?? null;
   const o = S.optionsFromAttributes(read);

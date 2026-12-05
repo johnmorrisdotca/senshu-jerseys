@@ -63,7 +63,7 @@ const CHEST_TEXT = ["kind", "side", "text", "shape", "style", "art"] as const;
 
 /**
  * The chest badges from text: badges separated by `|`, each `key:value` pairs separated by `;`: `kind:C;side:left|kind:flag;side:right;flag:d52b1e+fff+d52b1e;flag-direction:vertical`. The keys are the badge's (`kind`, `side`,
- * `text`, `shape`, `size`, `dx`, `dy`, `fill`, `outline`, `ink`, `nudge`, `art`) and, for a flag, `flag` (its colours joined by `+`), `flag-direction`, `flag-canton` and `flag-disc`. A colour is with or without its `#`.
+ * `text`, `shape`, `size`, `dx`, `dy`, `fill`, `outline`, `ink`, `nudge`, `art`) and, for a flag, `flag` (its colours joined by `+`), `flag-direction`, `flag-canton` and `flag-disc`. A colour is with or without its `#`. Use `art-uri` for percent-encoded artwork.
  */
 export function chestFromText(text: string): ChestBadge[] {
   const out: ChestBadge[] = [];
@@ -79,7 +79,13 @@ export function chestFromText(text: string): ChestBadge[] {
       if (key === "flag") flag.stripes = value.split("+").map(bare);
       else if (key === "flag-direction") flag.direction = value;
       else if (key === "flag-canton" || key === "flag-disc") flag[key.slice(5)] = bare(value);
-      else if ((CHEST_TEXT as readonly string[]).includes(key)) d[key] = value;
+      else if (key === "art-uri") {
+        try {
+          d.art = decodeURIComponent(value);
+        } catch {
+          // Leave out malformed percent escapes.
+        }
+      } else if ((CHEST_TEXT as readonly string[]).includes(key)) d[key] = value;
       else if (CHEST_NUMERIC.has(key)) {
         if (/^-?\d+(?:\.\d+)?$/.test(value)) d[key] = Number(value);
       } else if (CHEST_COLOURS.has(key)) {
@@ -103,7 +109,11 @@ export function chestToText(badges: ChestBadge | readonly ChestBadge[], hash = t
       for (const key of [...CHEST_TEXT, "size", "dx", "dy", "fill", "outline", "ink", "nudge"] as const) {
         const v = b[key as keyof ChestBadge];
         if (v === undefined || v === null || v === "") continue;
-        parts.push(`${key}:${CHEST_COLOURS.has(key) && !hash && typeof v === "string" ? strip(v) : String(v)}`);
+        if (key === "art" && typeof v === "string" && /[;|]/.test(v)) {
+          parts.push(`art-uri:${v.replace(/[%|;]/g, encodeURIComponent)}`);
+        } else {
+          parts.push(`${key}:${CHEST_COLOURS.has(key) && !hash && typeof v === "string" ? strip(v) : String(v)}`);
+        }
       }
       const f = b.flag;
       if (f !== undefined && f !== null && typeof f === "object") {
