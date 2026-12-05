@@ -49,7 +49,7 @@ unpkg serves the same file at its own address:
 
 ## Choosing a CDN version
 
-A CDN address without a version follows the latest release, and this package is 0.x, where a minor version may change things ([upgrading](upgrading.md)). Write an exact version in anything you publish.
+A CDN address without a version follows the latest release. The package follows semantic versioning from 1.0.0 ([upgrading](upgrading.md)). Pin an exact version to keep the same drawings on a published page.
 
 ## Content-Security-Policy
 
