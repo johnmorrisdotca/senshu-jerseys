@@ -5,7 +5,7 @@ A preset records the colours and stripes of a team uniform, an official's shirt 
 are still owned and sold today. The colours and the stripe layouts are facts taken from the uniform sections of Wikipedia articles, Wikidata and the clubs' published colour codes and recorded here as data; no picture is copied.
 They are an honest reading, not a proof: where a layout could not be said with the stripes the renderer draws, the nearest plain one is used.
 
-Made from the built package by `node scripts/make-presets-doc.mjs`. `pnpm test:readme` checks that it is current. 1542 presets across 14 lists in 13 modules.
+Made from the built package by `node scripts/make-presets-doc.mjs`. `pnpm test:readme` checks that it is current. 1554 presets across 14 lists in 13 modules.
 
 ## What the one-line spec can say
 
@@ -40,12 +40,12 @@ A preset is a line of colours (body, trim, second trim, number fill, number outl
 | `HOCKEY_STYLES` | `@johnmorrisdotca/senshu-jerseys/presets/hockey-styles` | 24 |
 | `MLB` | `@johnmorrisdotca/senshu-jerseys/presets/mlb` | 182 |
 | `NBA` | `@johnmorrisdotca/senshu-jerseys/presets/nba` | 184 |
-| `NFL` | `@johnmorrisdotca/senshu-jerseys/presets/nfl` | 169 |
-| `CFL` | `@johnmorrisdotca/senshu-jerseys/presets/cfl` | 66 |
+| `NFL` | `@johnmorrisdotca/senshu-jerseys/presets/nfl` | 175 |
+| `CFL` | `@johnmorrisdotca/senshu-jerseys/presets/cfl` | 69 |
 | `IFAF` | `@johnmorrisdotca/senshu-jerseys/presets/cfl` | 10 |
-| `SOCCER` | `@johnmorrisdotca/senshu-jerseys/presets/soccer` | 165 |
+| `SOCCER` | `@johnmorrisdotca/senshu-jerseys/presets/soccer` | 166 |
 | `SOCCER_NATIONS` | `@johnmorrisdotca/senshu-jerseys/presets/soccer-nations` | 85 |
-| `RUGBY` | `@johnmorrisdotca/senshu-jerseys/presets/rugby` | 54 |
+| `RUGBY` | `@johnmorrisdotca/senshu-jerseys/presets/rugby` | 56 |
 | `OFFICIALS` | `@johnmorrisdotca/senshu-jerseys/presets/officials` | 40 |
 
 The officials' shirts (`OFFICIALS`, ids that start with `ref:`) are described, with their sources, in [officials.md](./officials.md).
@@ -1211,6 +1211,12 @@ The officials' shirts (`OFFICIALS`, ids that start with `ref:`) are described, w
 | `nfl:sdchargers-2007-2016-home` | San Diego Chargers | 2007-2016 | `#0080c6` `#ffc20e` `#002a5e` |
 | `nfl:chargers-2017-home` | Los Angeles Chargers | 2017- | `#0080c6` `#ffc20e` `#fff` |
 | `nfl:chargers-2017-away` | Los Angeles Chargers | 2017- | `#fff` `#0080c6` `#ffc20e` |
+| `nfl:chargers-2020-home` | Los Angeles Chargers | 2020- | `#007bbc` `#ffc20e` |
+| `nfl:chargers-2020-away` | Los Angeles Chargers | 2020- | `#fff` `#007bbc` `#ffc20e` |
+| `nfl:chargers-2020-royal` | Los Angeles Chargers | 2020 | `#003594` `#ffc20e` |
+| `nfl:chargers-2020-navy` | Los Angeles Chargers | 2020 | `#002a5e` `#ffc20e` |
+| `nfl:chargers-2025-gold` | Los Angeles Chargers | 2025 | `#ffc20e` `#005489` |
+| `nfl:chargers-2025-navy` | Los Angeles Chargers | 2025 | `#002a5e` `#ffc20e` |
 
 ## CFL
 
@@ -1224,6 +1230,8 @@ The officials' shirts (`OFFICIALS`, ids that start with `ref:`) are described, w
 | `cfl:argonauts-1996-2015-away` | Toronto Argonauts | 1996-2015 | `#fff` `#0b2d62` `#5cb3e0` |
 | `cfl:argonauts-2016-home` | Toronto Argonauts | 2016- | `#5cb3e0` `#0b2d62` `#fff` |
 | `cfl:argonauts-2016-away` | Toronto Argonauts | 2016- | `#fff` `#0b2d62` `#5cb3e0` |
+| `cfl:argonauts-2022-home` | Toronto Argonauts | 2022 | `#0b2d62` `#5cb3e0` `#fff` |
+| `cfl:argonauts-2023-away` | Toronto Argonauts | 2023 | `#fff` `#0b2d62` `#5cb3e0` |
 | `cfl:tigercats-1960s-home` | Hamilton Tiger-Cats | 1960s | `#fdb913` `#000` `#fff` |
 | `cfl:tigercats-1960s-away` | Hamilton Tiger-Cats | 1960s | `#fff` `#000` `#fdb913` |
 | `cfl:tigercats-1980s-home` | Hamilton Tiger-Cats | 1980s | `#000` `#fdb913` `#fff` |
@@ -1236,6 +1244,7 @@ The officials' shirts (`OFFICIALS`, ids that start with `ref:`) are described, w
 | `cfl:bluebombers-1980s-away` | Winnipeg Blue Bombers | 1980s | `#fff` `#0033a0` `#ffb81c` |
 | `cfl:bluebombers-2000-home` | Winnipeg Blue Bombers | 2000- | `#003594` `#ffb81c` |
 | `cfl:bluebombers-2000-away` | Winnipeg Blue Bombers | 2000- | `#fff` `#003594` `#ffb81c` |
+| `cfl:bluebombers-2022-away` | Winnipeg Blue Bombers | 2022 | `#fff` `#0033a0` `#ffb81c` |
 | `cfl:roughriders-1924-1947-home` | Saskatchewan Roughriders | 1924-1947 | `#c8102e` `#000` |
 | `cfl:roughriders-1924-1947-away` | Saskatchewan Roughriders | 1924-1947 | `#fff` `#c8102e` `#000` |
 | `cfl:roughriders-1948-1984-home` | Saskatchewan Roughriders | 1948-1984 | `#00693c` `#fff` |
@@ -1305,6 +1314,7 @@ The officials' shirts (`OFFICIALS`, ids that start with `ref:`) are described, w
 | `soccer:arsenal-1950-1970-home` | Arsenal | 1950-1970 | `#d11` `#fff` |
 | `soccer:arsenal-1970-1990-home` | Arsenal | 1970-1990 | `#d11` `#fff` |
 | `soccer:arsenal-1970-1980-away` | Arsenal | 1970-1980 | `#fd0` `#135` |
+| `soccer:arsenal-2025-2026-home` | Arsenal | 2025-2026 | `#d11` `#fff` |
 | `soccer:liverpool-1950-1964-home` | Liverpool | 1950-1964 | `#c11` `#fff` |
 | `soccer:liverpool-1964-1990-home` | Liverpool | 1964-1990 | `#c11` `#fff` |
 | `soccer:liverpool-1970-1990-away` | Liverpool | 1970-1990 | `#fff` `#c11` |
@@ -1565,6 +1575,8 @@ The officials' shirts (`OFFICIALS`, ids that start with `ref:`) are described, w
 | `rugby:nz-1905-1990-home` | New Zealand | 1905-1990 | `#000` `#fff` |
 | `rugby:nz-1990-2000-home` | New Zealand | 1990-2000 | `#000` `#fff` |
 | `rugby:nz-1980-2000-away` | New Zealand | 1980-2000 | `#fff` `#000` |
+| `rugby:nz-2024-home` | New Zealand | 2024 | `#101010` `#fff` |
+| `rugby:nz-2025-home` | New Zealand | 2025 | `#101010` `#181818` `#fff` |
 | `rugby:rsa-1950-1990-home` | South Africa | 1950-1990 | `#093` `#fd0` |
 | `rugby:rsa-1995-home` | South Africa | 1995 | `#093` `#fd0` |
 | `rugby:rsa-1995-2000-away` | South Africa | 1995-2000 | `#fff` `#093` `#fd0` |

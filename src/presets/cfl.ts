@@ -27,6 +27,11 @@ export const CFL = defineLeague("cfl", "football", {
   ["argonauts", "1996-2015", "away", "fff 0b2d62 5cb3e0 0b2d62 5cb3e0 ss=2 he=5cb3e0 pt=fff"],  // unsure: details
   ["argonauts", "2016-", "home", "5cb3e0 0b2d62 fff fff 0b2d62 ss=0 he=5cb3e0 pt=0b2d62"],  // unsure: details
   ["argonauts", "2016-", "away", "fff 0b2d62 5cb3e0 0b2d62 5cb3e0 ss=0 he=5cb3e0 pt=fff"],  // unsure: details
+  // https://press.cfl.ca/blue-bombers-and-argonauts-arrive-for-109th-grey-cup
+  // https://www.youtube.com/watch?v=BlfCO21Kts4 (club game footage)
+  ["argonauts", "2022", "home", "0b2d62 5cb3e0 fff 5cb3e0 fff cc=0 ss=0 sn=1 he=0b2d62 pt=0b2d62 ptt=5cb3e0 pb=6.1"],  // unsure: number edge and pants stripe width
+  // https://www.argonauts.ca/2023/10/23/argos-play-spoiler-at-mosaic/ (the white jersey at Saskatchewan)
+  ["argonauts", "2023", "away", "fff 0b2d62 5cb3e0 0b2d62 5cb3e0 cc=0 ss=0 sn=1 he=5cb3e0 pt=0b2d62 ptt=fff pb=6.1"],  // unsure: pants stripe width
 
   // https://en.wikipedia.org/wiki/Hamilton_Tiger-Cats#Logos_and_uniforms (black and gold)
   ["tigercats", "1960s", "home", "fdb913 000 fff 000 - ss=2 sn=1 he=000 pt=000"],  // unsure: gold home jersey
@@ -43,6 +48,9 @@ export const CFL = defineLeague("cfl", "football", {
   ["bluebombers", "1980s", "away", "fff 0033a0 ffb81c 0033a0 ffb81c ss=3 sn=1 he=0033a0 pt=ffb81c"],  // unsure: stripe layout
   ["bluebombers", "2000-", "home", "003594 ffb81c - ffb81c fff ss=0 he=003594 pt=003594"],  // unsure: details
   ["bluebombers", "2000-", "away", "fff 003594 ffb81c 003594 ffb81c ss=0 he=003594 pt=fff"],  // unsure: details
+  // https://press.cfl.ca/blue-bombers-and-argonauts-arrive-for-109th-grey-cup
+  // https://www.youtube.com/watch?v=w-4hdlBakrw (league game footage)
+  ["bluebombers", "2022", "away", "fff 0033a0 ffb81c 0033a0 ffb81c cc=1 ss=3.1.2.2.3.1 sn=1 he=ffb81c pt=ffb81c ptt=0033a0 pb=6.1"],  // unsure: stripe widths and number edge
 
   // https://en.wikipedia.org/wiki/Saskatchewan_Roughriders#Logos_and_uniforms (green and white since 1948, red and black before)
   ["roughriders", "1924-1947", "home", "c8102e 000 - fff - ss=2 he=000 pt=000"],  // unsure: red and black Regina Roughriders

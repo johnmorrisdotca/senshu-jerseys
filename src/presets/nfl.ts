@@ -282,4 +282,14 @@ export const NFL = defineLeague("nfl", "football", {
   ["sdchargers", "2007-2016", "home", "0080c6 ffc20e 002a5e fff 002a5e ss=0 he=002a5e pt=ffc20e"],
   ["chargers", "2017-", "home", "0080c6 ffc20e fff ffc20e fff ss=0 he=0080c6 pt=0080c6"],  // unsure: number outline
   ["chargers", "2017-", "away", "fff 0080c6 ffc20e 0080c6 ffc20e ss=0 he=0080c6 pt=fff"],
+  // https://www.chargers.com/team/history/uniform-history/2020-present
+  // The club gives the number colours and white shells. The shoulder and pants bolts are team marks.
+  ["chargers", "2020-", "home", "007bbc ffc20e - fff ffc20e cc=0 ss=0 he=fff pt=fff"],
+  ["chargers", "2020-", "away", "fff 007bbc ffc20e 007bbc ffc20e cc=0 ss=0 he=fff pt=ffc20e"],
+  ["chargers", "2020", "royal", "003594 ffc20e - ffc20e fff cc=0 ss=0 he=fff pt=003594"],
+  ["chargers", "2020", "navy", "002a5e ffc20e - fff ffc20e cc=0 ss=0 he=fff pt=002a5e"],
+  // https://www.chargers.com/news/modern-nostalgia-bolts-introduce-new-charger-power-super-chargers-alternate-uniforms
+  // https://www.chargers.com/uniform (number colours and helmet shells)
+  ["chargers", "2025", "gold", "ffc20e 005489 - fff 005489 cc=0 ss=0 he=fff pt=ffc20e"],
+  ["chargers", "2025", "navy", "002a5e ffc20e - fff ffc20e cc=0 ss=0 he=002a5e pt=002a5e"], // unsure: only the outer colour of the number's two outlines is drawn
 ]);

@@ -13,6 +13,7 @@ A preset (`src/presets/`) records a team's uniform of one era as colours and str
 | The Alberta Sports Hall of Fame, the Illinois High School Association's Sports Officials Handbook, and FootyHeadlines on referee kit ranges | The year the NHL's striped sweater began, high school and lacrosse stripes, the colours of recent soccer referee kits | Facts |
 | Wikidata | Team names and colour values | CC0 |
 | Clubs' own published colour codes and brand pages | Colour values | Facts |
+| Club, league and uniform maker announcements listed in [docs/references.md](docs/references.md) | Uniform dates, garment colours, stripe layouts and number colours | Facts |
 
 No picture is taken from Wikimedia Commons or anywhere else: uniform images and diagrams (including the kit diagrams on Wikimedia Commons and the era pages of nhluniforms.com, which the NHL and national hockey presets were checked against) are looked at only as a reference, never traced or copied.
 

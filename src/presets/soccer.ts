@@ -146,6 +146,9 @@ export const SOCCER = defineLeague("soccer", "soccer",
     ["arsenal", "1950-1970", "home", "d11 fff sc=1 co=v pt=fff sk=fff"],
     ["arsenal", "1970-1990", "home", "d11 fff sc=1 pt=fff sk=fff skt=d11"],
     ["arsenal", "1970-1980", "away", "fd0 135 co=v pt=135 sk=135 skt=fd0"], // unsure: collar and sock trim
+    // https://www.arsenal.com/feature/the-details-behind-our-202526-adidas-home-kit-agBqO5r0tMHx
+    // https://www.adidas.com/om/en/arsenal-25-26-home-authentic-jersey/JI9516.html (red body, white sleeves, crewneck)
+    ["arsenal", "2025-2026", "home", "d11 fff - fff - sc=1 cc=0 co=c pt=fff sk=d11"], // unsure: number colour across competitions
     // https://en.wikipedia.org/wiki/Liverpool_F.C.#Colours_and_badge
     ["liverpool", "1950-1964", "home", "c11 fff co=v pt=fff sk=c11"], // unsure: sock tops
     ["liverpool", "1964-1990", "home", "c11 fff co=v pt=c11 sk=c11 skt=fff"],

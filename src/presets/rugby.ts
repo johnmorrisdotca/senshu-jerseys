@@ -47,6 +47,11 @@ export const RUGBY = defineLeague("rugby", "rugby",
     ["nz", "1905-1990", "home", "000 fff pt=000 sk=000 skt=fff"],
     ["nz", "1990-2000", "home", "000 fff pt=000 sk=000 skt=fff"], // unsure: collar and cuff trim
     ["nz", "1980-2000", "away", "fff 000 pt=000 sk=000 skt=fff"], // unsure: the white away, its eras and trim
+    // https://www.allblacks.com/news/preview-all-blacks-v-england-dunedin
+    // https://news.adidas.com/rugby/adidas-and-new-zealand-rugby-celebrate-25-years-of-rugby-s-most-successful-partnership-with-new-kit-/s/918bde0e-0811-46b1-90b6-72b8538fb835
+    ["nz", "2024", "home", "101010 fff - fff - sl=s co=p pt=101010 sk=101010"],
+    // https://news.adidas.com/rugby/adidas-and-new-zealand-rugby-launch-2025-all-blacks-jersey/s/ad9447d9-d5bb-4bfd-9a66-c160a7eb5869
+    ["nz", "2025", "home", "101010 181818 fff fff - sl=s co=p cc=2 p=h r=25.0.9.1 ps=0 pt=101010 sk=101010"], // unsure: tonal hoop widths and shade
     // https://en.wikipedia.org/wiki/South_Africa_national_rugby_union_team#Kit
     ["rsa", "1950-1990", "home", "093 fd0 pt=fff sk=093 skt=fd0"],
     ["rsa", "1995", "home", "093 fd0 pt=fff sk=093 skt=fd0 ss=1"], // unsure: cuff trim

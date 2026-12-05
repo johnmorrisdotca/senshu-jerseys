@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Added dated Toronto and Winnipeg CFL uniforms, the Chargers' 2020 and 2025 sets, Arsenal's 2025–26 home kit and New Zealand's 2024 and 2025 rugby home shirts from club, league and maker references.
+
 ## [1.2.0] - 2026-12-06
 
 - Corrected the README's npm status, clarified the preset catalogue and iframe dimensions, and extended the README example check to nested guides.
