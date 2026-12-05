@@ -6,6 +6,15 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
+French, as a third language for the package's own words.
+
+- **`language: "fr"`.** `LANGUAGE_IDS` is `["en", "ja", "fr"]`. A jersey's, a kit's, a cap's, a helmet's, a banner's and a judogi's accessible title (and a judogi's description) are written in French when asked, for every renderer and the element's `language` attribute. A womens fit reads *Chandail de hockey pour femmes*.
+- **French names** in `CUT_NAMES`, `PATTERN_NAMES`, `JUDOGI_BELT_LABELS`, `THREAD_LABELS`, `PATCH_COLOUR_LABELS`, `ZEKKEN_INK_LABELS` and `LABEL_COLOUR_LABELS` (each entry is now `{ en, ja, fr }`). The French follows Canadian usage where it differs: *chandail*, *soccer*, *bas*, a *brune* belt.
+- `test/languages.test.ts` holds every name table to all three languages, with no entry left empty or copied from the English where the words differ, and checks the French titles.
+- Unchanged: the demo stays in English and Japanese, and the preset team names stay in English and Japanese.
+
 ## [1.0.0] - 2026-12-03
 
 This is the first stable version. From here the package follows semantic versioning: a patch fixes without changing any drawing, a minor adds presets and options and redraws presets (always listed here and in `revisions.json`), and a major removes an id or an export or breaks the API. A preset id is never removed. To keep a jersey looking exactly as it does, pin an exact version: old versions stay on npm and on the CDN.
