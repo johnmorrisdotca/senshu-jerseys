@@ -9,6 +9,7 @@ All notable changes to this project are written here. The format follows
 - Corrected the README's npm status, clarified the preset catalogue and iframe dimensions, and extended the README example check to nested guides.
 - Fixed HTML and iframe embeds that lost accessible descriptions, RGB colours, shrinking stripes, sawtooth sleeves or explicitly disabled options.
 - Made changes to `autoplay`, `speed` and `yaw` apply to an already turnable `<senshu-jersey>`.
+- Redrew `nhl:blues-2025-home` from the club's 2025 uniform references and added `nhl:blues-2025-away`.
 
 ## [1.0.0] - 2026-12-03
 

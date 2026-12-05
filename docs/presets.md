@@ -5,7 +5,7 @@ A preset records the colours and stripes of a team uniform, an official's shirt 
 are still owned and sold today. The colours and the stripe layouts are facts taken from the uniform sections of Wikipedia articles, Wikidata and the clubs' published colour codes and recorded here as data; no picture is copied.
 They are an honest reading, not a proof: where a layout could not be said with the stripes the renderer draws, the nearest plain one is used.
 
-Made from the built package by `node scripts/make-presets-doc.mjs`. `pnpm test:readme` checks that it is current. 1541 presets across 14 lists in 13 modules.
+Made from the built package by `node scripts/make-presets-doc.mjs`. `pnpm test:readme` checks that it is current. 1542 presets across 14 lists in 13 modules.
 
 ## What the one-line spec can say
 
@@ -34,7 +34,7 @@ A preset is a line of colours (body, trim, second trim, number fill, number outl
 | Module | Import | Presets |
 | --- | --- | --- |
 | `NHL_CLASSIC` | `@johnmorrisdotca/senshu-jerseys/presets/nhl-classic` | 208 |
-| `NHL` | `@johnmorrisdotca/senshu-jerseys/presets/nhl` | 211 |
+| `NHL` | `@johnmorrisdotca/senshu-jerseys/presets/nhl` | 212 |
 | `HOCKEY_NATIONS` | `@johnmorrisdotca/senshu-jerseys/presets/hockey-nations` | 139 |
 | `HOCKEY_PATTERNS` | `@johnmorrisdotca/senshu-jerseys/presets/hockey-patterns` | 4 |
 | `HOCKEY_STYLES` | `@johnmorrisdotca/senshu-jerseys/presets/hockey-styles` | 24 |
@@ -325,7 +325,8 @@ The officials' shirts (`OFFICIALS`, ids that start with `ref:`) are described, w
 | `nhl:blues-1994-1998-blue` | St. Louis Blues | 1994-1998 | `#002a6e` `#c8102e` `#fcb514` |
 | `nhl:blues-1998-2025-blue` | St. Louis Blues | 1998-2025 | `#002f87` `#fcb514` `#041e42` |
 | `nhl:blues-1998-2025-white` | St. Louis Blues | 1998-2025 | `#fff` `#002f87` `#fcb514` |
-| `nhl:blues-2025-home` | St. Louis Blues | 2025- | `#002f87` `#fcb514` `#fff` |
+| `nhl:blues-2025-home` | St. Louis Blues | 2025- | `#0072ce` `#ffb81c` `#fff` |
+| `nhl:blues-2025-away` | St. Louis Blues | 2025- | `#fff` `#0072ce` `#ffb81c` |
 | `nhl:kings-1967-1980-purple` | Los Angeles Kings | 1967-1980 | `#4d2f8a` `#ffc72c` `#fff` |
 | `nhl:kings-1967-1980-gold` | Los Angeles Kings | 1967-1980 | `#ffc72c` `#4d2f8a` `#fff` |
 | `nhl:kings-1980-1988-purple` | Los Angeles Kings | 1980-1988 | `#4d2f8a` `#ffc72c` `#fff` |

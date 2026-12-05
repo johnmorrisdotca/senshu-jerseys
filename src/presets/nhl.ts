@@ -148,8 +148,9 @@ export const NHL = defineLeague(
     // 1998-2025: lighter blue back, navy replaces red
     ["blues", "1998-2025", "blue", "002f87 fcb514 041e42 fcb514 041e42 ss=4.0.3.2.8.1.3.2 hs=4.0.3.2.8.1.3.2 co=l pt=002f87"],
     ["blues", "1998-2025", "white", "fff 002f87 fcb514 002f87 - ss=4.0.3.2.8.1.3.2 hs=4.0.3.2.8.1.3.2 p=y y=c pa=1 co=l pt=002f87"],
-    // unsure: 2025 home built on the 2017 heritage jersey: gold and white chest and sleeve stripes
-    ["blues", "2025-", "home", "002f87 fcb514 fff fcb514 002f87 ss=4.0.3.2.10.1.3.2 hs=0 cb=2.2.8.1.2.2 cy=100 co=l pt=002f87"],
+    // https://www.nhl.com/blues/team/brand — the 2025 home and road uniforms and the PMS 285 and 1235 swatches.
+    ["blues", "2025-", "home", "0072ce ffb81c fff ffb81c - ss=24.0.3.2.1.0.11.1.1.0.3.2 hs=7.0.3.2.1.0.11.1.1.0.3.2 co=c cc=1 pt=0072ce sk=0072ce skt=ffb81c sb=6.0.2.2.5.1.2.2"], // unsure: band widths
+    ["blues", "2025-", "away", "fff 0072ce ffb81c 0072ce 0072ce ss=24.0.4.1.11.2.4.1 hs=7.0.4.1.11.2.4.1 y=c co=c pt=0072ce sk=fff skt=0072ce sb=6.0.2.1.5.2.2.1"], // unsure: band widths; the fine stripes on the shoulder yoke are simplified
 
     // https://en.wikipedia.org/wiki/Los_Angeles_Kings#Team_identity
     // 1967-80: Forum blue (a purple, unsure: the shade) and gold; gold pants with the gold jersey 1970-79
