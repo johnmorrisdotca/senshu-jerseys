@@ -276,10 +276,18 @@ export const NFL = defineLeague("nfl", "football", {
   // https://en.wikipedia.org/wiki/Los_Angeles_Chargers#Logos_and_uniforms
   ["sdchargers", "1961-1973", "home", "0080c6 ffc20e fff fff - ss=2 sn=1 he=fff pt=fff"],  // unsure: details
   ["sdchargers", "1961-1973", "away", "fff 0080c6 ffc20e 0080c6 - ss=2 sn=1 he=fff pt=fff"],  // unsure: details
-  ["sdchargers", "1974-1987", "home", "fff 0080c6 ffc20e 0080c6 ffc20e ss=3 sn=1 he=fff pt=fff"],  // unsure: details
+  // https://www.chargers.com/team/history/uniform-history/1960-1984
+  // The shoulder stripes use plain bands. The bolts on the shoulders, helmets and pants are team marks.
+  ["sdchargers", "1968", "home", "007bbc fff - fff - cc=0 ss=0 ab=1.7.16 sn=1 he=fff pt=ffc20e"],  // unsure: shoulder band geometry
+  ["sdchargers", "1968", "away", "fff 007bbc - 007bbc - cc=0 ss=0 ab=1.7.16 sn=1 he=fff pt=ffc20e"],  // unsure: shoulder band geometry
+  ["sdchargers", "1974-1987", "home", "fff 003594 ffc20e 003594 ffc20e cc=0 ss=0 ab=1.7.16 sn=1 he=002a5e pt=ffc20e"],  // 1974 white home combination, one number outline
+  // https://www.chargers.com/team/history/uniform-history/1985-1999
   ["sdchargers", "1988-2006", "home", "002a5e ffc20e 0080c6 fff ffc20e ss=0 he=002a5e pt=ffc20e"],  // unsure: details
   ["sdchargers", "1988-2006", "away", "fff 002a5e ffc20e 002a5e ffc20e ss=0 he=002a5e pt=ffc20e"],  // unsure: details
-  ["sdchargers", "2007-2016", "home", "0080c6 ffc20e 002a5e fff 002a5e ss=0 he=002a5e pt=ffc20e"],
+  ["sdchargers", "1992", "home", "002a5e ffc20e - fff ffc20e cc=0 ss=0 sn=1 he=002a5e pt=002a5e"],
+  ["sdchargers", "1992", "away", "fff 002a5e ffc20e 002a5e ffc20e cc=0 ss=0 ab=1.7.16 sn=1 he=002a5e pt=fff"],  // unsure: shoulder band geometry
+  // https://www.chargers.com/team/history/uniform-history/2000-2019
+  ["sdchargers", "2007-2016", "home", "002a5e fff 007bbc fff 007bbc cc=0 ss=0 ab=1.7.16 sn=1 he=fff pt=fff"],  // 2013 collar, approximate shoulder placement
   ["chargers", "2017-", "home", "0080c6 ffc20e fff ffc20e fff ss=0 he=0080c6 pt=0080c6"],  // unsure: number outline
   ["chargers", "2017-", "away", "fff 0080c6 ffc20e 0080c6 ffc20e ss=0 he=0080c6 pt=fff"],
   // https://www.chargers.com/team/history/uniform-history/2020-present

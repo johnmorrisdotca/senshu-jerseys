@@ -5,7 +5,7 @@ A preset records the colours and stripes of a team uniform, an official's shirt 
 are still owned and sold today. The colours and the stripe layouts are facts taken from the uniform sections of Wikipedia articles, Wikidata and the clubs' published colour codes and recorded here as data; no picture is copied.
 They are an honest reading, not a proof: where a layout could not be said with the stripes the renderer draws, the nearest plain one is used.
 
-Made from the built package by `node scripts/make-presets-doc.mjs`. `pnpm test:readme` checks that it is current. 1554 presets across 14 lists in 13 modules.
+Made from the built package by `node scripts/make-presets-doc.mjs`. `pnpm test:readme` checks that it is current. 1558 presets across 14 lists in 13 modules.
 
 ## What the one-line spec can say
 
@@ -40,7 +40,7 @@ A preset is a line of colours (body, trim, second trim, number fill, number outl
 | `HOCKEY_STYLES` | `@johnmorrisdotca/senshu-jerseys/presets/hockey-styles` | 24 |
 | `MLB` | `@johnmorrisdotca/senshu-jerseys/presets/mlb` | 182 |
 | `NBA` | `@johnmorrisdotca/senshu-jerseys/presets/nba` | 184 |
-| `NFL` | `@johnmorrisdotca/senshu-jerseys/presets/nfl` | 175 |
+| `NFL` | `@johnmorrisdotca/senshu-jerseys/presets/nfl` | 179 |
 | `CFL` | `@johnmorrisdotca/senshu-jerseys/presets/cfl` | 69 |
 | `IFAF` | `@johnmorrisdotca/senshu-jerseys/presets/cfl` | 10 |
 | `SOCCER` | `@johnmorrisdotca/senshu-jerseys/presets/soccer` | 166 |
@@ -1205,10 +1205,14 @@ The officials' shirts (`OFFICIALS`, ids that start with `ref:`) are described, w
 | `nfl:raiders-2020-away` | Las Vegas Raiders | 2020- | `#fff` `#000` `#a5acaf` |
 | `nfl:sdchargers-1961-1973-home` | San Diego Chargers | 1961-1973 | `#0080c6` `#ffc20e` `#fff` |
 | `nfl:sdchargers-1961-1973-away` | San Diego Chargers | 1961-1973 | `#fff` `#0080c6` `#ffc20e` |
-| `nfl:sdchargers-1974-1987-home` | San Diego Chargers | 1974-1987 | `#fff` `#0080c6` `#ffc20e` |
+| `nfl:sdchargers-1968-home` | San Diego Chargers | 1968 | `#007bbc` `#fff` |
+| `nfl:sdchargers-1968-away` | San Diego Chargers | 1968 | `#fff` `#007bbc` |
+| `nfl:sdchargers-1974-1987-home` | San Diego Chargers | 1974-1987 | `#fff` `#003594` `#ffc20e` |
 | `nfl:sdchargers-1988-2006-home` | San Diego Chargers | 1988-2006 | `#002a5e` `#ffc20e` `#0080c6` |
 | `nfl:sdchargers-1988-2006-away` | San Diego Chargers | 1988-2006 | `#fff` `#002a5e` `#ffc20e` |
-| `nfl:sdchargers-2007-2016-home` | San Diego Chargers | 2007-2016 | `#0080c6` `#ffc20e` `#002a5e` |
+| `nfl:sdchargers-1992-home` | San Diego Chargers | 1992 | `#002a5e` `#ffc20e` |
+| `nfl:sdchargers-1992-away` | San Diego Chargers | 1992 | `#fff` `#002a5e` `#ffc20e` |
+| `nfl:sdchargers-2007-2016-home` | San Diego Chargers | 2007-2016 | `#002a5e` `#fff` `#007bbc` |
 | `nfl:chargers-2017-home` | Los Angeles Chargers | 2017- | `#0080c6` `#ffc20e` `#fff` |
 | `nfl:chargers-2017-away` | Los Angeles Chargers | 2017- | `#fff` `#0080c6` `#ffc20e` |
 | `nfl:chargers-2020-home` | Los Angeles Chargers | 2020- | `#007bbc` `#ffc20e` |
