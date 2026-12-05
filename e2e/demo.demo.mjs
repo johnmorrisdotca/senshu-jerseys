@@ -398,6 +398,40 @@ test("<senshu-jersey> draws from attributes, redraws when one changes, turns by 
   expect(result.left).toBe(0);
 });
 
+test("the element applies live yaw, autoplay and speed changes", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T00:01:00Z"));
+  await page.goto("/embed.html");
+  await page.evaluate(async () => {
+    await import("/dist/element-define.js");
+    const jersey = document.createElement("senshu-jersey");
+    jersey.style.cssText = "position: fixed; top: 0; left: 0";
+    jersey.setAttribute("turnable", "");
+    document.body.append(jersey);
+  });
+  const jersey = page.locator("senshu-jersey");
+  const yaw = () => jersey.evaluate((el) => el.yaw);
+  await jersey.evaluate((el) => el.setAttribute("yaw", "90"));
+  expect(await yaw()).toBe(90);
+  await jersey.evaluate((el) => el.setAttribute("autoplay", ""));
+  await page.clock.runFor(1000);
+  const defaultSpeed = (await yaw()) - 90;
+  expect(defaultSpeed).toBeGreaterThan(35);
+  expect(defaultSpeed).toBeLessThan(45);
+  await jersey.evaluate((el) => el.setAttribute("speed", "80"));
+  const before = await yaw();
+  await page.clock.runFor(1000);
+  expect((await yaw()) - before).toBeGreaterThan(70);
+  await jersey.evaluate((el) => el.removeAttribute("autoplay"));
+  const paused = await yaw();
+  await page.clock.runFor(1000);
+  expect(await yaw()).toBe(paused);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await jersey.evaluate((el) => el.setAttribute("autoplay", ""));
+  await page.clock.runFor(1000);
+  expect(await yaw()).toBe(paused);
+});
+
 test("a preset sets the colours and the cut, and the wall lists every preset, filters them and tries one", async ({ page }) => {
   await page.goto("/");
   const count = page.locator('[data-testid="wall-count"]');

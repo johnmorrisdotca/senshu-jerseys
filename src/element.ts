@@ -3,7 +3,7 @@ import { OPTION_ATTRIBUTES, optionsFromAttributes } from "./attrs.ts";
 import type { JerseyOptions } from "./options.ts";
 import { presetOptions } from "./registry.ts";
 import { renderJersey } from "./render.ts";
-import { bindTurn, jerseyFrame, turnDirection, type TurnHandle } from "./turn.ts";
+import { bindTurn, DEFAULT_TURN_SPEED, jerseyFrame, turnDirection, type TurnHandle } from "./turn.ts";
 
 /**
  * The tag of the element.
@@ -33,6 +33,10 @@ export const SENSHU_ATTRIBUTES = [...OPTION_ATTRIBUTES, "preset", "turnable", "a
 const Base: typeof HTMLElement = typeof HTMLElement === "undefined" ? (class {} as unknown as typeof HTMLElement) : HTMLElement;
 
 const STYLE = ":host{display:inline-block;line-height:0;max-width:100%}.box{display:block;outline-offset:3px}.box:focus-visible{outline:2px solid currentColor;border-radius:6px}svg{max-width:100%;height:auto}";
+const speedOf = (value: string | null): number => {
+  const speed = Number(value);
+  return Number.isFinite(speed) && speed > 0 ? speed : DEFAULT_TURN_SPEED;
+};
 
 /**
  * The `<senshu-jersey>` element: a jersey drawn from its attributes, turnable by hand or by itself.
@@ -97,7 +101,23 @@ export class SenshuJersey extends Base {
     this.#turn = undefined;
   }
 
-  attributeChangedCallback(): void {
+  attributeChangedCallback(name: string, previous: string | null, next: string | null): void {
+    if (previous === next) return;
+    const turn = this.#turn;
+    if (turn !== undefined) {
+      if (name === "speed") {
+        turn.setSpeed(speedOf(next));
+        return;
+      }
+      if (name === "yaw") {
+        turn.setYaw(Number(next));
+        return;
+      }
+      if (name === "autoplay" && (previous === null || next === null)) {
+        if (next === null) turn.pause();
+        else if (this.ownerDocument.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches !== true) turn.play();
+      }
+    }
     this.#schedule();
   }
 
@@ -129,10 +149,9 @@ export class SenshuJersey extends Base {
       box.innerHTML = volume && given.view !== "both" && given.kit !== true ? jerseyFrame({ ...options, yaw: Number.isFinite(still) ? still : 0 }) : renderJersey(given);
       return;
     }
-    const speed = Number(this.getAttribute("speed"));
     const yaw = Number(this.getAttribute("yaw"));
     if (this.#turn === undefined) {
-      this.#turn = bindTurn(box, options, { yaw: Number.isFinite(yaw) ? yaw : 0, autoPlay: this.hasAttribute("autoplay"), speed: Number.isFinite(speed) && speed > 0 ? speed : undefined, direction: turnDirection(this.getAttribute("direction")) });
+      this.#turn = bindTurn(box, options, { yaw: Number.isFinite(yaw) ? yaw : 0, autoPlay: this.hasAttribute("autoplay"), speed: speedOf(this.getAttribute("speed")), direction: turnDirection(this.getAttribute("direction")) });
     } else {
       this.#turn.setDirection(turnDirection(this.getAttribute("direction")));
       this.#turn.update(options);
