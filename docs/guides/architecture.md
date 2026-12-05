@@ -23,7 +23,7 @@ options ──► options.ts ──► cuts.ts ──► jersey.ts ──► svg
 - **`options.ts`** reads what comes from outside. Every value is checked against the lists of what it may be, a colour is read as `#rgb`, `#rrggbb` or `rgb()`, and text is cleaned. A value that is not allowed is replaced by the default: nothing throws.
 - **`cuts.ts`** holds each cut as a table of measures in a drawing 200 units wide (the middle of the shirt is x = 100), and what its sport's shirt carries: the sleeves, the collars, and where the number, the name, a crest and the patches go.
 - **`jersey.ts`** draws one side of a shirt: its silhouette, what the cut carries, its pattern, the cloth's folds and edge, and the number, name and crest.
-- **`svg.ts`** wraps the drawing: the root element, an accessible name from `title.ts` in English or Japanese, and the shared defs. **`render.ts`** is `renderJersey`: front, back or both side by side.
+- **`svg.ts`** wraps the drawing: the root element, an accessible name from `title.ts` in English, Japanese or French, and the shared defs. **`render.ts`** is `renderJersey`: front, back or both side by side.
 
 ```js
 import { renderJersey } from "@johnmorrisdotca/senshu-jerseys";

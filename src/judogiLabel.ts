@@ -51,7 +51,7 @@ export const LABEL_COLOURS = ["navy", "forest", "black", "wine", "cream"] as con
 export type LabelColour = (typeof LABEL_COLOURS)[number];
 
 /**
- * Each label colour's name in English and Japanese.
+ * Each label colour's name in English, Japanese and French.
  *
  * @example
  * ```ts
@@ -60,12 +60,12 @@ export type LabelColour = (typeof LABEL_COLOURS)[number];
  * console.log(Object.keys(LABEL_COLOUR_LABELS));
  * ```
  */
-export const LABEL_COLOUR_LABELS: Record<LabelColour, { en: string; ja: string }> = {
-  navy: { en: "Navy", ja: "紺" },
-  forest: { en: "Forest green", ja: "深緑" },
-  black: { en: "Black", ja: "黒" },
-  wine: { en: "Wine", ja: "えんじ" },
-  cream: { en: "Cream", ja: "生成り" },
+export const LABEL_COLOUR_LABELS: Record<LabelColour, { en: string; ja: string; fr: string }> = {
+  navy: { en: "Navy", ja: "紺", fr: "Bleu marine" },
+  forest: { en: "Forest green", ja: "深緑", fr: "Vert forêt" },
+  black: { en: "Black", ja: "黒", fr: "Noir" },
+  wine: { en: "Wine", ja: "えんじ", fr: "Bordeaux" },
+  cream: { en: "Cream", ja: "生成り", fr: "Crème" },
 };
 
 /** The cloth of each colour variant and the thread it is stitched in. */

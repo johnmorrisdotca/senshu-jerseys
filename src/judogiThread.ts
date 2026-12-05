@@ -35,7 +35,7 @@ export const THREAD_COLOURS = [
 export type ThreadColour = (typeof THREAD_COLOURS)[number];
 
 /**
- * The named presets: English name, Japanese name and the colour of the thread.
+ * The named presets: English, Japanese and French names of the thread colours.
  *
  * @example
  * ```ts
@@ -44,31 +44,31 @@ export type ThreadColour = (typeof THREAD_COLOURS)[number];
  * console.log(Object.keys(THREAD_LABELS).length);
  * ```
  */
-export const THREAD_LABELS: Record<ThreadColour, { en: string; ja: string }> = {
-  red: { en: "Red", ja: "赤" },
-  "gold-brown": { en: "Gold-brown", ja: "金茶" },
-  green: { en: "Green", ja: "緑" },
-  black: { en: "Black", ja: "黒" },
-  gold: { en: "Gold", ja: "ゴールド" },
-  "fluo-pink": { en: "Fluo pink", ja: "蛍光ピンク" },
-  pink: { en: "Pink", ja: "ピンク" },
-  blue: { en: "Blue", ja: "青" },
-  "yellow-green": { en: "Yellow-green", ja: "黄緑" },
-  white: { en: "White", ja: "白" },
-  silver: { en: "Silver", ja: "シルバー" },
-  "fluo-orange": { en: "Fluo orange", ja: "蛍光オレンジ" },
-  wine: { en: "Wine", ja: "えんじ" },
-  navy: { en: "Navy", ja: "紺" },
-  yellow: { en: "Yellow", ja: "黄" },
-  purple: { en: "Purple", ja: "紫" },
-  grey: { en: "Grey", ja: "グレー" },
-  "fluo-yellow": { en: "Fluo yellow", ja: "蛍光イエロー" },
-  brown: { en: "Brown", ja: "茶" },
-  "dark-navy": { en: "Dark navy", ja: "濃紺" },
-  indigo: { en: "Indigo", ja: "花紺" },
-  "light-blue": { en: "Light blue", ja: "水色" },
-  "silver-grey": { en: "Silver-grey", ja: "シルバーグレー" },
-  "fluo-green": { en: "Fluo green", ja: "蛍光グリーン" },
+export const THREAD_LABELS: Record<ThreadColour, { en: string; ja: string; fr: string }> = {
+  red: { en: "Red", ja: "赤", fr: "Rouge" },
+  "gold-brown": { en: "Gold-brown", ja: "金茶", fr: "Brun doré" },
+  green: { en: "Green", ja: "緑", fr: "Vert" },
+  black: { en: "Black", ja: "黒", fr: "Noir" },
+  gold: { en: "Gold", ja: "ゴールド", fr: "Or" },
+  "fluo-pink": { en: "Fluo pink", ja: "蛍光ピンク", fr: "Rose fluo" },
+  pink: { en: "Pink", ja: "ピンク", fr: "Rose" },
+  blue: { en: "Blue", ja: "青", fr: "Bleu" },
+  "yellow-green": { en: "Yellow-green", ja: "黄緑", fr: "Vert-jaune" },
+  white: { en: "White", ja: "白", fr: "Blanc" },
+  silver: { en: "Silver", ja: "シルバー", fr: "Argent" },
+  "fluo-orange": { en: "Fluo orange", ja: "蛍光オレンジ", fr: "Orange fluo" },
+  wine: { en: "Wine", ja: "えんじ", fr: "Bordeaux" },
+  navy: { en: "Navy", ja: "紺", fr: "Bleu marine" },
+  yellow: { en: "Yellow", ja: "黄", fr: "Jaune" },
+  purple: { en: "Purple", ja: "紫", fr: "Violet" },
+  grey: { en: "Grey", ja: "グレー", fr: "Gris" },
+  "fluo-yellow": { en: "Fluo yellow", ja: "蛍光イエロー", fr: "Jaune fluo" },
+  brown: { en: "Brown", ja: "茶", fr: "Brun" },
+  "dark-navy": { en: "Dark navy", ja: "濃紺", fr: "Bleu marine foncé" },
+  indigo: { en: "Indigo", ja: "花紺", fr: "Indigo" },
+  "light-blue": { en: "Light blue", ja: "水色", fr: "Bleu clair" },
+  "silver-grey": { en: "Silver-grey", ja: "シルバーグレー", fr: "Gris argent" },
+  "fluo-green": { en: "Fluo green", ja: "蛍光グリーン", fr: "Vert fluo" },
 };
 
 /**

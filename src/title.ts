@@ -16,7 +16,8 @@ import type { Resolved } from "./options.ts";
 export function titleOf(r: Resolved): string {
   if (r.title !== undefined) return r.title;
   const w = TITLE_WORDS[r.language];
-  const cut = (r.fit === "womens" ? w.womens : "") + CUT_NAMES[r.cut][r.language];
+  const name = CUT_NAMES[r.cut][r.language];
+  const cut = r.fit !== "womens" ? name : r.language === "fr" ? `${name} ${w.womens}` : w.womens + name;
   const number = r.number === undefined ? "" : r.language === "ja" ? `、${w.number}${r.number}` : `, ${w.number} ${r.number}`;
   const view = r.view === "both" ? w.both : r.view === "back" ? w.back : w.front;
   return r.language === "ja" ? `${cut}${number}（${view}）` : `${cut}${number}, ${view}`;
