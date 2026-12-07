@@ -1,5 +1,5 @@
-// The demo's pages, made from demo/index.html and the family's shared head, header, footer and language chooser (family-template.mjs), and the embed frame. The Pages build (site.mjs) writes
-// them into site/, and the dev server (dev.mjs) serves the same text, so the tests play the page that is published.
+// The demo's pages, made from demo/index.html and the family's shared head, header, footer and language chooser (family-template.mjs), and the embed frame. The Pages build (site.ts) writes
+// them into site/, and the dev server (dev.ts) serves the same text, so the tests play the page that is published.
 import { readFileSync } from "node:fs";
 
 import { transformSync } from "esbuild";
@@ -12,15 +12,15 @@ const TITLE = "Senshu Jerseys 選手: sports jerseys as SVG";
 const DESCRIPTION = "Jerseys, sweaters, kits, caps, helmets and retired-number banners as SVG strings, front and back, with optional 2.5D turning and a custom element. Zero dependencies.";
 
 /** A page's text with the family's blocks put in where its comments say. The page's words (both languages) are the table in demo/words.js. */
-function withFamily(html, { title, description }) {
+function withFamily(html: string, { title, description }: { title: string; description: string }) {
   return html
-    .replace("<!--family:head-->", familyHead({ id, title, description }))
+    .replace("<!--family:head-->", familyHead({ id, title, description, ogTitle: undefined, ogDescription: undefined }))
     .replace("<!--family:header-->", familyHeader({ id }))
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
     .replace("<!--family:footer-->", familyFooter({ id }))
     .replace(
       /<!--family:scripts ([\w.-]+)-->/,
-      (_, script) => `<script>${FAMILY_SCRIPT}</script>\n<script>window.senshuLanguage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)}, onChange: function (lang) { window.dispatchEvent(new CustomEvent("senshu-language", { detail: lang })); } });</script>\n<script type="module">import "./kazoku-ui/language-picker/define.js"; import "./kazoku-ui/theme-switch/define.js";</script>${script === "none" ? "" : `\n<script type="module" src="${script}"></script>`}`,
+      (_: string, script: string) => `<script>${FAMILY_SCRIPT}</script>\n<script>window.senshuLanguage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)}, onChange: function (lang) { window.dispatchEvent(new CustomEvent("senshu-language", { detail: lang })); } });</script>\n<script type="module">import "./kazoku-ui/language-picker/define.js"; import "./kazoku-ui/theme-switch/define.js";</script>${script === "none" ? "" : `\n<script type="module" src="${script}"></script>`}`,
     );
 }
 

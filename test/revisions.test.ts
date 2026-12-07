@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { LEDGER, NEXT, currentOf, hashOf, readLedger, shippedText, updateLedger } from "../scripts/revisions.mjs";
-import type { Ledger } from "../scripts/revisions.mjs";
+import { LEDGER, NEXT, currentOf, hashOf, readLedger, shippedText, updateLedger } from "../scripts/revisions.ts";
+import type { Ledger } from "../scripts/revisions.ts";
 import { renderJersey } from "../src/render.ts";
 import { PRESETS } from "../src/presets-entry.ts";
 import { RENAMED_IDS } from "../src/presets/renamed.ts";

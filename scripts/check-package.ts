@@ -11,11 +11,20 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
+  name: string;
+  version: string;
+  main: string;
+  module: string;
+  types: string;
+  files: string[];
+  exports: Record<string, string | { import: string; types: string; default: string }>;
+  dependencies?: Record<string, string>;
+};
 const windows = process.platform === "win32";
 const scratch = mkdtempSync(join(tmpdir(), "senshu-package-"));
 
-function run(command, args, cwd, viaShell = false) {
+function run(command: string, args: string[], cwd: string, viaShell = false) {
   const shell = viaShell && windows;
   const ran = spawnSync(shell && /[\\/]/.test(command) ? `"${command}"` : command, args, { cwd, encoding: "utf8", shell });
   if (ran.status !== 0) {
@@ -26,7 +35,7 @@ function run(command, args, cwd, viaShell = false) {
 }
 
 // 1. Pack, with npm.
-const packed = JSON.parse(run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], root, true));
+const packed = JSON.parse(run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], root, true)) as { filename: string; size: number; unpackedSize: number; files: { path: string }[] }[];
 const tarball = join(scratch, packed[0].filename);
 const inTarball = new Set(packed[0].files.map((file) => file.path));
 console.log(`ok   npm pack: ${packed[0].filename}, ${packed[0].files.length} files`);
@@ -38,7 +47,7 @@ if (shipped.length > 0) {
 console.log("ok   no demo, doc or picture is in the tarball");
 
 // 2. Everything package.json points at is in the tarball.
-const expand = (file) => {
+const expand = (file: string) => {
   if (!file.includes("*")) return [file];
   const [before, after] = file.replace(/^\.\//, "").split("*");
   return [...inTarball].filter((path) => path.startsWith(before) && path.endsWith(after));
@@ -86,7 +95,9 @@ for (const key of Object.keys(pkg.exports)) {
     entries.push(key === "." ? pkg.name : `${pkg.name}/${key.slice(2)}`);
     continue;
   }
-  const folder = pkg.exports[key].import.replace(/^\.\//, "").replace(/\*\.js$/, "");
+  const entry = pkg.exports[key];
+  if (typeof entry === "string") throw new Error(`Expected an import target for ${key}`);
+  const folder = entry.import.replace(/^\.\//, "").replace(/\*\.js$/, "");
   const names = [...inTarball].filter((path) => path.startsWith(folder) && path.endsWith(".js")).map((path) => path.slice(folder.length, -3));
   for (const name of names) entries.push(`${pkg.name}/${key.slice(2).replace("*", name)}`);
 }
@@ -118,7 +129,7 @@ console.log(`ok   import:  ${run(process.execPath, ["esm.mjs"], project).trim()}
 
 // 5. A page that wants one banner: esbuild bundles the installed package's one function; the turn, the element and the presets stay out.
 const { build } = await import("esbuild");
-const bundle = async (source) => {
+const bundle = async (source: string) => {
   const out = await build({ stdin: { contents: source, resolveDir: project, loader: "js" }, bundle: true, minify: true, format: "esm", write: false, logLevel: "silent" });
   const text = out.outputFiles[0].text;
   return { text, gzip: gzipSync(text).length };

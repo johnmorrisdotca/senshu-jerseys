@@ -49,7 +49,7 @@ window.draw = async (cells) => {
   return g.children.length;
 };
 </script>`;
-const TYPES = { ".js": "text/javascript", ".html": "text/html" };
+const TYPES: Record<string, string> = { ".js": "text/javascript", ".html": "text/html" };
 const server = createServer((req, res) => {
   const path = new URL(req.url ?? "/", "http://x").pathname;
   if (path === "/") return void res.writeHead(200, { "content-type": "text/html" }).end(page);
@@ -64,7 +64,7 @@ const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=sw
 try {
   const tab = await browser.newPage({ viewport: { width: 3 * W, height: 2 * H }, deviceScaleFactor: 1 });
   await tab.goto(`http://127.0.0.1:${port}/`);
-  await tab.evaluate((cells) => window.draw(cells), CELLS);
+  await tab.evaluate((cells) => (window as typeof window & { draw: (cells: typeof CELLS) => Promise<number> }).draw(cells), CELLS);
   await tab.waitForTimeout(400);
   const png = join(work, "sheet.png");
   await tab.screenshot({ path: png, omitBackground: true });

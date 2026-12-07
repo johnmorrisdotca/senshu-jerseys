@@ -28,7 +28,7 @@ The [martial arts belt guide](docs/martial-arts.md) names the organisations and 
 
 ## Klee One (the bundled kana)
 
-`@johnmorrisdotca/senshu-jerseys/brush-kana` holds the outlines of some glyphs of **Klee One** (https://github.com/fontworks-fonts/Klee, taken from https://github.com/google/fonts/tree/main/ofl/kleeone, read 2026-11-02), cut out by `scripts/make-brush-kana.mjs` as vector paths in `src/brushKanaData.ts`. Klee One is licensed under the SIL Open Font License 1.1, copied below. The outlines are modified (cut into single glyphs, set in an em box, rounded to whole units); they are not sold on their own, and the font's name is not used for anything else. The glyphs are listed in `BRUSH_KANA_CHARS`; the font file itself is not in this package.
+`@johnmorrisdotca/senshu-jerseys/brush-kana` holds the outlines of some glyphs of **Klee One** (https://github.com/fontworks-fonts/Klee, taken from https://github.com/google/fonts/tree/main/ofl/kleeone, read 2026-11-02), cut out by `scripts/make-brush-kana.ts` as vector paths in `src/brushKanaData.ts`. Klee One is licensed under the SIL Open Font License 1.1, copied below. The outlines are modified (cut into single glyphs, set in an em box, rounded to whole units); they are not sold on their own, and the font's name is not used for anything else. The glyphs are listed in `BRUSH_KANA_CHARS`; the font file itself is not in this package.
 
 ```
 Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)

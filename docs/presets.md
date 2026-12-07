@@ -5,7 +5,7 @@ A preset records the colours and stripes of a team uniform, an official's shirt 
 are still owned and sold today. The colours and the stripe layouts are facts taken from the uniform sections of Wikipedia articles, Wikidata and the clubs' published colour codes and recorded here as data; no picture is copied.
 They are an honest reading, not a proof: where a layout could not be said with the stripes the renderer draws, the nearest plain one is used.
 
-Made from the built package by `node scripts/make-presets-doc.mjs`. `pnpm test:readme` checks that it is current. 1542 presets across 14 lists in 13 modules.
+Made from the built package by `node scripts/make-presets-doc.ts`. `pnpm test:readme` checks that it is current. 1542 presets across 14 lists in 13 modules.
 
 ## What the one-line spec can say
 

@@ -60,4 +60,4 @@ IDは `style:<国>-2026-home` と `style:<国>-2026-away` です。アウェイ�
 
 ## 見え方
 
-スタイルは他と同じオプションの集まりなので、どの向きでも描けます。`view` は `"front"`、`"back"`、`"both"`。平面でも、`bindTurn` や `jerseyFrame` に `volume: true` を付けると、正面、背面、両側面、その間の角度でも、ヨーク、帯、たすき、縞、襟が服に沿って回ります（[回転](./turning.md)）。デモの「代表スタイル」では12か国をホームかアウェイで一度に見られ、タップするとステージに載せて自分用に変えられます。`node scripts/preset-sheet.mjs hockey-styles sheet.png` で一覧の画像を作れます。
+スタイルは他と同じオプションの集まりなので、どの向きでも描けます。`view` は `"front"`、`"back"`、`"both"`。平面でも、`bindTurn` や `jerseyFrame` に `volume: true` を付けると、正面、背面、両側面、その間の角度でも、ヨーク、帯、たすき、縞、襟が服に沿って回ります（[回転](./turning.md)）。デモの「代表スタイル」では12か国をホームかアウェイで一度に見られ、タップするとステージに載せて自分用に変えられます。`node scripts/preset-sheet.ts hockey-styles sheet.png` で一覧の画像を作れます。

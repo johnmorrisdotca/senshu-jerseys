@@ -21,18 +21,18 @@ Bug reports and ideas go in the
   text in `src/presets/<league>.ts` (the format is in `src/presets/core.ts`), with the source page of each team in a comment above
   its rows and `// unsure:` on any row whose layout could not be confirmed. Take facts from the uniform sections of Wikipedia
   articles, Wikidata and the clubs' published colour codes; never copy a picture from Wikimedia Commons. Look at the contact
-  sheet (`node scripts/preset-sheet.mjs <module> out.png`) before you commit.
+  sheet (`node scripts/preset-sheet.ts <module> out.png`) before you commit.
 - **Japanese names are read** by someone who reads Japanese before they ship (the demo's `WORDS.ja`, `src/names.ts`, and each
   preset team's Japanese name).
 - **Docs pages are single-language.** Every page of the README and of `docs/` is in one language: one page per language, made from one source where that is practical, the Japanese one named `<name>.ja.md`, and the two linked at the top with a line such as `日本語 · English`. No page mixes English and Japanese in a table or in its prose, and a demo switches language with a control. Proper nouns and code identifiers (an id such as `gear:judogi`, a constant) stay as they are on both pages, and a Japanese term that is itself the subject (the package's own name, a knot) may appear once on an English page as a quoted name. The exception is a page about the translations themselves (`docs/strings-ja.md`, a terminology reference), which may show both languages side by side. A test, `docs-language.test`, holds the docs to this and lists each exception with its reason.
 - **Test what you change.** Tests sit in `test/`. A rule you change has a test that would have caught it. `test/size.test.ts` holds
   the drawing, a cap, a helmet, a banner, the turn, the element and one league of presets to a size.
-- **The docs.** Every export has a TSDoc summary, `@param`, `@returns` and an `@example` that imports the package by its name (`pnpm docs:check` runs them). Guides are Markdown in `docs/guides/` with their Japanese twins in `docs/guides/ja/`: one language to a page. A way of using the package is a file in `examples/`, listed in `scripts/check-usage.mjs`, and the guides hold its text word for word. `scripts/docs-site.mjs`, `scripts/check-standard.mjs`, `scripts/family-*.mjs` and `demo/family.css` are the family's shared files: never edit them here.
+- **The docs.** Every export has a TSDoc summary, `@param`, `@returns` and an `@example` that imports the package by its name (`pnpm docs:check` runs them). Guides are Markdown in `docs/guides/` with their Japanese twins in `docs/guides/ja/`: one language to a page. A way of using the package is a file in `examples/`, listed in `scripts/check-usage.ts`, and the guides hold its text word for word. `scripts/docs-site.mjs`, `scripts/check-standard.mjs`, `scripts/family-*.mjs` and `demo/family.css` are the family's shared files: never edit them here.
 - **The README's examples run**: `pnpm test:readme` runs every `js` block of the README and of `docs/` against the built
   package, and checks that the README names every export and that `docs/presets.md` is what the package makes (`pnpm presets:doc`).
 - **Option values and names are kebab case where they are words** (`"lace-up"`, `"full-arm"`).
-- **Needs Node 22 or later**; the tests run the TypeScript source with `node --test`, which needs 22.18 or later.
-- **Ports.** This package owns local ports 7300 to 7399 and nothing outside them. The demo's server is on 7300 (`scripts/dev.mjs`),
+- **Needs Node 22.18 or later for development.** Node runs the repository’s TypeScript scripts and tests with built-in type stripping.
+- **Ports.** This package owns local ports 7300 to 7399 and nothing outside them. The demo's server is on 7300 (`scripts/dev.ts`),
   the tests' on 7301 (`playwright.config.mjs`), the picture script's on 7302, and any other server or worktree takes 7303 and up.
   Check with `lsof -iTCP:<port> -sTCP:LISTEN` first, and stop a server by its process id, never by name.
 
@@ -80,7 +80,7 @@ Anyone who needs a frozen look pins an exact version. Old versions stay on npm a
 
 ## A release that adds something to look at
 
-New visual feature (a cut, a uniform style, a clothing range, a pattern)? Update the README images (`pnpm screenshots`, or `ONLY=<name> node scripts/screenshots.mjs` for one) and add a showcase section to the docs if the current examples do not show it well, linked from the README. A small fix or an internal change needs neither.
+New visual feature (a cut, a uniform style, a clothing range, a pattern)? Update the README images (`pnpm screenshots`, or `ONLY=<name> node scripts/screenshots.ts` for one) and add a showcase section to the docs if the current examples do not show it well, linked from the README. A small fix or an internal change needs neither.
 
 ## Releasing
 

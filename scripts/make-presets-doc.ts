@@ -1,22 +1,23 @@
 // Writes docs/presets.md from the built package: every preset with its id, team, years and colours, grouped by league. `--check` exits 1 when the file is not what the package makes.
 //
-//   node scripts/make-presets-doc.mjs           rewrite docs/presets.md
-//   node scripts/make-presets-doc.mjs --check   say so, and exit 1, when it is out of date
+//   node scripts/make-presets-doc.ts           rewrite docs/presets.md
+//   node scripts/make-presets-doc.ts --check   say so, and exit 1, when it is out of date
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
+import type { Preset } from "../src/index.ts";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const dir = `${root}dist/presets/`;
 const modules = readdirSync(dir).filter((f) => f.endsWith(".js") && f !== "core.js").sort();
-const groups = [];
+const groups: { name: string; file: string; list: Preset[] }[] = [];
 for (const file of modules) {
-  const mod = await import(`${dir}${file}`);
-  for (const [name, list] of Object.entries(mod)) if (Array.isArray(list) && list.length > 0 && list[0].options !== undefined) groups.push({ name, file, list });
+  const mod: Record<string, unknown> = await import(`${dir}${file}`);
+  for (const [name, list] of Object.entries(mod)) if (Array.isArray(list) && list.length > 0 && list[0].options !== undefined) groups.push({ name, file, list: list as Preset[] });
 }
 const order = ["NHL_CLASSIC", "NHL", "HOCKEY_NATIONS", "HOCKEY_PATTERNS", "HOCKEY_STYLES", "MLB", "NBA", "NFL", "CFL", "IFAF", "SOCCER", "SOCCER_NATIONS", "RUGBY", "OFFICIALS"];
 groups.sort((a, b) => (order.indexOf(a.name) + 1 || 99) - (order.indexOf(b.name) + 1 || 99) || a.name.localeCompare(b.name));
-const dot = (c) => (c === undefined ? "" : `\`${c}\``);
+const dot = (c: string | undefined) => (c === undefined ? "" : `\`${c}\``);
 let out = `# Presets
 
 A preset records the colours and stripes of a team uniform, an official's shirt or an original design. A team uniform represents one era, with matching pants, socks and helmet where the sources identify them.
@@ -24,7 +25,7 @@ A preset records the colours and stripes of a team uniform, an official's shirt 
 are still owned and sold today. The colours and the stripe layouts are facts taken from the uniform sections of Wikipedia articles, Wikidata and the clubs' published colour codes and recorded here as data; no picture is copied.
 They are an honest reading, not a proof: where a layout could not be said with the stripes the renderer draws, the nearest plain one is used.
 
-Made from the built package by \`node scripts/make-presets-doc.mjs\`. \`pnpm test:readme\` checks that it is current. ${groups.reduce((n, g) => n + g.list.length, 0)} presets across ${groups.length} lists in ${new Set(groups.map((g) => g.file)).size} modules.
+Made from the built package by \`node scripts/make-presets-doc.ts\`. \`pnpm test:readme\` checks that it is current. ${groups.reduce((n, g) => n + g.list.length, 0)} presets across ${groups.length} lists in ${new Set(groups.map((g) => g.file)).size} modules.
 
 ## What the one-line spec can say
 

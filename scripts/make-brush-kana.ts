@@ -1,5 +1,5 @@
 // Cuts a Japanese font (a .ttf with TrueType outlines, licensed to be embedded and passed on: the SIL OFL, say) into the glyphs `src/brushKanaData.ts` keeps, each as one path in an em box:
-// `node scripts/make-brush-kana.mjs path/to/KleeOne-Regular.ttf`. Run it with Node 22 or later; it reads the font with the package's own `fontToPath` (no tool beyond Node). The font itself is not
+// `node scripts/make-brush-kana.ts path/to/KleeOne-Regular.ttf`. Run it with Node 22.18 or later; it reads the font with the package's own `fontToPath` (no tool beyond Node). The font itself is not
 // kept: only these outlines, a few kilobytes a hundred glyphs. The set: every hiragana and katakana, the long mark and the marks of punctuation, and the kanji of the arts' names and numerals.
 import { readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
@@ -7,9 +7,9 @@ import process from "node:process";
 import { fontToPath } from "../src/fontPath.ts";
 
 const file = process.argv[2];
-if (file === undefined) throw new Error("usage: node scripts/make-brush-kana.mjs font.ttf");
+if (file === undefined) throw new Error("usage: node scripts/make-brush-kana.ts font.ttf");
 const bytes = new Uint8Array(readFileSync(file));
-const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String.fromCodePoint(from + i));
+const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => String.fromCodePoint(from + i));
 const chars = [
   ...range(0x3041, 0x3096), ...range(0x30a1, 0x30fa), "ー", "ゝ", "ゞ", "ヽ", "ヾ", "゛", "゜", "、", "。", "・", "「", "」",
   ..."柔道空手術跆拳合気剣武心技体礼勝一二三四五六七八九十",

@@ -67,7 +67,7 @@ test("the systems read from governing bodies have the grades those bodies list",
 });
 
 test("docs/martial-arts.md is the page the data makes", () => {
-  execFileSync("node", ["scripts/make-martial-arts-doc.mjs", "--check"], { stdio: "pipe" });
+  execFileSync("node", ["scripts/make-martial-arts-doc.ts", "--check"], { stdio: "pipe" });
   const doc = readFileSync("docs/martial-arts.md", "utf8");
   for (const s of BELT_SYSTEMS) for (const src of beltSystemSources(s)) assert.ok(doc.includes(src.url), src.url);
 });

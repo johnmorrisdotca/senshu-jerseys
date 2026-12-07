@@ -8,28 +8,31 @@ import { createRequire } from "node:module";
 import { extname, join, relative } from "node:path";
 import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { chromium } from "@playwright/test";
+import { chromium, type Browser, type Page } from "@playwright/test";
 import { build as esbuild } from "esbuild";
+import type { PluginOption } from "vite";
+import type { Configuration, Stats } from "webpack";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const at = (...parts) => join(root, ...parts);
+const at = (...parts: string[]) => join(root, ...parts);
 const usage = at(".usage");
 const NAME = "@johnmorrisdotca/senshu-jerseys";
 const require = createRequire(import.meta.url);
 
 /** Run a program and, if it fails, say what it printed. */
-const sh = (program, args, cwd) => {
+const sh = (program: string, args: string[], cwd: string) => {
   try {
     return execFileSync(program, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   } catch (error) {
-    throw new Error(`${program} ${args.join(" ")} failed:\n${error.stdout ?? ""}${error.stderr ?? ""}`);
+    const output = error as { stdout?: string; stderr?: string };
+    throw new Error(`${program} ${args.join(" ")} failed:\n${output.stdout ?? ""}${output.stderr ?? ""}`);
   }
 };
 
 const only = process.argv.slice(2);
-const results = [];
-const failures = [];
-const step = async (name, run) => {
+const results: string[] = [];
+const failures: string[] = [];
+const step = async (name: string, run: () => void | Promise<void>) => {
   if (only.length > 0 && !only.includes(name)) return;
   const started = Date.now();
   try {
@@ -45,16 +48,16 @@ const step = async (name, run) => {
 // 1. The package as npm packs it, installed beside the examples.
 rmSync(usage, { recursive: true, force: true });
 mkdirSync(usage, { recursive: true });
-const packed = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", usage], { cwd: root, encoding: "utf8" }));
+const packed = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", usage], { cwd: root, encoding: "utf8" })) as { filename: string }[];
 const installed = join(usage, "node_modules", "@johnmorrisdotca", "senshu-jerseys");
 mkdirSync(installed, { recursive: true });
 execFileSync("tar", ["-xzf", join(usage, packed[0].filename), "-C", installed, "--strip-components=1"]);
 cpSync(at("examples"), join(usage, "examples"), { recursive: true });
-const examples = (name) => join(usage, "examples", name);
+const examples = (name: string) => join(usage, "examples", name);
 
 // 2. A page that is a folder of built files, served to the browser without a port.
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp" };
-const serve = async (page, origin, folder, prefix = "") => {
+const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp" };
+const serve = async (page: Page, origin: string, folder: string, prefix = "") => {
   await page.route(`${origin}${prefix}/**`, (route) => {
     const pathname = new URL(route.request().url()).pathname.slice(prefix.length);
     const file = join(folder, decodeURIComponent(pathname.endsWith("/") ? `${pathname}index.html` : pathname));
@@ -63,10 +66,10 @@ const serve = async (page, origin, folder, prefix = "") => {
   });
 };
 
-const opened = async (browser, run) => {
+const opened = async (browser: Browser, run: (page: Page, errors: string[]) => Promise<void>) => {
   const context = await browser.newContext({ viewport: { width: 800, height: 700 }, reducedMotion: "reduce" });
   const page = await context.newPage();
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   try {
@@ -78,19 +81,19 @@ const opened = async (browser, run) => {
 };
 
 /** The jersey is drawn: an <svg> with its paths in the element's shadow root (or, for the plain string, in the page). */
-const seesJersey = async (page, selector = "senshu-jersey") => {
+const seesJersey = async (page: Page, selector = "senshu-jersey") => {
   await page.locator(selector).first().waitFor({ state: "attached", timeout: 20_000 });
   await page.waitForFunction((css) => (document.querySelector(css)?.shadowRoot?.querySelectorAll("svg path").length ?? 0) > 20, selector, { timeout: 20_000 });
 };
 
 /** A CDN's answer for a file of the package: jsDelivr and unpkg both serve it as it is. */
-const cdnAnswer = (pathname) => {
+const cdnAnswer = (pathname: string) => {
   const own = /^\/(?:npm\/)?@johnmorrisdotca\/senshu-jerseys(?:@[^/]+)?\/(.+)$/.exec(pathname);
   const file = own ? join(installed, own[1]) : "";
   return file !== "" && existsSync(file) ? readFileSync(file, "utf8") : null;
 };
 
-const pageOf = (file) => readFileSync(file, "utf8");
+const pageOf = (file: string) => readFileSync(file, "utf8");
 const browser = await chromium.launch();
 
 await step("node", () => {
@@ -135,7 +138,7 @@ await step("iframe", async () => {
 
 // The bundlers and frameworks: built, then opened.
 const { build: viteBuild } = await import("vite");
-const viteApp = async (name, plugins = [], ready = async (page) => seesJersey(page)) => {
+const viteApp = async (name: string, plugins: PluginOption[] = [], ready = seesJersey) => {
   const out = join(usage, "out", name);
   await viteBuild({ root: examples(name), plugins, logLevel: "warn", build: { outDir: out, emptyOutDir: true }, base: "./", configFile: false });
   await opened(browser, async (page) => {
@@ -167,8 +170,8 @@ await step("react-ssr", async () => {
 await step("webpack", async () => {
   const { default: webpack } = await import("webpack");
   const dir = examples("webpack");
-  const config = (await import(pathToFileURL(join(dir, "webpack.config.mjs")).href)).default;
-  const stats = await new Promise((resolve, reject) => {
+  const config = (await import(pathToFileURL(join(dir, "webpack.config.mjs")).href) as { default: Configuration }).default;
+  const stats = await new Promise<Stats>((resolve, reject) => {
     webpack({ ...config, context: dir, output: { ...config.output, path: join(usage, "out", "webpack") } }, (error, result) => (error || !result ? reject(error ?? new Error("no result")) : resolve(result)));
   });
   if (stats.hasErrors()) throw new Error(stats.toString({ colors: false, errors: true }));
@@ -215,16 +218,16 @@ const FILES = {
   "typescript/index.ts": ["docs/guides/typescript-and-node.md", "docs/guides/ja/typescript-and-node.md"],
   "node/server.mjs": ["docs/guides/typescript-and-node.md", "docs/guides/ja/typescript-and-node.md"],
 };
-const normal = (text) => text.replace(/\r\n/g, "\n").trim();
+const normal = (text: string) => text.replace(/\r\n/g, "\n").trim();
 for (const [file, places] of everything ? Object.entries(FILES) : []) {
   const code = normal(readFileSync(at("examples", file), "utf8"));
   for (const place of places) {
     if (!normal(readFileSync(at(place), "utf8")).includes(code)) failures.push(`${place} does not hold examples/${file} word for word`);
   }
 }
-const unlisted = (folder) => readdirSync(at("examples", folder), { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? unlisted(join(folder, entry.name)) : [relative("", join(folder, entry.name)).split("\\").join("/")]));
+const unlisted = (folder: string): string[] => readdirSync(at("examples", folder), { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? unlisted(join(folder, entry.name)) : [relative("", join(folder, entry.name)).split("\\").join("/")]));
 const known = new Set([...Object.keys(FILES), "angular/index.html", "angular/main.ts", "react/index.html", "react/main.tsx", "svelte/index.html", "svelte/main.ts", "vue/index.html"]);
-for (const file of everything ? unlisted("") : []) if (!known.has(file)) failures.push(`examples/${file} is not listed in scripts/check-usage.mjs: say where the guides show it`);
+for (const file of everything ? unlisted("") : []) if (!known.has(file)) failures.push(`examples/${file} is not listed in scripts/check-usage.ts: say where the guides show it`);
 
 console.log(failures.length === 0 ? `\nusage ok: ${results.length} ways to use ${NAME}` : `\n${failures.length} failure${failures.length === 1 ? "" : "s"}:\n- ${failures.join("\n- ")}`);
 if (failures.length > 0) process.exit(1);

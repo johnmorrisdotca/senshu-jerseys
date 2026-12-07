@@ -41,7 +41,7 @@ console.log(box(renderJersey({ cut: "football", sleeve: "short" })) === box(rend
 console.log(jerseyBox("hockey").w, jerseyBox("football").w); // 200 233.8
 ```
 
-`test/jerseybox.test.ts` measures the ink of every cut, sleeve, look and view, still and turned, against the box; `node scripts/jersey-boxes.mjs` prints the `reach` a changed cut needs, to put in `src/cuts.ts`, and `node scripts/turn-sheet.mjs <out.png>` draws a sheet of the sleeves to look at.
+`test/jerseybox.test.ts` measures the ink of every cut, sleeve, look and view, still and turned, against the box; `node scripts/jersey-boxes.ts` prints the `reach` a changed cut needs, to put in `src/cuts.ts`, and `node scripts/turn-sheet.ts <out.png>` draws a sheet of the sleeves to look at.
 
 ## Volume: the shirt as a garment
 

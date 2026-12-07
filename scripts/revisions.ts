@@ -4,20 +4,28 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 
+export interface LedgerEntry {
+  revision: number;
+  version: string;
+  hash: string;
+}
+
+export type Ledger = Record<string, LedgerEntry[]>;
+
 export const LEDGER = "scripts/revisions.json";
 
 /** The version a revision carries until a release stamps it. */
 export const NEXT = "next";
 
 /** A fingerprint of one preset's reference drawing (`renderJersey` of its options, front view), the drawing a person sees. The drawing carries no version, and its default id is made from its options, so the text is the same in every release that draws the same jersey. */
-export const hashOf = (svg) => createHash("sha256").update(svg).digest("hex").slice(0, 16);
+export const hashOf = (svg: string) => createHash("sha256").update(svg).digest("hex").slice(0, 16);
 
-export const readLedger = () => JSON.parse(readFileSync(LEDGER, "utf8"));
+export const readLedger = (): Ledger => JSON.parse(readFileSync(LEDGER, "utf8"));
 
 /** One preset to a line, in id order, so a changed drawing is a one-line change in the ledger. */
-export const ledgerText = (ledger) => `{\n${Object.keys(ledger).sort().map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(ledger[id])}`).join(",\n")}\n}\n`;
+export const ledgerText = (ledger: Ledger) => `{\n${Object.keys(ledger).sort().map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(ledger[id])}`).join(",\n")}\n}\n`;
 
-export const writeLedger = (ledger) => writeFileSync(LEDGER, ledgerText(ledger));
+export const writeLedger = (ledger: Ledger) => writeFileSync(LEDGER, ledgerText(ledger));
 
 /**
  * The ledger after a run of `pnpm revisions`. `hashes` is each current preset's fingerprint; `renamed` maps an old id to the id it became.
@@ -25,8 +33,8 @@ export const writeLedger = (ledger) => writeFileSync(LEDGER, ledgerText(ledger))
  * with `version` (`release`). A drawing that changes again before that release stays the one revision, and one changed back to
  * what was released is no revision at all. A released id that is neither a preset nor renamed is an error: ids are never removed.
  */
-export function updateLedger(ledger, hashes, { renamed = {}, release = false, version = "" } = {}) {
-  const next = {};
+export function updateLedger(ledger: Ledger, hashes: Record<string, string>, { renamed = {}, release = false, version = "" }: { renamed?: Record<string, string>; release?: boolean; version?: string } = {}) {
+  const next: Ledger = {};
   for (const [id, entries] of Object.entries(ledger)) next[id] = entries.map((entry) => ({ ...entry }));
   for (const [old, now] of Object.entries(renamed)) {
     if (next[old] !== undefined && next[now] === undefined) next[now] = next[old];
@@ -40,7 +48,7 @@ export function updateLedger(ledger, hashes, { renamed = {}, release = false, ve
     if (last === undefined) entries.push({ revision: 1, version: NEXT, hash });
     else if (last.hash !== hash) {
       if (last.version !== NEXT) entries.push({ revision: last.revision + 1, version: NEXT, hash });
-      else if (entries.length > 1 && entries.at(-2).hash === hash) entries.pop();
+      else if (entries.length > 1 && entries.at(-2)!.hash === hash) entries.pop();
       else last.hash = hash;
     }
   }
@@ -50,8 +58,8 @@ export function updateLedger(ledger, hashes, { renamed = {}, release = false, ve
 }
 
 /** What the ledger says of each preset: its current revision and the package version that revision first shipped in. */
-export const currentOf = (entries) => ({ revision: entries.at(-1).revision, revisedIn: entries.at(-1).version });
+export const currentOf = (entries: LedgerEntry[]) => ({ revision: entries.at(-1)!.revision, revisedIn: entries.at(-1)!.version });
 
 /** The file shipped as `revisions.json`: for each preset its current revision, the version it first shipped in, and every revision it has had. */
-export const shippedText = (ledger, version) =>
+export const shippedText = (ledger: Ledger, version: string) =>
   `${JSON.stringify({ version, presets: Object.fromEntries(Object.keys(ledger).sort().map((id) => [id, { ...currentOf(ledger[id]), history: ledger[id] }])) })}\n`;

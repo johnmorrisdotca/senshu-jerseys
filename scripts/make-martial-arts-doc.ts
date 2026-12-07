@@ -1,16 +1,16 @@
-// Writes docs/martial-arts.md from src/beltSystems.ts, so the page and the data cannot differ: `node scripts/make-martial-arts-doc.mjs` (add `--check` to fail when the file is stale).
+// Writes docs/martial-arts.md from src/beltSystems.ts, so the page and the data cannot differ: `node scripts/make-martial-arts-doc.ts` (add `--check` to fail when the file is stale).
 import { readFileSync, writeFileSync } from "node:fs";
-import { BELT_SYSTEMS, beltSystemSources } from "../src/beltSystems.ts";
+import { BELT_SYSTEMS, beltSystemSources, type BeltGrade } from "../src/beltSystems.ts";
 
-const colours = (g) => (g.body.length === 2 ? `${g.body[0]} and ${g.body[1]}${g.split === "lengthwise" ? " (split lengthwise)" : g.split === "alternating" ? " (alternating panels)" : ""}` : g.body[0]);
-const look = (g) => {
+const colours = (g: BeltGrade) => (g.body.length === 2 ? `${g.body[0]} and ${g.body[1]}${g.split === "lengthwise" ? " (split lengthwise)" : g.split === "alternating" ? " (alternating panels)" : ""}` : g.body[0]);
+const look = (g: BeltGrade) => {
   const parts = [];
   if (g.centreStripe) parts.push(`${g.centreStripe} stripe along the whole belt`);
   if (g.tip) parts.push(`${g.tip.colour} block ${g.tip.lengthCm} cm long, ${g.tip.fromEndCm} cm from the end${g.tip.bars ? `, up to ${g.tip.bars.max} ${g.tip.bars.colour} bars across it` : ""}`);
   if (g.tags) parts.push(`${g.tags.count} ${g.tags.colour} ${g.tags.form === "tag" ? (g.tags.count === 1 ? "tag" : "tags") + " round the belt near one end" : "tip at the end"}`);
   return parts.length ? parts.join("; ") : "plain";
 };
-const cell = (s) => String(s ?? "").replace(/\|/g, "/");
+const cell = (s: string | number) => String(s ?? "").replace(/\|/g, "/");
 
 let md = `# Martial arts belts
 
@@ -41,5 +41,5 @@ The Associação Brasileira de Capoeiristas uses cords for its adult grades. Its
 `;
 md = md.trimEnd() + "\n";
 if (process.argv.includes("--check")) {
-  if (readFileSync(new URL("../docs/martial-arts.md", import.meta.url), "utf8") !== md) { console.error("docs/martial-arts.md is stale: run node scripts/make-martial-arts-doc.mjs"); process.exit(1); }
+  if (readFileSync(new URL("../docs/martial-arts.md", import.meta.url), "utf8") !== md) { console.error("docs/martial-arts.md is stale: run node scripts/make-martial-arts-doc.ts"); process.exit(1); }
 } else writeFileSync(new URL("../docs/martial-arts.md", import.meta.url), md);

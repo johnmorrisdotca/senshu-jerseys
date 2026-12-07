@@ -10,17 +10,17 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const S = await import(pathToFileURL(join(root, "dist/index.js")).href);
+const S = await import(pathToFileURL(join(root, "dist/index.js")).href) as typeof import("../src/index.ts");
 if (spawnSync("cwebp", ["-version"], { stdio: "ignore" }).status === null) throw new Error("cwebp is not installed: `brew install webp`");
 
 /** The tile's picture box in CSS pixels, and how much sharper the picture is made. */
 const W = 64;
 const H = 56;
 const SCALE = 3;
-const MODES = ["pieces", "suit", "jacket", "pants", "belt", "folded", "box"];
+const MODES = ["pieces", "suit", "jacket", "pants", "belt", "folded", "box"] as const;
 const work = mkdtempSync(join(tmpdir(), "senshu-icons-"));
 const browser = await chromium.launch();
-const icons = {};
+const icons: Partial<Record<(typeof MODES)[number], string>> = {};
 try {
   for (const mode of MODES) {
     const svg = S.renderJudogi({ mode, colour: "blue", belt: mode === "belt" || mode === "folded" ? "red-white" : "black", ...(mode === "box" ? { boxState: "open" } : {}), size: "170", view: "front", yaw: 0, width: 400 });
@@ -28,13 +28,13 @@ try {
     await page.setContent(`<!doctype html><body style="margin:0;background:transparent;width:${W}px;height:${H}px;display:flex;align-items:center;justify-content:center"><div style="width:${W}px;height:${H}px;display:flex;align-items:center;justify-content:center">${svg.replace("<svg ", `<svg style="max-width:${W}px;max-height:${H}px;width:auto;height:auto" `)}</div>`);
     // The drawing's own width sets its size: scale it to the box.
     await page.evaluate(async ({ W, H, tight }) => {
-      const el = document.querySelector("svg");
+      const el = document.querySelector("svg")!;
       // A folded belt and a box are drawn in a view box that holds them at any turn: the tile crops to the ink, found by drawing the picture once and looking at where its pixels are.
       if (tight) {
         const box = el.viewBox.baseVal;
         const k = 6;
         const img = new Image();
-        const copy = el.cloneNode(true);
+        const copy = el.cloneNode(true) as SVGSVGElement;
         copy.setAttribute("width", String(box.width * k));
         copy.setAttribute("height", String(box.height * k));
         img.src = URL.createObjectURL(new globalThis.Blob([new globalThis.XMLSerializer().serializeToString(copy)], { type: "image/svg+xml" }));
@@ -42,7 +42,7 @@ try {
         const c = document.createElement("canvas");
         c.width = Math.round(box.width * k);
         c.height = Math.round(box.height * k);
-        const g = c.getContext("2d");
+        const g = c.getContext("2d")!;
         g.drawImage(img, 0, 0, c.width, c.height);
         const d = g.getImageData(0, 0, c.width, c.height).data;
         let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
@@ -69,4 +69,4 @@ try {
 }
 const lines = MODES.map((m) => `  ${m}: "${icons[m]}",`).join("\n");
 writeFileSync(join(root, "demo/judogiIcons.js"), `// Made by scripts/mode-icons.mjs from the package's own drawing: do not edit by hand. Each is the display mode drawn small (${W} by ${H} pixels, ${SCALE}x), as WebP data.\nexport const MODE_ICON_SIZE = [${W}, ${H}];\nexport const MODE_ICONS = {\n${lines}\n};\n`);
-console.log(`demo/judogiIcons.js written: ${MODES.map((m) => `${m} ${Math.round(icons[m].length / 1024)} kB`).join(", ")}`);
+console.log(`demo/judogiIcons.js written: ${MODES.map((m) => `${m} ${Math.round(icons[m]!.length / 1024)} kB`).join(", ")}`);
