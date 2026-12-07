@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Converted the repository's scripts and browser tests to TypeScript and added them to the type check.
+
 ## [1.2.0] - 2026-12-06
 
 - Corrected the README's npm status, clarified the preset catalogue and iframe dimensions, and extended the README example check to nested guides.

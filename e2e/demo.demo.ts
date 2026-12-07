@@ -1,10 +1,11 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import type { SenshuJersey } from "../src/element.ts";
 
-const noSideways = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
-const yawOf = (page) => page.locator("#stage svg").getAttribute("data-yaw").then(Number);
+const noSideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+const yawOf = (page: Page) => page.locator("#stage svg").getAttribute("data-yaw").then(Number);
 
 test("the page draws a jersey, loads the presets, and does not scroll sideways", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto("/");
@@ -42,7 +43,7 @@ test("dragging turns the jersey from the front to the back, and the keys do too"
   // A finger, or a mouse: pointer events either way, so the same on every project.
   await stage.evaluate(async (node) => {
     const box = node.getBoundingClientRect();
-    const at = (type, x) => node.dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: "touch", isPrimary: true, bubbles: true, clientX: x, clientY: box.top + box.height / 2, button: 0 }));
+    const at = (type: string, x: number) => node.dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: "touch", isPrimary: true, bubbles: true, clientX: x, clientY: box.top + box.height / 2, button: 0 }));
     at("pointerdown", box.left + box.width * 0.2);
     for (let i = 1; i <= 8; i++) at("pointermove", box.left + box.width * (0.2 + 0.075 * i));
     at("pointerup", box.left + box.width * 0.8);
@@ -63,10 +64,10 @@ test("dragging turns the jersey from the front to the back, and the keys do too"
 
 // Which way the jersey turns, measured: the front face is the near one, so when the jersey turns with the hand (a drag to the right) the front goes to the right of the middle of the cloth and the
 // edge shows on the left, and the Right arrow does the same.
-const frontOffset = (page) =>
+const frontOffset = (page: Page) =>
   page.locator("#stage").evaluate((node) => {
-    const middle = (sel) => {
-      const b = node.querySelector(sel).getBoundingClientRect();
+    const middle = (sel: string) => {
+      const b = node.querySelector(sel)!.getBoundingClientRect();
       return (b.left + b.right) / 2;
     };
     return middle('[data-turn="front"]') - middle('[data-turn="edge"]');
@@ -77,10 +78,10 @@ test("a drag to the right takes the front of the jersey to the right, a drag to 
   const stage = page.locator("#stage");
   await expect(stage.locator("svg")).toBeVisible();
   // Pointer events on the stage, as in the test above, so that it is the same on every project whatever is scrolled into view.
-  const dragTo = (from, to) =>
+  const dragTo = (from: number, to: number) =>
     stage.evaluate((node, [a, b]) => {
       const box = node.getBoundingClientRect();
-      const at = (type, f) => node.dispatchEvent(new PointerEvent(type, { pointerId: 5, pointerType: "mouse", isPrimary: true, bubbles: true, clientX: box.left + box.width * f, clientY: box.top + box.height / 2, button: 0 }));
+      const at = (type: string, f: number) => node.dispatchEvent(new PointerEvent(type, { pointerId: 5, pointerType: "mouse", isPrimary: true, bubbles: true, clientX: box.left + box.width * f, clientY: box.top + box.height / 2, button: 0 }));
       at("pointerdown", a);
       for (let i = 1; i <= 6; i++) at("pointermove", a + ((b - a) * i) / 6);
       at("pointerup", b);
@@ -105,7 +106,7 @@ test("a drag to the right takes the front of the jersey to the right, a drag to 
 });
 
 // The signed shortest way round from one angle to another, in degrees: positive is the front swinging to the viewer's right (counterclockwise from above, the way it has always turned).
-const gap = (from, to) => ((to - from + 540) % 360) - 180;
+const gap = (from: number, to: number) => ((to - from + 540) % 360) - 180;
 
 test("the jersey waits still when the page opens, turns while the mouse is over it, and stops where it leaves", async ({ page, hasTouch }) => {
   test.skip(hasTouch, "a touch screen has no pointer to hover with: the tap test covers it");
@@ -197,14 +198,14 @@ test("the jersey turns the other way on request: the button, the address, and th
 
 test("the speed buttons are the family's 0.5×, 1× and 2×: they set how fast Auto-turn goes, kept in the address as pace", async ({ page, context }) => {
   // The page's clock is the test's, so a second is a second however busy the machine is.
-  const open = async (tab, url) => {
+  const open = async (tab: Page, url: string) => {
     await tab.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
     await tab.goto(url);
     await expect(tab.locator("#stage svg")).toBeVisible();
     await tab.clock.pauseAt(new Date("2026-01-01T00:00:30Z"));
   };
   // degrees turned in two seconds
-  const turned = async (tab) => {
+  const turned = async (tab: Page) => {
     const from = await yawOf(tab);
     await tab.clock.runFor(2000);
     return gap(from, await yawOf(tab));
@@ -277,11 +278,11 @@ test("the turn controls are in the first screen, and a toggle while it turns lea
   // A garment with volume is heavy to draw on a slow machine (a shared CI runner), where the turn, which never jumps more than a twentieth of a second's worth, crawls: so each wait is long and asks for a degree.
   test.setTimeout(120_000);
   await page.goto("/?turn=1");
-  const height = page.viewportSize().height;
+  const height = page.viewportSize()!.height;
   for (const id of ["stage", "yaw", "play", "direction", "front", "vol", "view-front", "view-back"]) {
     const box = await page.locator(`[data-testid="${id}"]`).boundingBox();
     expect(box, id).not.toBeNull();
-    expect(box.y + box.height, `${id} is in the first screen`).toBeLessThanOrEqual(height);
+    expect(box!.y + box!.height, `${id} is in the first screen`).toBeLessThanOrEqual(height);
   }
   await expect(page.locator('[data-testid="seg-cut"]')).toBeVisible();
   await expect.poll(() => yawOf(page), { timeout: 15_000 }).not.toBe(0);
@@ -338,7 +339,7 @@ test("the embed frame and the element turn the other way when told to", async ({
   await expect.poll(async () => gap(second, await embedYaw()), { timeout: 8000 }).toBeGreaterThan(3);
   await page.goto("/");
   const result = await page.evaluate(async () => {
-    await import("/dist/element-define.js");
+    await import("/dist/element-define.js" as string);
     const el = document.createElement("senshu-jersey");
     el.setAttribute("cut", "hockey");
     el.setAttribute("turnable", "");
@@ -348,10 +349,10 @@ test("the embed frame and the element turn the other way when told to", async ({
     // an element turns only while it is on the screen: pinned there, whatever the page below it does while it fills
     el.style.cssText = "position: fixed; top: 0; left: 0; z-index: 9";
     document.body.append(el);
-    const yaw = () => Number(el.shadowRoot.querySelector("svg").getAttribute("data-yaw"));
+    const yaw = () => Number(el.shadowRoot!.querySelector("svg")!.getAttribute("data-yaw"));
     // a screen that draws slowly (software graphics, a busy runner) turns it slowly: wait for it to have moved, not for a fixed time
-    const between = (x, y) => ((y - x + 540) % 360) - 180;
-    const wait = async (from, sign) => {
+    const between = (x: number, y: number) => ((y - x + 540) % 360) - 180;
+    const wait = async (from: number, sign: number) => {
       for (let i = 0; i < 120 && sign * between(from, yaw()) < 6; i++) await new Promise((r) => setTimeout(r, 50));
     };
     await new Promise((r) => setTimeout(r, 40));
@@ -373,24 +374,24 @@ test("the embed frame and the element turn the other way when told to", async ({
 test("<senshu-jersey> draws from attributes, redraws when one changes, turns by hand, and cleans up", async ({ page }) => {
   await page.goto("/");
   const result = await page.evaluate(async () => {
-    await import("/dist/element-define.js");
+    await import("/dist/element-define.js" as string);
     const el = document.createElement("senshu-jersey");
     el.setAttribute("cut", "rugby");
     el.setAttribute("colors", "#1f3a8a,#f4f0e4");
     el.setAttribute("number", "8");
     document.body.append(el);
     await new Promise((r) => setTimeout(r, 30));
-    const first = el.shadowRoot.querySelector("svg title")?.textContent;
+    const first = el.shadowRoot!.querySelector("svg title")?.textContent;
     el.setAttribute("number", "15");
     await new Promise((r) => setTimeout(r, 30));
-    const second = el.shadowRoot.querySelector("svg title")?.textContent;
+    const second = el.shadowRoot!.querySelector("svg title")?.textContent;
     el.setAttribute("turnable", "");
     el.setAttribute("autoplay", "");
     await new Promise((r) => setTimeout(r, 30));
-    const turnable = el.shadowRoot.querySelector(".box")?.getAttribute("role");
+    const turnable = el.shadowRoot!.querySelector(".box")?.getAttribute("role");
     el.remove();
     await new Promise((r) => setTimeout(r, 30));
-    return { first, second, turnable, left: el.shadowRoot.querySelector(".box")?.childElementCount };
+    return { first, second, turnable, left: el.shadowRoot!.querySelector(".box")?.childElementCount };
   });
   expect(result.first).toContain("Rugby shirt, number 8");
   expect(result.second).toContain("number 15");
@@ -403,14 +404,14 @@ test("the element applies live yaw, autoplay and speed changes", async ({ page }
   await page.clock.pauseAt(new Date("2026-01-01T00:01:00Z"));
   await page.goto("/embed.html");
   await page.evaluate(async () => {
-    await import("/dist/element-define.js");
+    await import("/dist/element-define.js" as string);
     const jersey = document.createElement("senshu-jersey");
     jersey.style.cssText = "position: fixed; top: 0; left: 0";
     jersey.setAttribute("turnable", "");
     document.body.append(jersey);
   });
   const jersey = page.locator("senshu-jersey");
-  const yaw = () => jersey.evaluate((el) => el.yaw);
+  const yaw = () => jersey.evaluate((el: SenshuJersey) => el.yaw);
   await jersey.evaluate((el) => el.setAttribute("yaw", "90"));
   expect(await yaw()).toBe(90);
   await jersey.evaluate((el) => el.setAttribute("autoplay", ""));
@@ -561,12 +562,12 @@ test("44 pixels is the least a control gives a finger", async ({ page }) => {
   for (const control of controls) {
     if (!(await control.isVisible())) continue;
     const box = await control.boundingBox();
-    expect(box.height, await control.evaluate((n) => n.outerHTML.slice(0, 90))).toBeGreaterThanOrEqual(43.5);
+    expect(box!.height, await control.evaluate((n) => n.outerHTML.slice(0, 90))).toBeGreaterThanOrEqual(43.5);
   }
 });
 
 test("the background is off by default, and a chosen one is a picture behind the stage that leaves the jersey as it was", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?cut=hockey&number=9&name=Beaumont");
   await expect(page.locator("#stage svg")).toBeVisible();
@@ -597,15 +598,15 @@ test("the background is off by default, and a chosen one is a picture behind the
 });
 
 // ----- The garment with volume (the demo's default stage).
-const shown = (page) => page.locator("#stage [data-vc]:not([display])").count();
+const shown = (page: Page) => page.locator("#stage [data-vc]:not([display])").count();
 
 test("the stage draws a garment with volume, and the fixed views turn it to the front, the sides, the back and the three-quarter", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?cut=hockey&number=19&name=Morris&sleeve-numbers=true");
   await expect(page.locator("#stage svg[data-vol]")).toBeVisible();
   await expect(page.getByTestId("vol")).toHaveAttribute("aria-pressed", "true");
-  for (const [view, yaw] of [["view-right", 90], ["view-back", 180], ["view-left", -90], ["view-three", 40], ["view-front", 0]]) {
+  for (const [view, yaw] of [["view-right", 90], ["view-back", 180], ["view-left", -90], ["view-three", 40], ["view-front", 0]] as const) {
     await page.getByTestId(view).click();
     expect(Math.abs(await yawOf(page))).toBe(Math.abs(yaw));
     expect(await shown(page)).toBeGreaterThan(20);
@@ -670,7 +671,7 @@ test("a reader who prefers reduced motion gets a still garment from the frame, a
 });
 
 test("the sleeve controls place a number and a patch on the arm, at an angle, and an update keeps the angle", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?cut=hockey&number=77&name=Morris&yaw=90");
   const stage = page.locator("#stage");
@@ -697,7 +698,7 @@ test("the sleeve controls place a number and a patch on the arm, at an angle, an
 });
 
 test("the chest controls put a captain's letter and a flag on either breast, and they go round with the chest", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?cut=hockey&number=19&name=Morris");
   const stage = page.locator("#stage");
@@ -720,7 +721,7 @@ test("the chest controls put a captain's letter and a flag on either breast, and
 });
 
 test("the twelve national styles are on a sheet, home or away, and a tap puts one on the stage to be personalised", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   const grid = page.locator("#styles-grid");
@@ -747,7 +748,7 @@ test("the twelve national styles are on a sheet, home or away, and a tap puts on
 });
 
 test("the national layouts: every country in eight layouts, one at a time, and a tap puts it on the stage", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   const grid = page.locator("#national-grid");
@@ -771,7 +772,7 @@ test("the national layouts: every country in eight layouts, one at a time, and a
 });
 
 test("the fit: a control makes the shirt a women's cut, a preset keeps it, and every cut is shown both ways", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?cut=hockey&vol=0");
   const flat = await page.locator("#stage svg").first().innerHTML();

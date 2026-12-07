@@ -13,7 +13,7 @@ for (const lang of ["en", "ja"]) {
   for (const path of ["/", "/judogi.html", "/uniforms.html"]) {
     test(`${path}: every non-judo gi has a labelled picture tile (${lang})`, async ({ page }) => {
       test.setTimeout(240_000);
-      const errors = [];
+      const errors: string[] = [];
       page.on("pageerror", (error) => errors.push(error.message));
       await page.goto(`${path}?lang=${lang}`);
       const row = page.locator('[data-testid="gi-row"]');
@@ -27,13 +27,13 @@ for (const lang of ["en", "ja"]) {
         await tile.scrollIntoViewIfNeeded();
         // its own picture, drawn from the package, not a blank
         await expect(tile).toHaveAttribute("data-ready", "1", { timeout: 60_000 });
-        expect(await tile.locator("img").evaluate((img) => img.naturalWidth)).toBeGreaterThanOrEqual(8);
+        expect(await tile.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThanOrEqual(8);
         // labelled, in the page's language, and a finger wide
         const label = (await tile.locator(".judo-cap").textContent()) ?? "";
         expect(label.length).toBeGreaterThan(3);
         if (lang === "ja") expect(label).toMatch(/[぀-ヿ一-鿿]/);
         else expect(label).not.toMatch(/[぀-ヿ一-鿿]/);
-        expect((await tile.boundingBox()).height).toBeGreaterThanOrEqual(44);
+        expect((await tile.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       }
       // the three groups are named for their art, once each
       const names = await row.locator(".gi-art").allTextContents();

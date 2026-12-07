@@ -1,25 +1,26 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
-import { fakeFont, tinyFont } from "./tinyFont.mjs";
+import { expect, test, type Page } from "@playwright/test";
+import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
+import { fakeFont, tinyFont } from "./tinyFont.ts";
 
 // The judogi designer: it draws on a canvas, turns in place, keeps its angle when a choice changes, keeps every choice in the address,
 // and has no control left in the browser's own style.
 // The view controls are the shared <kazoku-view-controls>: its parts are inside its shadow root, which these selectors reach.
 const PARTS = { yaw: "#yaw", tilt: "#tilt", angle: ".angle", tiltfield: ".tilt", play: '[data-b="play"]', front: '[data-b="front"]', out: '[data-b="out"]', two: '[data-b="two"]', in: '[data-b="in"]', fit: '[data-b="fit"]', pan: '[data-g="pan"]', left: '[data-b="left"]', right: '[data-b="right"]', up: '[data-b="up"]', down: '[data-b="down"]', move: '[data-b="move"]', turn: '[data-b="turn"]' };
-const vc = (page, name) => page.locator(`kazoku-view-controls ${PARTS[name]}`);
+const vc = (page: Page, name: keyof typeof PARTS) => page.locator(`kazoku-view-controls ${PARTS[name]}`);
 /** The zoom the controls hold, as the old Back-to-1x button showed it. */
-const zoomText = (page) => page.locator("kazoku-view-controls").evaluate((el) => `${Number(el.state.zoom.toFixed(1))}×`);
+const zoomText = (page: Page) => page.locator("kazoku-view-controls").evaluate((el: ViewControlsElement) => `${Number(el.state.zoom.toFixed(1))}×`);
 // The controls open at their basic level (the angle, Auto-turn and the zoom): these tests use the rest (tilt, Front, pan, Move and Turn), which a reader has asked for with More, and the controls remember that.
 test.beforeEach(({ page }) => page.addInitScript(() => { try { window.localStorage.setItem("kazoku-view-controls", "advanced"); } catch { /* a page with no storage */ } }));
 
 /** A test that zooms with the + button on a phone needs the bar as short as it opens (one row): the rest of the controls, open under More, change the room the view has. */
-const basicBar = (page) => page.addInitScript(() => { try { window.localStorage.setItem("kazoku-view-controls", "basic"); } catch { /* a page with no storage */ } });
+const basicBar = (page: Page) => page.addInitScript(() => { try { window.localStorage.setItem("kazoku-view-controls", "basic"); } catch { /* a page with no storage */ } });
 /** Choose an option of a swatch, tile or segmented picker. */
-const pick = (page, id, value) => page.locator(`[data-testid="${id}"] [data-value="${value}"]`).click();
-const yawOf = (page) => page.locator("#judo-stage canvas").getAttribute("data-yaw").then(Number);
+const pick = (page: Page, id: string, value: string) => page.locator(`[data-testid="${id}"] [data-value="${value}"]`).click();
+const yawOf = (page: Page) => page.locator("#judo-stage canvas").getAttribute("data-yaw").then(Number);
 
 test("the designer draws a judogi in pieces, with no errors and no sideways scroll", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto("/judogi.html");
@@ -71,7 +72,7 @@ test("it turns on its own with the button, and stops on the second press", async
 test("the controls are in the page's own style, beside the view, and a finger wide", async ({ page }) => {
   await page.goto("/judogi.html");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
-  const plain = await page.evaluate(() => [...document.querySelectorAll("#judo-controls select, .judo-layout button")]
+  const plain = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("#judo-controls select, .judo-layout button")]
     .filter((el) => !el.hidden && el.offsetParent !== null && (window.getComputedStyle(el).appearance !== "none" && el.tagName === "SELECT" || el.getBoundingClientRect().height < 44))
     .map((el) => el.id));
   expect(plain).toEqual([]);
@@ -88,7 +89,7 @@ test("the view controls are in the first screen with the view, on a desk and on 
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   const vh = page.viewportSize()?.height ?? 0;
   // A phone opens the bar as one short row (Auto-turn, zoom out and in, More); the rest is under More.
-  for (const name of phone ? ["play", "out", "in"] : ["yaw", "tilt", "play", "front", "out", "in", "fit"]) {
+  for (const name of (phone ? ["play", "out", "in"] : ["yaw", "tilt", "play", "front", "out", "in", "fit"]) as readonly (keyof typeof PARTS)[]) {
     const box = await vc(page, name).boundingBox();
     expect(box !== null && box.y >= 0 && box.y + box.height <= vh, `${name} is in the first screen`).toBe(true);
   }
@@ -118,7 +119,7 @@ test("the back patch's choices are in the address, show only when they apply, an
 });
 
 test("embroidery, the logo and the emblem are chosen in the page and kept in the address", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/judogi.html?mode=jacket&belt=black&e1p=jacket-hem&e1t=TANAKA&e1c=gold");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
@@ -137,7 +138,7 @@ test("embroidery, the logo and the emblem are chosen in the page and kept in the
 });
 
 test("the Kodokan emblem is a tile of the emblem picker, kept in the address, drawn on the chest and sleeve with no error (SPX-751)", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/judogi.html?mode=jacket&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
@@ -155,7 +156,7 @@ test("the Kodokan emblem is a tile of the emblem picker, kept in the address, dr
 });
 
 test("the branding is one switch with its mark, words and colour, kept in the address", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/judogi.html?mode=jacket&brand=1&bk=chikara&bt=3B");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
@@ -173,9 +174,9 @@ test("the branding is one switch with its mark, words and colour, kept in the ad
 
 // The hands on the view: a drag turns and tips it and stops the automatic turn, the wheel and a trackpad turn it, a pinch (Ctrl and the wheel), the buttons and a
 // double press zoom it from 1x to 5x, and the arrow keys step it.
-const attr = (page, name) => page.locator("#judo-stage canvas").getAttribute(name).then(Number);
-const middle = async (page) => {
-  const box = await page.locator('[data-testid="judo-turntable"]').boundingBox();
+const attr = (page: Page, name: string) => page.locator("#judo-stage canvas").getAttribute(name).then(Number);
+const middle = async (page: Page) => {
+  const box = (await page.locator('[data-testid="judo-turntable"]').boundingBox())!;
   return { x: box.x + box.width / 2, y: box.y + box.height / 2, width: box.width, height: box.height };
 };
 
@@ -288,7 +289,7 @@ test("a flat view zooms as a drawing and has nothing to turn or tip", async ({ p
   await page.goto("/judogi.html?view=flat");
   await expect(page.locator("#judo-stage svg")).toBeVisible();
   // Nothing greyed that does nothing: the turn and tilt controls are not there, with a line to say why; the zoom stays.
-  for (const name of ["angle", "tiltfield", "yaw", "tilt", "play", "front"]) await expect(vc(page, name)).toBeHidden();
+  for (const name of ["angle", "tiltfield", "yaw", "tilt", "play", "front"] as const) await expect(vc(page, name)).toBeHidden();
   await expect(page.locator('[data-testid="judo-flat-note"]')).toBeVisible();
   await vc(page, "in").click();
   await expect(page.locator("#judo-stage")).toHaveAttribute("style", /scale\(/);
@@ -326,7 +327,7 @@ test("a colour is a swatch, a few-way choice a picture tile, on or off a switch,
 });
 
 test("only the options that change the current display mode are shown, and the others stay in the address", async ({ page }) => {
-  const shown = (id) => page.locator(`[data-testid="${id}"]`);
+  const shown = (id: string) => page.locator(`[data-testid="${id}"]`);
   await page.goto("/judogi.html?mode=pants&belt=black&patch=ijf&emblem=flag&logo=jacket-hem,belt-end-left&e1p=jacket-chest&e1t=X&brand=1&bk=chikara");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   // Trousers only: no belt, no back patch, no emblem, no neck label words; the places are the trousers'.
@@ -334,7 +335,7 @@ test("only the options that change the current display mode are shown, and the o
   await expect(shown("judo-colour")).toHaveCount(1);
   await expect(page.locator('[data-testid="judo-logo"] input')).toHaveCount(6);
   await expect(page.locator('[data-testid="judo-e1p"] option, #judo-e1p option').first()).toBeAttached();
-  const places = await page.locator("#judo-e1p option").evaluateAll((nodes) => nodes.map((n) => n.value));
+  const places = await page.locator("#judo-e1p option").evaluateAll((nodes: HTMLOptionElement[]) => nodes.map((n) => n.value));
   expect(places.every((p) => p === "none" || p.startsWith("pants"))).toBe(true);
   // Choosing something does not drop what is hidden.
   await pick(page, "judo-colour", "blue");
@@ -374,7 +375,7 @@ test("the maker's logo places are none to many, with no raw key in any label, in
   // Any number of places, none included (each choice draws the judogi again, so the page is given time).
   await page.goto("/judogi.html?mode=suit");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
-  const check = (v) => page.locator(`[data-testid="judo-logo"] input[data-value="${v}"]`);
+  const check = (v: string) => page.locator(`[data-testid="judo-logo"] input[data-value="${v}"]`);
   await check("jacket-hem").check();
   await check("pants-leg-left").check();
   await check("belt-end-right").check();
@@ -390,7 +391,7 @@ test("the maker's logo places are none to many, with no raw key in any label, in
 });
 
 test("two logos on one garment are both kept and only the first is drawn, with no error", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/judogi.html?mode=jacket&logo=jacket-hem,jacket-shoulder-left");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
@@ -407,7 +408,7 @@ test("every display mode in every view: the turn controls are there only where t
       const flat = view.startsWith("flat");
       await expect(page.locator(flat ? "#judo-stage svg" : "#judo-stage canvas")).toBeVisible();
       const where = `${mode} ${view}`;
-      for (const name of ["angle", "tiltfield", "yaw", "tilt", "play", "front"]) {
+      for (const name of ["angle", "tiltfield", "yaw", "tilt", "play", "front"] as const) {
         const shown = vc(page, name);
         if (flat) await expect(shown, `${where}: ${name} is hidden`).toBeHidden();
         else {
@@ -430,7 +431,7 @@ test("every display mode in every view: the turn controls are there only where t
 });
 
 test("a belt's stripes, halves, tips and tags are chosen in the page, start from a real system, and stay in the address", async ({ page }) => {
-  const shown = (id) => page.locator(`[data-testid="${id}"]`);
+  const shown = (id: string) => page.locator(`[data-testid="${id}"]`);
   await page.goto("/judogi.html?mode=belt&belt=yellow&ss=orange");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   await expect(shown("judo-ss").locator('[data-value="orange"]')).toHaveAttribute("aria-pressed", "true");
@@ -471,9 +472,9 @@ test("the trousers' thigh and hip places, a tonal mark, and a note when marks ca
   await page.goto("/judogi.html?mode=pants&e1p=pants-thigh-left&e1t=SENSHU&e1n=1&logo=pants-thigh-right&logon=1");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   // The places are grouped by garment, the thigh among them, and each has words in both languages.
-  const groups = await page.locator("#judo-e1p optgroup").evaluateAll((nodes) => nodes.map((n) => n.label));
+  const groups = await page.locator("#judo-e1p optgroup").evaluateAll((nodes: HTMLOptGroupElement[]) => nodes.map((n) => n.label));
   expect(groups).toEqual(["Trousers"]);
-  const places = await page.locator("#judo-e1p option").evaluateAll((nodes) => nodes.map((n) => n.value));
+  const places = await page.locator("#judo-e1p option").evaluateAll((nodes: HTMLOptionElement[]) => nodes.map((n) => n.value));
   expect(places).toEqual(expect.arrayContaining(["pants-left", "pants-right", "pants-thigh-left", "pants-thigh-right"]));
   // Tonal: the thread colours are put away while the switch is on, and come back with it off.
   await expect(page.locator('[data-testid="judo-e1n"]')).toHaveAttribute("aria-checked", "true");
@@ -490,7 +491,7 @@ test("the trousers' thigh and hip places, a tonal mark, and a note when marks ca
 });
 
 test("a belt's rows of stitching, thickness and cover are offered as its colour is made, and kept in the address", async ({ page }) => {
-  const shown = (id) => page.locator(`[data-testid="${id}"]`);
+  const shown = (id: string) => page.locator(`[data-testid="${id}"]`);
   await page.goto("/judogi.html?mode=belt&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   // A black belt is made in several rows, thicknesses and covers.
@@ -515,10 +516,10 @@ test("a belt's rows of stitching, thickness and cover are offered as its colour 
 });
 
 test("the folded belt and the belt's gift box are Display choices with their own controls, keep them in the address, and turn", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  const ctl = (id) => page.locator(`[data-testid="${id}"]`);
+  const ctl = (id: string) => page.locator(`[data-testid="${id}"]`);
   await page.goto("/judogi.html?mode=folded&belt=red-white");
   const canvas = page.locator("#judo-stage canvas");
   await expect(canvas).toBeVisible();
@@ -544,10 +545,10 @@ test("the folded belt and the belt's gift box are Display choices with their own
 
 test("the belt's gift box is a Display choice with its own controls, keeps them in the address, and a belt too long for it says so", async ({ page }) => {
   test.slow();
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  const ctl = (id) => page.locator(`[data-testid="${id}"]`);
+  const ctl = (id: string) => page.locator(`[data-testid="${id}"]`);
   const canvas = page.locator("#judo-stage canvas");
   await page.goto("/judogi.html?mode=box&belt=red-white");
   await expect(canvas).toBeVisible();
@@ -581,7 +582,7 @@ test("the belt's gift box is a Display choice with its own controls, keeps them 
 });
 
 test("the folded belt and the box have no controls that do nothing in a flat view, and every view draws", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   for (const mode of ["folded", "box"]) {
     for (const view of ["back", "flat-back"]) {
@@ -596,7 +597,7 @@ test("the folded belt and the box have no controls that do nothing in a flat vie
 });
 
 test("at 1x every piece fits the view with a margin at every angle and tilt, extremes included", async ({ page }) => {
-  const inside = async (where) => {
+  const inside = async (where: string) => {
     const r = await page.locator("#judo-stage canvas").evaluate((c) => { const [w, h] = (c.getAttribute("data-size") ?? "").split(" ").map(Number); return { b: (c.getAttribute("data-bounds") ?? "").split(" ").map(Number), w, h, fit: Number(c.getAttribute("data-fit")) }; });
     expect(r.b.length, where).toBe(4);
     expect(r.fit, where).toBeLessThanOrEqual(1);
@@ -638,17 +639,17 @@ test("John's case on the designer: the belt at -179 degrees and -30 tilt, zoomed
 });
 
 // A plain press and drag turns the piece at 1x; zoomed in it moves the view unless the Turn button is chosen (kept in the address); Shift, the middle or right button and two fingers always move a zoomed view.
-const dragBy = async (page, dx, dy = 0) => {
+const dragBy = async (page: Page, dx: number, dy = 0) => {
   const m = await middle(page);
   await page.mouse.move(m.x, m.y);
   await page.mouse.down();
   // The press stops the automatic turn the pointer's arrival started: the angle is read after it.
   const yaw0 = await attr(page, "data-yaw");
-  const b0 = (await page.locator("#judo-stage canvas").getAttribute("data-bounds")).split(" ").map(Number);
+  const b0 = (await page.locator("#judo-stage canvas").getAttribute("data-bounds"))!.split(" ").map(Number);
   await page.mouse.move(m.x + dx, m.y + dy, { steps: 6 });
   await page.mouse.up();
   await page.waitForTimeout(500);
-  const b1 = (await page.locator("#judo-stage canvas").getAttribute("data-bounds")).split(" ").map(Number);
+  const b1 = (await page.locator("#judo-stage canvas").getAttribute("data-bounds"))!.split(" ").map(Number);
   return { turned: Math.abs((await attr(page, "data-yaw")) - yaw0), moved: [b1[0] - b0[0], b1[1] - b0[1]] };
 };
 
@@ -681,9 +682,9 @@ test("zoomed in a plain drag moves the view; the Turn button makes it turn, and 
 });
 
 // One finger turns the piece at 1x and moves the view when zoomed in (sent as touch pointer events to the view).
-const finger = (page, type, x, y) => page.locator('[data-testid="judo-turntable"]').evaluate((el, [t, cx, cy]) => {
+const finger = (page: Page, type: string, x: number, y: number) => page.locator('[data-testid="judo-turntable"]').evaluate((el, [t, cx, cy]) => {
   el.dispatchEvent(new PointerEvent(t, { pointerId: 1, pointerType: "touch", isPrimary: true, clientX: cx, clientY: cy, bubbles: true, cancelable: true, button: 0, buttons: t === "pointerup" ? 0 : 1 }));
-}, [type, x, y]);
+}, [type, x, y] as const);
 
 test("one finger turns the piece at 1x and moves the view when zoomed in", async ({ page }) => {
   await page.goto("/judogi.html?mode=jacket&belt=black");
@@ -695,12 +696,12 @@ test("one finger turns the piece at 1x and moves the view when zoomed in", async
   expect(Math.abs(await attr(page, "data-yaw"))).toBeGreaterThan(30);
   await page.goto("/judogi.html?mode=jacket&belt=black&zoom=3");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
-  const b0 = await page.locator("#judo-stage canvas").getAttribute("data-bounds").then((v) => v.split(" ").map(Number));
+  const b0 = await page.locator("#judo-stage canvas").getAttribute("data-bounds").then((v) => v!.split(" ").map(Number));
   await finger(page, "pointerdown", m.x, m.y);
   await finger(page, "pointermove", m.x + 60, m.y);
   await finger(page, "pointerup", m.x + 60, m.y);
   await page.waitForTimeout(500);
-  const b1 = await page.locator("#judo-stage canvas").getAttribute("data-bounds").then((v) => v.split(" ").map(Number));
+  const b1 = await page.locator("#judo-stage canvas").getAttribute("data-bounds").then((v) => v!.split(" ").map(Number));
   expect(Math.round(b1[0] - b0[0])).toBeGreaterThan(20);
   expect(await attr(page, "data-yaw")).toBe(0);
 });
@@ -709,7 +710,7 @@ test("the arrow buttons move a zoomed view, and Fit puts it back", async ({ page
   await page.goto("/judogi.html?mode=jacket&belt=black&zoom=3");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   const bounds = () => page.locator("#judo-stage canvas").evaluate((c) => (c.getAttribute("data-bounds") ?? "").split(" ").map(Number));
-  for (const [dir, axis, sign] of [["left", 0, -1], ["right", 0, 1], ["up", 1, -1], ["down", 1, 1]]) {
+  for (const [dir, axis, sign] of [["left", 0, -1], ["right", 0, 1], ["up", 1, -1], ["down", 1, 1]] as const) {
     const before = await bounds();
     await vc(page, dir).click();
     await page.waitForTimeout(150);
@@ -739,7 +740,7 @@ test("zoomed in, Shift and a drag, the right button and the middle button move t
   let after = await bounds();
   expect(Math.round(after[0] - before[0])).toBeGreaterThan(20);
   expect(await attr(page, "data-yaw")).toBe(yaw0);
-  for (const button of ["right", "middle"]) {
+  for (const button of ["right", "middle"] as const) {
     await page.mouse.move(m.x, m.y);
     await page.mouse.down({ button });
     before = await bounds();
@@ -760,7 +761,7 @@ test("zoomed in, Shift and a drag, the right button and the middle button move t
 });
 
 test("the emblem's style, words and place are chosen in the page and kept in the address", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/judogi.html?mode=jacket&view=flat&emblem=placeholder");
   await expect(page.locator("#judo-stage svg, #judo-stage canvas").first()).toBeVisible();
@@ -792,9 +793,9 @@ test("a sleeve hangs in front of the belt and the body: nothing behind it shows 
     const c = document.createElement("canvas");
     c.width = img.width;
     c.height = img.height;
-    const g = c.getContext("2d");
+    const g = c.getContext("2d")!;
     g.drawImage(img, 0, 0);
-    const orange = (x0, x1) => {
+    const orange = (x0: number, x1: number) => {
       const d = g.getImageData(Math.round(x0 * c.width), 0, Math.max(1, Math.round((x1 - x0) * c.width)), c.height).data;
       let n = 0;
       for (let i = 0; i < d.length; i += 4) if (d[i] > 170 && d[i + 1] > 70 && d[i + 1] < 150 && d[i + 2] < 70) n++;
@@ -808,7 +809,7 @@ test("a sleeve hangs in front of the belt and the body: nothing behind it shows 
 });
 
 test("a belt's end tags are a switch with the end they are on and the grade lines, kept in the address", async ({ page }) => {
-  const shown = (id) => page.locator(`[data-testid="${id}"]`);
+  const shown = (id: string) => page.locator(`[data-testid="${id}"]`);
   await page.goto("/judogi.html?mode=belt&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   await expect(shown("judo-te")).toHaveCount(0);
@@ -826,7 +827,7 @@ test("a belt's end tags are a switch with the end they are on and the grade line
 
 // The karate gi in the designer: a switch brings its controls, each choice is in the address and survives a reload, and the controls are in the page's style.
 test("the designer's karate gi: sleeve, cut, text and patches are kept in the address", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/judogi.html?mode=suit&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
@@ -847,7 +848,7 @@ test("the designer's karate gi: sleeve, cut, text and patches are kept in the ad
   for (const [id, value] of [["judo-ks", "three-quarter"], ["judo-kc", "kumite"], ["judo-kp", "leg"]]) await expect(page.locator(`[data-testid="${id}"] [data-value="${value}"]`)).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator('[data-testid="judo-kt"]')).toHaveValue("組手");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
-  const bad = await page.evaluate(() => [...document.querySelectorAll("#judo-controls button, #judo-controls input:not([type=range]):not([type=checkbox]), #judo-controls select")]
+  const bad = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("#judo-controls button, #judo-controls input:not([type=range]):not([type=checkbox]), #judo-controls select")]
     .filter((el) => !el.hidden && el.getBoundingClientRect().width > 0)
     .filter((el) => el.closest('[data-testid^="judo-k"]') !== null && (el.tagName === "BUTTON" ? el.getBoundingClientRect().height < 47 : false))
     .map((el) => el.dataset.value || el.id));
@@ -858,7 +859,7 @@ test("the designer's karate gi: sleeve, cut, text and patches are kept in the ad
 // The taekwondo dobok in the designer: a switch brings its cut, grade and degree, each choice is in the address and survives a reload, the karate gi and the dobok exclude
 // each other, and the controls are in the page's style.
 test("the designer's dobok: cut, grade, degree and competition are kept in the address", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/judogi.html?mode=suit&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
@@ -898,7 +899,7 @@ test("the designer's dobok: cut, grade, degree and competition are kept in the a
   await page.locator('[data-testid="judo-dg"]').click();
   await expect(page).toHaveURL(/dg=1/);
   await expect(page).not.toHaveURL(/kg=1/);
-  const bad = await page.evaluate(() => [...document.querySelectorAll("#judo-controls button, #judo-controls input:not([type=range]):not([type=checkbox]), #judo-controls select")]
+  const bad = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("#judo-controls button, #judo-controls input:not([type=range]):not([type=checkbox]), #judo-controls select")]
     .filter((el) => !el.hidden && el.getBoundingClientRect().width > 0)
     .filter((el) => el.closest('[data-testid^="judo-d"]') !== null && (el.tagName === "BUTTON" ? el.getBoundingClientRect().height < 47 : false))
     .map((el) => el.dataset.value || el.id));
@@ -907,15 +908,15 @@ test("the designer's dobok: cut, grade, degree and competition are kept in the a
 });
 
 // A fingerprint of the drawing the package returned, set on the stage after every draw: it changes when, and only when, the drawing does.
-const frameOf = (page) => page.locator("#judo-stage").getAttribute("data-frame");
+const frameOf = (page: Page) => page.locator("#judo-stage").getAttribute("data-frame");
 /** Wait for the drawing to be different from `before` and return the new one. */
-async function changedFrom(page, before) {
-  await expect(page.locator("#judo-stage")).not.toHaveAttribute("data-frame", before);
+async function changedFrom(page: Page, before: string | null) {
+  await expect(page.locator("#judo-stage")).not.toHaveAttribute("data-frame", before!);
   return frameOf(page);
 }
 
 test("a font file is picked on an embroidery line, draws the words in it, and only its name and direction are in the address", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/judogi.html?mode=jacket&belt=black&e1p=jacket-chest&e1t=AOA&e1c=red");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
@@ -952,16 +953,16 @@ test("a font file is picked on an embroidery line, draws the words in it, and on
   expect(await frameOf(page)).toBe(plain);
   // Picking it again draws it again, and Remove puts the lettering back.
   await page.locator('[data-testid="judo-e1ff"]').setInputFiles({ name: "tiny.ttf", mimeType: "font/ttf", buffer: tinyFont() });
-  await expect(page.locator("#judo-stage")).toHaveAttribute("data-frame", down);
+  await expect(page.locator("#judo-stage")).toHaveAttribute("data-frame", down!);
   await page.locator('[data-testid="judo-e1ff-remove"]').click();
   await expect(page).not.toHaveURL(/e1file/);
-  await expect(page.locator("#judo-stage")).toHaveAttribute("data-frame", plain);
+  await expect(page.locator("#judo-stage")).toHaveAttribute("data-frame", plain!);
   await expect(page.locator('[data-testid="judo-e1f"]')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 
 test("a font the package refuses shows its message in the line and changes nothing", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/judogi.html?mode=jacket&belt=black&e1p=jacket-chest&e1t=AOA");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
@@ -991,13 +992,13 @@ test("a second embroidery line has its own font picker, and the pick is a pill a
   await changedFrom(page, plain);
   await expect(page).toHaveURL(/e2file=two\.ttf/);
   await expect(page).not.toHaveURL(/e1file/);
-  const box = await page.locator("label.judo-filebtn").first().boundingBox();
-  expect(box.height).toBeGreaterThanOrEqual(47);
+  const box = (await page.locator("label.judo-filebtn").first().boundingBox())!;
+  expect(box!.height).toBeGreaterThanOrEqual(47);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
 test("the country's letters: code, thread or print, shoulder, letter colour and band colour change the drawing and are kept in the address", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/judogi.html?mode=jacket&view=back&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
@@ -1041,12 +1042,12 @@ test("the country's letters: code, thread or print, shoulder, letter colour and 
   // One letter is no code: nothing is drawn and the other choices go.
   await page.locator('[data-testid="judo-nc"]').fill("C");
   await expect(page.locator('[data-testid="judo-ns"]')).toHaveCount(0);
-  await expect(page.locator("#judo-stage")).toHaveAttribute("data-frame", none);
+  await expect(page.locator("#judo-stage")).toHaveAttribute("data-frame", none!);
   expect(errors).toEqual([]);
 });
 
 test("the trousers' hem is 2, 5 or 10 cm above the ankle, changes the drawing, and is kept in the address", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/judogi.html?mode=pants&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
@@ -1068,7 +1069,7 @@ test("the trousers' hem is 2, 5 or 10 cm above the ankle, changes the drawing, a
   // 5 is the package's own: it leaves the address and the drawing is as it was.
   await pick(page, "judo-hem", "5");
   await expect(page).not.toHaveURL(/hem=/);
-  await expect(page.locator("#judo-stage")).toHaveAttribute("data-frame", five);
+  await expect(page.locator("#judo-stage")).toHaveAttribute("data-frame", five!);
   // A belt alone has no trousers, so no hem to choose; it stays in the address.
   await pick(page, "judo-hem", "2");
   await pick(page, "judo-mode", "belt");

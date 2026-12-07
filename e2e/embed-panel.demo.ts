@@ -12,7 +12,7 @@ test("the index panel keeps the five ways with a note each, Turnable, Copy and D
   await expect(panel.locator('[part="size-button"][aria-pressed="true"]')).toHaveText("200");
   await expect(panel.locator('[part="preview"] svg')).toHaveCount(1);
   const picture = await panel.locator('[part="preview"] svg').boundingBox();
-  expect(picture.width).toBeGreaterThan(100);
+  expect(picture!.width).toBeGreaterThan(100);
   await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
   await expect(panel.locator('[part="open"]')).toHaveText("Open the embed page");
   await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /^embed\.html\?cut=hockey/);

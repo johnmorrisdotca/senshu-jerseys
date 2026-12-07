@@ -1,17 +1,17 @@
 // A TrueType font built byte by byte for the designer's tests: a triangle for "A" and a square for "O", em 1000. Not a real font, and nothing to ship.
 export function tinyFont() {
-  const bytes = [];
-  const u8 = (v) => bytes.push(v & 255);
-  const u16 = (v) => { u8(v >> 8); u8(v); };
-  const u32 = (v) => { u16(v >>> 16); u16(v & 0xffff); };
-  const table = (build) => {
+  const bytes: number[] = [];
+  const u8 = (v: number) => bytes.push(v & 255);
+  const u16 = (v: number) => { u8(v >> 8); u8(v); };
+  const u32 = (v: number) => { u16(v >>> 16); u16(v & 0xffff); };
+  const table = (build: () => void) => {
     bytes.length = 0;
     build();
     while (bytes.length % 4) u8(0);
     return Uint8Array.from(bytes);
   };
   const shapes = [[], [[0, 0], [500, 0], [250, 700]], [[0, 0], [800, 0], [800, 800], [0, 800]]];
-  const offsets = [];
+  const offsets: number[] = [];
   const glyf = table(() => {
     for (const pts of shapes) {
       offsets.push(bytes.length);
@@ -46,11 +46,11 @@ export function tinyFont() {
     u16(1);
     for (let i = 0; i < n; i++) u16(0);
   });
-  const tables = [["cmap", cmap], ["glyf", glyf], ["head", head], ["hhea", hhea], ["hmtx", hmtx], ["loca", loca], ["maxp", maxp]];
-  const out = [];
-  const o8 = (v) => out.push(v & 255);
-  const o16 = (v) => { o8(v >> 8); o8(v); };
-  const o32 = (v) => { o16(v >>> 16); o16(v & 0xffff); };
+  const tables: [string, Uint8Array][] = [["cmap", cmap], ["glyf", glyf], ["head", head], ["hhea", hhea], ["hmtx", hmtx], ["loca", loca], ["maxp", maxp]];
+  const out: number[] = [];
+  const o8 = (v: number) => out.push(v & 255);
+  const o16 = (v: number) => { o8(v >> 8); o8(v); };
+  const o32 = (v: number) => { o16(v >>> 16); o16(v & 0xffff); };
   o32(0x00010000); o16(tables.length); o16(0); o16(0); o16(0);
   let at = 12 + tables.length * 16;
   for (const [tag, data] of tables) { for (const c of tag) o8(c.charCodeAt(0)); o32(0); o32(at); o32(data.length); at += data.length; }
@@ -59,4 +59,4 @@ export function tinyFont() {
 }
 
 /** A file that is not a usable TrueType font, with the first four bytes of the format it pretends to be (`wOFF`, `OTTO`). */
-export const fakeFont = (tag) => Buffer.concat([Buffer.from(tag, "latin1"), Buffer.alloc(64)]);
+export const fakeFont = (tag: string) => Buffer.concat([Buffer.from(tag, "latin1"), Buffer.alloc(64)]);

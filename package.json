@@ -110,7 +110,7 @@
     "presets:doc": "pnpm build && node scripts/make-presets-doc.ts",
     "site": "pnpm build && node scripts/site.ts",
     "test:demo": "pnpm site && node scripts/docs-site.mjs build && playwright test",
-    "test:freeze": "pnpm site && playwright test e2e/freeze.demo.mjs --project=chromium-desk",
+    "test:freeze": "pnpm site && playwright test e2e/freeze.demo.ts --project=chromium-desk",
     "screenshots": "pnpm site && node scripts/screenshots.ts",
     "animations": "pnpm build && node scripts/animations.ts",
     "sheets": "pnpm build && node scripts/sheets.ts",

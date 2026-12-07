@@ -2,7 +2,7 @@
 import { expect, test } from "@playwright/test";
 
 test("a choice redraws the jersey and rewrites the code", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await page.goto("/builder.html");
   await page.waitForSelector('body[data-ready="true"]');

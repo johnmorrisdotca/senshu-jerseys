@@ -12,7 +12,7 @@ const webglPages = /(judogi|uniforms|freeze|gi|ground)\.demo/;
 
 export default defineConfig({
   testDir: "e2e",
-  testMatch: "*.demo.mjs",
+  testMatch: ["*.demo.ts", "docs-site.demo.mjs"],
   fullyParallel: true,
   forbidOnly: true,
   reporter: "list",

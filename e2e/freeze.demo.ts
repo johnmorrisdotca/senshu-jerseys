@@ -1,12 +1,13 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
 
 // The demo must never ask a lot of the machine. Played in headless Chromium, these fail on a draw loop that runs when nothing moves or more than once a frame, on more than one WebGL
 // context, on graphics objects or script memory that grow with each change, on a canvas past its pixel budget, on a view that keeps drawing out of sight or in a hidden tab, and on a
 // lost context that is not recovered. The counters are the same the family's kazoku-ui 0.9 `/testing` kit has, kept here so the demo stays on the view controls it ships with.
 // A SOAK_MS environment variable lengthens the soak (600000 is ten minutes); the default is a minute.
-const bar = (page) => page.locator("kazoku-view-controls");
-const press = (page, id, value) => page.locator(`[data-testid="${id}"] [data-value="${value}"]`).click();
-const canvas = (page, stage = "judo-stage") => page.locator(`#${stage} canvas`);
+const bar = (page: Page) => page.locator("kazoku-view-controls");
+const press = (page: Page, id: string, value: string) => page.locator(`[data-testid="${id}"] [data-value="${value}"]`).click();
+const canvas = (page: Page, stage = "judo-stage") => page.locator(`#${stage} canvas`);
 const MAX_PIXELS = 6_000_000;
 const MAX_SIDE = 4096;
 
@@ -14,25 +15,46 @@ test.beforeEach(({ browserName }, info) => {
   test.skip(browserName !== "chromium" || info.project.name !== "chromium-desk", "the counts are made in the desk Chromium");
 });
 
+interface FreezeCounters {
+  contexts: (WebGLRenderingContext | WebGL2RenderingContext)[];
+  maxLive: number;
+  made: Record<string, number>;
+  freed: Record<string, number>;
+  frames: number;
+  requests: number;
+  callbacks: number;
+  maxChains: number;
+  outstanding: number;
+  maxOutstanding: number;
+}
+
+declare global {
+  interface Window {
+    __seen: FreezeCounters;
+    __lose?: WEBGL_lose_context | null;
+  }
+}
+
 /** Counts what the page asks of the graphics card and of the frame loop, from before any script runs. */
 const COUNT = () => {
-  const c = { contexts: [], maxLive: 0, made: {}, freed: {}, frames: 0, requests: 0, callbacks: 0, maxChains: 0, outstanding: 0, maxOutstanding: 0 };
+  const c: FreezeCounters = { contexts: [], maxLive: 0, made: {}, freed: {}, frames: 0, requests: 0, callbacks: 0, maxChains: 0, outstanding: 0, maxOutstanding: 0 };
   const kinds = ["Buffer", "Texture", "VertexArray", "Program", "Framebuffer", "Renderbuffer", "Shader"];
   const getContext = window.HTMLCanvasElement.prototype.getContext;
-  window.HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+  window.HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: [options?: unknown]) {
     const context = getContext.call(this, type, ...rest);
-    if (context && /webgl/.test(type) && !c.contexts.includes(context)) {
-      c.contexts.push(context);
+    if (context && /webgl/.test(type) && !c.contexts.includes(context as WebGLRenderingContext | WebGL2RenderingContext)) {
+      c.contexts.push(context as WebGLRenderingContext | WebGL2RenderingContext);
       c.maxLive = Math.max(c.maxLive, c.contexts.filter((x) => !x.isContextLost()).length);
     }
     return context;
-  };
+  } as typeof getContext;
   for (const proto of [window.WebGLRenderingContext.prototype, window.WebGL2RenderingContext.prototype]) {
+    const methods = proto as unknown as Partial<Record<string, (this: WebGLRenderingContext | WebGL2RenderingContext, ...args: unknown[]) => unknown>>;
     for (const kind of kinds) {
-      for (const [verb, into] of [["create", c.made], ["delete", c.freed]]) {
-        const original = proto[verb + kind];
+      for (const [verb, into] of [["create", c.made], ["delete", c.freed]] as const) {
+        const original = methods[verb + kind];
         if (!original) continue;
-        proto[verb + kind] = function (...args) {
+        methods[verb + kind] = function (...args) {
           if (verb === "create" || args[0]) into[kind] = (into[kind] ?? 0) + 1;
           return original.apply(this, args);
         };
@@ -42,7 +64,7 @@ const COUNT = () => {
   // A "chain" is a callback that asks for the next frame from inside itself. The callbacks that do are counted per frame.
   let last = -1;
   let chains = 0;
-  let inside = null;
+  let inside: { asked: boolean } | null = null;
   const raf = window.requestAnimationFrame.bind(window);
   const cancel = window.cancelAnimationFrame.bind(window);
   const live = new Set();
@@ -85,10 +107,10 @@ const COUNT = () => {
   window.__seen = c;
 };
 
-const usage = (page) =>
+const usage = (page: Page) =>
   page.evaluate(() => {
     const c = window.__seen;
-    const live = (kind) => (c.made[kind] ?? 0) - (c.freed[kind] ?? 0);
+    const live = (kind: string) => (c.made[kind] ?? 0) - (c.freed[kind] ?? 0);
     const kinds = ["Buffer", "Texture", "VertexArray", "Program", "Framebuffer", "Renderbuffer", "Shader"];
     return {
       contexts: c.contexts.filter((x) => !x.isContextLost()).length,
@@ -105,30 +127,30 @@ const usage = (page) =>
       paints: Number(document.querySelector("canvas[data-paints]")?.getAttribute("data-paints") ?? 0),
     };
   });
-const heapOf = async (page) => {
+const heapOf = async (page: Page) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("HeapProfiler.collectGarbage");
   const { usedSize } = await cdp.send("Runtime.getHeapUsage");
   await cdp.detach();
   return usedSize;
 };
-const settle = (page, ms) => page.waitForTimeout(ms);
-const sizeOfCanvases = (page) =>
+const settle = (page: Page, ms: number) => page.waitForTimeout(ms);
+const sizeOfCanvases = (page: Page) =>
   page.evaluate(() => {
     const all = [...document.querySelectorAll("canvas")];
     return { pixels: Math.max(0, ...all.map((c) => c.width * c.height)), side: Math.max(0, ...all.map((c) => Math.max(c.width, c.height))), count: all.length };
   });
-const hideTab = (page, hidden) =>
+const hideTab = (page: Page, hidden: boolean) =>
   page.evaluate((h) => {
     Object.defineProperty(document, "hidden", { configurable: true, get: () => h });
     Object.defineProperty(document, "visibilityState", { configurable: true, get: () => (h ? "hidden" : "visible") });
     document.dispatchEvent(new window.Event("visibilitychange"));
   }, hidden);
-const ready = async (page, url, stage = "judo-stage") => {
+const ready = async (page: Page, url: string, stage = "judo-stage") => {
   await page.goto(url);
   await expect(canvas(page, stage)).toBeVisible();
   await expect(canvas(page, stage)).toHaveAttribute("data-painter", /^(webgl|2d)$/);
-  await bar(page).evaluate((node) => node.pause());
+  await bar(page).evaluate((node: ViewControlsElement) => node.pause());
   // the turn runs down (the controls glide to a stop) before anything is counted
   await settle(page, 1200);
 };
@@ -156,7 +178,7 @@ for (const [name, url, stage] of [["judogi designer", "/judogi.html?mode=suit", 
     test("turning paints at most once a frame and from one frame loop, and stops asking when it stops", async ({ page }) => {
       await ready(page, url, stage);
       const before = await usage(page);
-      await bar(page).evaluate((node) => node.play());
+      await bar(page).evaluate((node: ViewControlsElement) => node.play());
       await settle(page, 3000);
       const after = await usage(page);
       const paints = after.paints - before.paints;
@@ -168,7 +190,7 @@ for (const [name, url, stage] of [["judogi designer", "/judogi.html?mode=suit", 
       expect(paints).toBeLessThanOrEqual(3 * 62);
       expect(after.chains).toBeLessThanOrEqual(1);
       expect(after.outstanding).toBeLessThanOrEqual(2);
-      await bar(page).evaluate((node) => node.pause());
+      await bar(page).evaluate((node: ViewControlsElement) => node.pause());
       await settle(page, 1500);
       const stopped = await usage(page);
       await settle(page, 2500);
@@ -179,7 +201,7 @@ for (const [name, url, stage] of [["judogi designer", "/judogi.html?mode=suit", 
 
     test("out of sight, and in a hidden tab, it paints nothing while the controls keep turning, and paints again when it is back", async ({ page }) => {
       await ready(page, url, stage);
-      await bar(page).evaluate((node) => node.play());
+      await bar(page).evaluate((node: ViewControlsElement) => node.play());
       await settle(page, 600);
       await hideTab(page, true);
       await settle(page, 500);
@@ -206,7 +228,7 @@ for (const [name, url, stage] of [["judogi designer", "/judogi.html?mode=suit", 
       expect(awayAfter.callbacks - away.callbacks).toBeLessThanOrEqual(2);
       await page.evaluate(() => window.scrollTo(0, 0));
       await expect.poll(async () => (await usage(page)).paints, { timeout: 5000 }).toBeGreaterThan(awayAfter.paints);
-      await bar(page).evaluate((node) => node.pause());
+      await bar(page).evaluate((node: ViewControlsElement) => node.pause());
     });
 
     test("changes give back what they took: contexts, graphics objects and script memory do not grow", async ({ page }) => {
@@ -244,11 +266,11 @@ for (const [name, url, stage] of [["judogi designer", "/judogi.html?mode=suit", 
       await ready(page, url, stage);
       await expect(canvas(page, stage)).toHaveAttribute("data-painter", "webgl");
       const filled = () =>
-        canvas(page, stage).evaluate((node) => {
+        canvas(page, stage).evaluate((node: HTMLCanvasElement) => {
           const copy = document.createElement("canvas");
           copy.width = node.width;
           copy.height = node.height;
-          const g = copy.getContext("2d", { willReadFrequently: true });
+          const g = copy.getContext("2d", { willReadFrequently: true })!;
           g.drawImage(node, 0, 0);
           const data = g.getImageData(0, 0, copy.width, copy.height).data;
           let n = 0;
@@ -266,14 +288,14 @@ for (const [name, url, stage] of [["judogi designer", "/judogi.html?mode=suit", 
       // the picture is still there, and a turn paints it on the 2D canvas
       expect(await filled()).toBeGreaterThan(50);
       const paints = (await usage(page)).paints;
-      await bar(page).evaluate((node) => node.set({ yaw: 70 }));
+      await bar(page).evaluate((node: ViewControlsElement) => node.set({ yaw: 70 }));
       await expect.poll(async () => (await usage(page)).paints, { timeout: 10_000 }).toBeGreaterThan(paints);
       expect(await filled()).toBeGreaterThan(50);
       await page.evaluate(() => window.__lose?.restoreContext());
       await expect(canvas(page, stage)).toHaveAttribute("data-painter", "webgl", { timeout: 15_000 });
       expect(await filled()).toBeGreaterThan(50);
       const again = (await usage(page)).paints;
-      await bar(page).evaluate((node) => node.set({ yaw: 110 }));
+      await bar(page).evaluate((node: ViewControlsElement) => node.set({ yaw: 110 }));
       await expect.poll(async () => (await usage(page)).paints, { timeout: 10_000 }).toBeGreaterThan(again);
       expect(await filled()).toBeGreaterThan(50);
       expect((await usage(page)).contexts).toBe(1);
@@ -294,7 +316,7 @@ test("reduced motion: nothing turns by itself, not even under the mouse, and not
       const before = await usage(page);
       await settle(page, 2000);
       const after = await usage(page);
-      expect(await bar(page).evaluate((node) => node.state.turning)).toBe(false);
+      expect(await bar(page).evaluate((node: ViewControlsElement) => node.state.turning)).toBe(false);
       expect(after.paints - before.paints).toBe(0);
       expect(after.callbacks - before.callbacks).toBe(0);
     }
@@ -317,8 +339,8 @@ test.describe("on a 5K screen", () => {
     test.setTimeout(240_000);
     await ready(page, "/judogi.html?mode=suit");
     for (const zoom of [1, 2, 4, 8]) {
-      await bar(page).evaluate((node, z) => node.set({ zoom: z }), zoom);
-      await expect.poll(async () => canvas(page).evaluate((n) => Number(n.getAttribute("data-fit")) > 0)).toBe(true);
+      await bar(page).evaluate((node: ViewControlsElement, z) => node.set({ zoom: z }), zoom);
+      await expect.poll(async () => canvas(page).evaluate((n: HTMLCanvasElement) => Number(n.getAttribute("data-fit")) > 0)).toBe(true);
       await settle(page, 700);
       const size = await sizeOfCanvases(page);
       console.log(`5K DPR 2 zoom ${zoom}: biggest canvas ${size.pixels} pixels, ${size.side} a side, ${size.count} canvases`);
@@ -327,21 +349,22 @@ test.describe("on a 5K screen", () => {
     }
     // the library on its own: a box as wide as a 5K screen at the sharpest ratio a caller can ask for, with and without the card
     const asked = await page.evaluate(async () => {
-      const { judogiFrame } = await import("/dist/index.js");
-      const { judogiCanvas } = await import("/dist/turn-entry.js");
+      const { judogiFrame } = await import("/dist/index.js" as string) as typeof import("../src/index.ts");
+      const { judogiCanvas } = await import("/dist/turn-entry.js" as string) as typeof import("../src/turn-entry.ts");
       const out = [];
       for (const webgl of [true, false]) {
         for (const [width, height, pixelRatio] of [[5120, 2880, 4], [2560, 1440, 4], [9000, 700, 3], [300, 400, 4]]) {
           const holder = document.createElement("div");
-          holder.innerHTML = judogiFrame({ cut: "judogi", bare: true, width: 360 });
+          const options = { cut: "judogi", bare: true, width: 360 };
+          holder.innerHTML = judogiFrame(options);
           const svg = holder.firstElementChild ?? document.createElementNS("http://www.w3.org/2000/svg", "svg");
           const made = await judogiCanvas(svg, { box: { width, height }, fill: true, pixelRatio, webgl });
           if (made === undefined) {
-            out.push({ webgl, width, height, pixelRatio, made: false });
+            out.push({ webgl, width, height, pixelRatio, made: false as const });
             continue;
           }
           made.turn(30, 0);
-          out.push({ webgl, width, height, pixelRatio, made: true, w: made.canvas.width, h: made.canvas.height });
+          out.push({ webgl, width, height, pixelRatio, made: true as const, w: made.canvas.width, h: made.canvas.height });
           made.dispose();
         }
       }
@@ -401,7 +424,7 @@ test.describe("the jersey page", () => {
     await hideTab(page, false);
     await page.evaluate(() => {
       // the stage is pinned to the top of the page: put it far below the screen
-      for (const pin of document.querySelectorAll(".stagepin")) pin.style.cssText = "position: absolute; top: 20000px; left: 0; right: 0";
+      for (const pin of document.querySelectorAll(".stagepin")) (pin as HTMLElement).style.cssText = "position: absolute; top: 20000px; left: 0; right: 0";
       const spacer = document.createElement("div");
       spacer.style.height = "9000px";
       document.body.prepend(spacer);
@@ -423,7 +446,7 @@ test("soak: turning, with a change every two seconds, leaves the memory and the 
   const colours = ["blue", "white"];
   // the colour is a choice of the jacket and the trousers, so every mode here has it
   const modes = ["jacket", "pants", "suit"];
-  await bar(page).evaluate((node) => node.play());
+  await bar(page).evaluate((node: ViewControlsElement) => node.play());
   const samples = [];
   const started = Date.now();
   let n = 0;
@@ -444,7 +467,7 @@ test("soak: turning, with a change every two seconds, leaves the memory and the 
   console.log(`soak ${Math.round(soak / 1000)} s, ${n} changes:\n${samples.map((s) => `  ${String(s.at).padStart(4)} s  heap ${(s.heap / 1e6).toFixed(1)} MB  graphics objects ${s.gpu}  textures ${s.textures}  contexts ${s.contexts}  canvases ${s.canvases}`).join("\n")}`);
   expect(samples.length).toBeGreaterThanOrEqual(4);
   const third = Math.max(1, Math.floor(samples.length / 3));
-  const mean = (list) => list.reduce((s, x) => s + x, 0) / list.length;
+  const mean = (list: number[]) => list.reduce((s, x) => s + x, 0) / list.length;
   const early = mean(samples.slice(0, third).map((s) => s.heap));
   const late = mean(samples.slice(-third).map((s) => s.heap));
   expect(late).toBeLessThanOrEqual(early + 15e6);

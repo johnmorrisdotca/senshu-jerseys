@@ -96,7 +96,7 @@ A page that turns a judogi must not be able to hang the screen, so `judogiCanvas
 - **Paint on demand.** `turn` paints once when it is called and never by itself: it starts no timer and asks for no animation frame. Calling it with what it already shows paints nothing. `data-paints` counts the paints. Call it only when something changes, not while the tab is hidden or the canvas is out of sight, and not more than about 60 times a second (the demo's `paced` in `demo/judogiView.js` does all three).
 - **`bindTurn`**, which turns the SVG jersey by itself, asks for one animation frame at a time, draws at most about 60 a second on a screen that asks for more, and waits while its container is out of sight or the tab is hidden. Under `prefers-reduced-motion` it never starts by itself.
 
-The demo's `e2e/freeze.demo.mjs` checks each of these in Chromium: nothing is drawn or asked for at rest, one frame loop and one paint a frame while turning, nothing out of sight or in a hidden tab, one context, flat graphics objects and script memory over changes and over a soak, a lost context, and the canvas within budget on a 5K screen.
+The demo's `e2e/freeze.demo.ts` checks each of these in Chromium: nothing is drawn or asked for at rest, one frame loop and one paint a frame while turning, nothing out of sight or in a hidden tab, one context, flat graphics objects and script memory over changes and over a soak, a lost context, and the canvas within budget on a 5K screen.
 
 The shade is opaque greys that multiply onto the cloth (CSS `mix-blend-mode`), which every current browser draws; a white cloth would show the grid of a half-transparent shade as lines.
 
