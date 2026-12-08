@@ -1,4 +1,5 @@
 /* Senshu's own part of the demo: the controls, the stage, the wall, the banners and the code. family.css is the shared look. */
+kazoku-page-header, kazoku-page-credits { --kazoku-ink: var(--ink); --kazoku-surface: var(--surface); --kazoku-line: var(--rule); --kazoku-accent: var(--felt); }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
 .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); text-decoration: none; font-size: .9rem; font-weight: 600; }
 .jump a:hover { border-color: var(--ink); }

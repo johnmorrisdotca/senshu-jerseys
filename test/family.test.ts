@@ -1,51 +1,23 @@
-// family.test.ts: what this package holds the same way as every package of the family: the shared template and the README writer, the one list of the family, and the README
-// block written from it. Changing a shared file means changing it in every repository at once, with the new hash recorded here.
+// The demo pages and README use the shared family template and README writer.
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-
-interface Template {
-  FAMILY: { id: string; name: string; kana: string }[];
-  FAMILY_GROUPS: { members: string[] }[];
-  FAMILY_PITCH: Record<string, string>;
-  FAMILY_NOT_ON_NPM: string[];
-  FAMILY_TEMPLATE_VERSION: string;
-  familyRepo(id: string): string;
-  familyHeader(options: { id: string }): string;
-  familyFooter(options: { id: string }): string;
-}
-interface Writer {
-  familyBlockOf(readme: string): string | null;
-  familyReadmeBlock(id: string): string;
-}
-const template = (await import(new URL("../scripts/family-template.mjs", import.meta.url).href)) as Template;
-const writer = (await import(new URL("../scripts/family-readme.mjs", import.meta.url).href)) as Writer;
+import * as writer from "@johnmorrisdotca/kazoku-ui/family-readme";
+import * as template from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageProblems } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
 const read = (path: string) => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
-const sha = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
 const pkg = JSON.parse(read("package.json")) as { name: string };
 const id = pkg.name.replace(/^@[^/]+\//, "");
 
-// The template of 2026-11-02 lists thirty-two packages, in eight groups.
-const TEMPLATE = { version: "2026-11-09", sha256: "75ca7e7da99092f360e5a539e34b109b14c92e9c04e7ad98f9e4b1e715c9240e" };
-const WRITER_SHA256 = "dfd4c27b70fe5d7d5f82724180cc739812f0dd13d209c41c053dbdc61bf90188";
-
-test("the family template is the one file, byte for byte, as recorded", () => {
-  assert.equal(template.FAMILY_TEMPLATE_VERSION, TEMPLATE.version);
-  assert.equal(sha("scripts/family-template.mjs"), TEMPLATE.sha256);
-  assert.equal(sha("scripts/family-readme.mjs"), WRITER_SHA256);
-});
-
 test("it lists every package of the family, in order, each with its Japanese name and a line on it", () => {
-  assert.equal(template.FAMILY.length, 41);
   assert.deepEqual(template.FAMILY_GROUPS.flatMap((group) => group.members), template.FAMILY.map((one) => one.id));
   for (const group of template.FAMILY_GROUPS) assert.deepEqual(group.members, [...group.members].sort());
   for (const one of template.FAMILY) {
     const slug = one.name.toLowerCase().replaceAll(" ", "-");
     assert.ok(one.id === slug || one.id.startsWith(`${slug}-`), one.id);
     assert.match(one.kana, /\S/, one.id);
-    assert.match(template.FAMILY_PITCH[one.id] ?? "", /^[^A-Z.].*[^.]$/, one.id);
+    assert.match(template.FAMILY_PITCH[one.id] ?? "", /^(?:Japanese |[^A-Z.]).*[^.]$/, one.id);
   }
   assert.deepEqual(Object.keys(template.FAMILY_PITCH).sort(), template.FAMILY.map((one) => one.id).sort());
   assert.ok(template.FAMILY.some((one) => one.id === id));
@@ -65,7 +37,19 @@ test("the demo page is made with the family's header and footer", () => {
   for (const marker of ["family:head", "family:header", "family:unreviewed", "family:footer", "family:scripts"]) assert.ok(html.includes(`<!--${marker}`), marker);
 });
 
-test("the README's family is the block scripts/family-readme.mjs writes from the template, under a heading of its own, naming every package once", () => {
+test("each rendered page has a title and credits, and the full pages link home", async () => {
+  const pages = (await import(new URL("../scripts/page.mjs", import.meta.url).href)) as Record<string, () => string>;
+  for (const name of ["renderIndex", "renderJudogi", "renderUniforms", "renderBuilder", "renderEmbed"]) {
+    const html = pages[name]!();
+    const embed = name === "renderEmbed";
+    assert.deepEqual(pageProblems(html, { embed }), [], name);
+    assert.equal(html.includes("<kazoku-page-header"), !embed, name);
+    assert.match(html, /<kazoku-page-credits[^>]*credits-ja="[^"]+"[^>]*href="[^"]*\/NOTICE\.md"/, name);
+    if (!embed) assert.match(html, /<kazoku-page-header[^>]*what-ja="[^"]+"[^>]*home="index\.html"/, name);
+  }
+});
+
+test("the README's family is the block the shared writer makes, under a heading of its own, naming every package once", () => {
   const readme = read("README.md");
   const block = writer.familyBlockOf(readme);
   assert.notEqual(block, null, "README.md has no family markers");

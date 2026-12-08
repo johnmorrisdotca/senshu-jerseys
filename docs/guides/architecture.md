@@ -81,4 +81,4 @@ The presets are written as one short line of colours and stripes each and read b
 | `pnpm test:demo` | the demo in a real browser at a phone's width and a desk's |
 | `pnpm docs:check` | every export has a doc comment and a running example; every guide has its front matter and its links lead somewhere |
 
-The family's shared files (`scripts/family-template.mjs`, `scripts/docs-site.mjs` and the rest) are copied byte for byte between packages; do not edit one here.
+The family header, page frame, stylesheet and documentation generator come from `@johnmorrisdotca/kazoku-ui`.
