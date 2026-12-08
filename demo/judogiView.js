@@ -20,7 +20,7 @@ export function fillView(view, stage, natH) {
 /** What `fillView` would make the canvas, without touching the page. */
 export function viewSize(view, natH) {
   const wide = globalThis.matchMedia("(min-width: 900px)").matches;
-  return { width: view.clientWidth, height: wide ? Math.max(320, Math.round(natH) + 20) : Math.max(180, Math.min(Math.round(natH) + 8, Math.round(globalThis.innerHeight * 0.34))) };
+  return { width: view.clientWidth, height: wide ? Math.max(320, Math.round(natH) + 20) : Math.max(180, Math.min(Math.round(natH) + 8, Math.round(globalThis.innerHeight * 0.28))) };
 }
 
 /**

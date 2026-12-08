@@ -15,15 +15,16 @@ const where = (page, stage) =>
     const [x0, y0, x1, y1] = (c.getAttribute("data-bounds") ?? "").split(" ").map(Number);
     return { shareX: (Math.min(x1, w) - Math.max(x0, 0)) / (x1 - x0), shareY: (Math.min(y1, h) - Math.max(y0, 0)) / (y1 - y0), dx: (x0 + x1) / 2 - w / 2, dy: (y0 + y1) / 2 - h / 2, w, h };
   });
+// The middle button and a drag moves a zoomed view (a plain drag turns it), so a drag that goes far off is a middle-button one.
 const dragFar = async (page, view, dx, dy) => {
   await page.locator(view).scrollIntoViewIfNeeded();
   const box = await page.locator(view).boundingBox();
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   await page.mouse.move(x, y);
-  await page.mouse.down();
+  await page.mouse.down({ button: "middle" });
   for (let i = 1; i <= 8; i++) await page.mouse.move(x + (dx * i) / 8, y + (dy * i) / 8);
-  await page.mouse.up();
+  await page.mouse.up({ button: "middle" });
 };
 
 for (const [name, url, view, stage] of [

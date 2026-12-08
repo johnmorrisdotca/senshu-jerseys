@@ -68,7 +68,7 @@ kazoku-view-controls { --kazoku-ink: var(--ink); --kazoku-surface: var(--surface
 
 /* On a phone the pinned view must leave room for the form under it: the picture is held to part of the screen and the rows of controls are one line each. */
 @media (max-width: 899px) {
-  .judo-view .stage canvas, .judo-view .stage svg { width: auto !important; max-width: 100%; max-height: 34vh; height: auto; }
+  .judo-view .stage canvas, .judo-view .stage svg { width: auto !important; max-width: 100%; max-height: 28vh; height: auto; }
   .judo-view .stage { min-height: 0; padding: 4px; }
   .stagepin .turnbar output { display: none; }
   .stagepin .turnbar .fam-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

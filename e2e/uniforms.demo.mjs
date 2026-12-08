@@ -5,11 +5,16 @@ const pick = (page, id, value) => page.locator(`[data-testid="${id}"] [data-valu
 const BJJ_TILES = ["bjj-white", "bjj-white-ibjjf", "bjj-white-covered", "bjj-blue", "bjj-blue-ibjjf", "bjj-blue-covered", "bjj-black", "bjj-black-ibjjf", "bjj-black-covered"];
 const DOBOK_TILES = ["dobok-wt", "dobok-wt-poom", "dobok-wt-dan", "dobok-itf", "dobok-itf-dan", "dobok-itf-dan5"];
 // The view controls are the shared <kazoku-view-controls>: its parts are inside its shadow root, which these selectors reach.
-const PARTS = { yaw: "#yaw", tilt: "#tilt", play: '[data-b="play"]', in: '[data-b="in"]', fit: '[data-b="fit"]', pan: '[data-g="pan"]', left: '[data-b="left"]', right: '[data-b="right"]', up: '[data-b="up"]', down: '[data-b="down"]', turn: '[data-b="turn"]' };
+const PARTS = { yaw: "#yaw", tilt: "#tilt", play: '[data-b="play"]', in: '[data-b="in"]', fit: '[data-b="fit"]', pan: '[data-g="pan"]', left: '[data-b="left"]', right: '[data-b="right"]', up: '[data-b="up"]', down: '[data-b="down"]', axisAngle: '[data-b="axis-angle"]', axisTilt: '[data-b="axis-tilt"]' };
 const vc = (page, name) => page.locator(`kazoku-view-controls ${PARTS[name]}`);
 const yawOf = (page) => page.locator("#uni-stage canvas").getAttribute("data-yaw").then(Number);
 
-// The controls open at their basic level (the angle, Auto-turn and the zoom): these tests use the rest (tilt, Front, pan, Move and Turn), which a reader has asked for with More, and the controls remember that.
+// The controls open at their basic level (the angle, Auto-turn and the zoom): these tests use the rest (Front and the pan pad), which a reader has asked for with More, and the controls remember that.
+// One slider stands for the axis the chips name: the angle by default, the tilt after the Tilt chip.
+const setAxis = async (page, axis, degrees) => {
+  await vc(page, axis === "tilt" ? "axisTilt" : "axisAngle").click();
+  await vc(page, "yaw").fill(String(degrees));
+};
 test.beforeEach(({ page }) => page.addInitScript(() => { try { window.localStorage.setItem("kazoku-view-controls", "advanced"); } catch { /* a page with no storage */ } }));
 
 test("the page loads, the large view is drawn and every tile has its picture", async ({ page }) => {
@@ -272,7 +277,8 @@ test("at 1x every garment, in every display and with the longest belt ends, fits
       await page.goto(`/uniforms.html?garment=${garment}&show=${show}&tail=55&knot=hanging&belt=red-white`);
       await expect(page.locator("#uni-stage canvas")).toBeVisible();
       for (const tilt of [-30, 0, 30]) {
-        await vc(page, "tilt").fill(String(tilt));
+        await setAxis(page, "tilt", tilt);
+        await vc(page, "axisAngle").click();
         for (const yaw of [-179, 0, 90]) {
           await vc(page, "yaw").fill(String(yaw));
           await inside(page, `${garment} ${show} yaw ${yaw} tilt ${tilt}`);
@@ -289,8 +295,8 @@ test("at 1x nothing is cut at the canvas's edge at the extreme angles (what is p
       await page.goto(`/uniforms.html?garment=${garment}&show=${show}&tail=55&knot=hanging&belt=red-white`);
       await expect(page.locator("#uni-stage canvas")).toBeVisible();
       for (const [yaw, tilt] of [[-179, -30], [90, 30], [0, -30], [-179, 30]]) {
-        await vc(page, "tilt").fill(String(tilt));
-        await vc(page, "yaw").fill(String(yaw));
+        await setAxis(page, "tilt", tilt);
+        await setAxis(page, "angle", yaw);
         await edgesClear(page, `${garment} ${show} yaw ${yaw} tilt ${tilt}`);
       }
     }
@@ -319,8 +325,8 @@ test("the + button zooms about the piece's middle, and a Ctrl-wheel or a double 
   await expect(page.locator("#uni-stage canvas")).toBeVisible();
   // The middle of the piece as it is turned (its silhouette), which is not always the canvas's middle: at -179 degrees and -30 tilt the belt lies high.
   for (const [yaw, tilt] of [[0, 0], [-179, -30], [90, 30]]) {
-    await vc(page, "tilt").fill(String(tilt));
-    await vc(page, "yaw").fill(String(yaw));
+    await setAxis(page, "tilt", tilt);
+    await setAxis(page, "angle", yaw);
     await page.waitForTimeout(300);
     const b0 = (await SIZE(page)).b;
     await vc(page, "in").click();
@@ -351,37 +357,38 @@ test("the + button zooms about the piece's middle, and a Ctrl-wheel or a double 
   expect(Math.abs(c1[1] - (qy + z * (c0[1] - qy)))).toBeLessThan(3);
 });
 
-test("zoomed in, a drag moves the view, the Turn button turns it, the arrows move it and the choices are kept in the address", async ({ page }) => {
+test("zoomed in, a plain drag turns the piece, the middle button moves the view, the arrows move it and Fit puts it back", async ({ page }) => {
   test.slow();
   await page.goto("/uniforms.html?garment=judogi-white&show=belt&belt=red-white&zoom=3");
   await expect(page.locator("#uni-stage canvas")).toBeVisible();
-  const drag = async (dx) => {
-    const box = await page.locator('[data-testid="uni-turntable"]').boundingBox();
-    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await expect(page.locator('kazoku-view-controls [data-b="move"], kazoku-view-controls [data-b="turn"]')).toHaveCount(0);
+  const box = await page.locator('[data-testid="uni-turntable"]').boundingBox();
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  // The pointer's arrival starts the automatic turn: stop it once the pointer is there.
+  await page.mouse.move(x, y);
+  await page.locator("kazoku-view-controls").evaluate((el) => el.pause());
+  const drag = async (dx, button = "left") => {
     await page.mouse.move(x, y);
-    await page.mouse.down();
+    await page.mouse.down({ button });
     const yaw0 = Number(await page.locator("#uni-stage canvas").getAttribute("data-yaw"));
     const b0 = (await SIZE(page)).b;
     await page.mouse.move(x + dx, y, { steps: 6 });
-    await page.mouse.up();
+    await page.mouse.up({ button });
     await page.waitForTimeout(500);
     return { turned: Math.abs(Number(await page.locator("#uni-stage canvas").getAttribute("data-yaw")) - yaw0), moved: (await SIZE(page)).b[0] - b0[0] };
   };
-  let r = await drag(60);
+  let r = await drag(120);
+  expect(r.turned).toBeGreaterThan(10);
+  await expect(page).not.toHaveURL(/drag=/);
+  r = await drag(60, "middle");
   expect(r.turned).toBeLessThan(2);
   expect(r.moved).toBeGreaterThan(20);
-  await vc(page, "turn").click();
-  await expect(page).toHaveURL(/drag=turn/);
-  r = await drag(120);
-  expect(r.turned).toBeGreaterThan(10);
-  await page.goto(page.url());
-  await expect(vc(page, "turn")).toHaveAttribute("aria-pressed", "true");
   for (const dir of ["left", "right", "up", "down"]) await expect(vc(page, dir)).toBeVisible();
   await vc(page, "fit").click();
   await expect(vc(page, "pan")).toBeHidden();
 });
 
-test("on a finger one touch turns the piece at 1x and moves it when zoomed", async ({ page, browserName }, info) => {
+test("on a finger one touch turns the piece at 1x and when zoomed in", async ({ page, browserName }, info) => {
   test.skip(!info.project.name.endsWith("phone") || browserName !== "chromium", "touch is driven through the chromium phone");
   await page.goto("/uniforms.html?garment=judogi-white&show=belt&belt=red-white");
   await expect(page.locator("#uni-stage canvas")).toBeVisible();
@@ -403,7 +410,6 @@ test("on a finger one touch turns the piece at 1x and moves it when zoomed", asy
   expect(r.turned).toBeGreaterThan(10);
   await vc(page, "in").click();
   await vc(page, "in").click();
-  r = await touch(60);
-  expect(r.turned).toBeLessThan(2);
-  expect(r.moved).toBeGreaterThan(15);
+  r = await touch(80);
+  expect(r.turned).toBeGreaterThan(10);
 });
