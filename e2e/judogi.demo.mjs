@@ -5,12 +5,19 @@ import { fakeFont, tinyFont } from "./tinyFont.mjs";
 // The judogi designer: it draws on a canvas, turns in place, keeps its angle when a choice changes, keeps every choice in the address,
 // and has no control left in the browser's own style.
 // The view controls are the shared <kazoku-view-controls>: its parts are inside its shadow root, which these selectors reach.
-const PARTS = { yaw: "#yaw", tilt: "#tilt", angle: ".angle", tiltfield: ".tilt", play: '[data-b="play"]', front: '[data-b="front"]', out: '[data-b="out"]', two: '[data-b="two"]', in: '[data-b="in"]', fit: '[data-b="fit"]', pan: '[data-g="pan"]', left: '[data-b="left"]', right: '[data-b="right"]', up: '[data-b="up"]', down: '[data-b="down"]', move: '[data-b="move"]', turn: '[data-b="turn"]' };
+const PARTS = { yaw: "#yaw", tilt: "#tilt", angle: ".angle", play: '[data-b="play"]', front: '[data-b="front"]', out: '[data-b="out"]', two: '[data-b="two"]', in: '[data-b="in"]', fit: '[data-b="fit"]', pan: '[data-g="pan"]', left: '[data-b="left"]', right: '[data-b="right"]', up: '[data-b="up"]', down: '[data-b="down"]', axisAngle: '[data-b="axis-angle"]', axisTilt: '[data-b="axis-tilt"]', more: '[data-b="more"]', centre: '[data-b="centre"]' };
 const vc = (page, name) => page.locator(`kazoku-view-controls ${PARTS[name]}`);
 /** The zoom the controls hold, as the old Back-to-1x button showed it. */
 const zoomText = (page) => page.locator("kazoku-view-controls").evaluate((el) => `${Number(el.state.zoom.toFixed(1))}×`);
-// The controls open at their basic level (the angle, Auto-turn and the zoom): these tests use the rest (tilt, Front, pan, Move and Turn), which a reader has asked for with More, and the controls remember that.
+// The controls open at their basic level (the angle, Auto-turn and the zoom): these tests use the rest (the speeds, Front and the pan pad), which a reader has asked for with More, and the controls remember that.
+// One slider stands for the axis the chips name; the tilt and roll sliders stay in the tree, hidden, and hold the values the address keeps.
 test.beforeEach(({ page }) => page.addInitScript(() => { try { window.localStorage.setItem("kazoku-view-controls", "advanced"); } catch { /* a page with no storage */ } }));
+
+/** Choose an axis chip, then set the one slider: the angle by default, the tilt after the Tilt chip. */
+const setAxis = async (page, axis, degrees) => {
+  await vc(page, axis === "tilt" ? "axisTilt" : "axisAngle").click();
+  await vc(page, "yaw").fill(String(degrees));
+};
 
 /** A test that zooms with the + button on a phone needs the bar as short as it opens (one row): the rest of the controls, open under More, change the room the view has. */
 const basicBar = (page) => page.addInitScript(() => { try { window.localStorage.setItem("kazoku-view-controls", "basic"); } catch { /* a page with no storage */ } });
@@ -83,14 +90,21 @@ test("the controls are in the page's own style, beside the view, and a finger wi
 
 test("the view controls are in the first screen with the view, on a desk and on a phone", async ({ page }) => {
   const phone = (page.viewportSize()?.width ?? 0) < 600;
-  if (phone) await basicBar(page);
+  // The controls open at their basic level, which is what a reader sees first.
+  await basicBar(page);
   await page.goto("/judogi.html");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   const vh = page.viewportSize()?.height ?? 0;
-  // A phone opens the bar as one short row (Auto-turn, zoom out and in, More); the rest is under More.
-  for (const name of phone ? ["play", "out", "in"] : ["yaw", "tilt", "play", "front", "out", "in", "fit"]) {
+  const inFirstScreen = async (name, where) => {
     const box = await vc(page, name).boundingBox();
-    expect(box !== null && box.y >= 0 && box.y + box.height <= vh, `${name} is in the first screen`).toBe(true);
+    expect(box !== null && box.y >= 0 && box.y + box.height <= vh, `${where}: ${name} is in the first screen`).toBe(true);
+  };
+  // A phone opens the bar as one short row (Auto-turn, zoom out and in, More); the angle, the chips and Fit are one press of More away.
+  for (const name of phone ? ["play", "out", "in"] : ["yaw", "axisTilt", "play", "out", "in", "fit", "more"]) await inFirstScreen(name, "basic");
+  // More adds the speeds and Front beside the angle on a desk, still with the view.
+  if (!phone) {
+    await vc(page, "more").click();
+    for (const name of ["yaw", "axisTilt", "play", "front"]) await inFirstScreen(name, "with More");
   }
 });
 
@@ -206,53 +220,81 @@ test("a drag turns and tips the view, and grabbing it stops the automatic turn",
 test("the tilt slider tips the view by up to 30 degrees and the address keeps it", async ({ page }) => {
   await page.goto("/judogi.html?mode=jacket&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
-  await vc(page, "tilt").fill("30");
+  await setAxis(page, "tilt", 30);
   // The slider's top lifts the front, like a drag up: the package is told the opposite sign.
   expect(await attr(page, "data-tilt")).toBe(-30);
   await expect(page).toHaveURL(/tilt=30/);
   await page.goto(page.url());
   await expect(vc(page, "tilt")).toHaveValue("30");
   expect(await attr(page, "data-tilt")).toBe(-30);
+  await vc(page, "axisTilt").click();
+  await expect(vc(page, "yaw")).toHaveValue("30");
 });
 
-test("a sideways swipe turns the view, the wheel over it zooms about the pointer (kazoku-ui 0.13), and Ctrl and the wheel zooms too", async ({ page }) => {
+test("the wheel moves a zoomed view and turns nothing, and Ctrl and the wheel zooms about the pointer", async ({ page }) => {
   await page.goto("/judogi.html?mode=jacket&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   const m = await middle(page);
+  // The pointer's arrival starts the automatic turn: stop it once the pointer is there.
   await page.mouse.move(m.x, m.y);
-  await page.mouse.wheel(120, 0);
-  await expect.poll(() => attr(page, "data-yaw")).toBeGreaterThan(20);
-  // Up and down over the view zooms it (the wheel in, the other way out) and tips nothing.
-  const yaw = await attr(page, "data-yaw");
-  await expect.poll(() => zoomText(page)).toBe("1×");
+  await page.locator("kazoku-view-controls").evaluate((el) => el.pause());
+  // At 1x the plain wheel zooms and turns nothing (the page scrolls).
   await page.mouse.wheel(0, -200);
-  await expect(page).toHaveURL(/zoom=\d/);
-  await expect.poll(() => zoomText(page)).not.toBe("1×");
-  expect(await attr(page, "data-tilt")).toBe(0);
-  expect(await attr(page, "data-yaw")).toBe(yaw);
-  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(300);
   await expect.poll(() => zoomText(page)).toBe("1×");
-  // Ctrl and the wheel is a pinch on a trackpad: zoom.
+  expect(await attr(page, "data-yaw")).toBe(0);
+  // Ctrl and the wheel is a pinch on a trackpad: zoom, and the address keeps it. It tips nothing.
   await page.keyboard.down("Control");
   await page.mouse.wheel(0, -200);
   await page.keyboard.up("Control");
+  await expect(page).toHaveURL(/zoom=\d/);
   await expect.poll(() => zoomText(page)).not.toBe("1×");
+  expect(await attr(page, "data-tilt")).toBe(0);
+  // The plain wheel moves the zoomed view (the piece goes up as the wheel goes down) and turns nothing.
+  const bounds = () => page.locator("#judo-stage canvas").evaluate((c) => (c.getAttribute("data-bounds") ?? "").split(" ").map(Number));
+  await page.waitForTimeout(500);
+  const yaw = await attr(page, "data-yaw");
+  const before = await bounds();
+  await page.mouse.wheel(0, 120);
+  await expect.poll(async () => (await bounds())[1]).toBeLessThan(before[1] - 10);
+  expect(await attr(page, "data-yaw")).toBe(yaw);
+  // Shift and the wheel moves it sideways.
+  const side = await bounds();
+  await page.keyboard.down("Shift");
+  await page.mouse.wheel(0, 120);
+  await page.keyboard.up("Shift");
+  await expect.poll(async () => Math.abs((await bounds())[0] - side[0])).toBeGreaterThan(10);
+  expect(await attr(page, "data-yaw")).toBe(yaw);
+  // Ctrl and the wheel the other way zooms out again.
+  const zoomed = await zoomText(page);
+  await page.keyboard.down("Control");
+  await page.mouse.wheel(0, 2000);
+  await page.keyboard.up("Control");
+  await expect.poll(() => zoomText(page)).not.toBe(zoomed);
 });
 
-test("zoom runs from 1x to 5x by the buttons and a double press, and the address keeps it", async ({ page }) => {
+test("zoom runs from 0.1x to 50x by the buttons and a double press, and the address keeps it", async ({ page }) => {
   await page.goto("/judogi.html?mode=jacket&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   await expect.poll(() => zoomText(page)).toBe("1×");
+  // Zoom out is allowed at 1x, and its limit is the other end of the range.
+  await expect(vc(page, "out")).toBeEnabled();
+  for (let i = 0; i < 20 && (await vc(page, "out").isEnabled()); i++) await vc(page, "out").click();
+  await expect.poll(() => zoomText(page)).toBe("0.1×");
   await expect(vc(page, "out")).toBeDisabled();
-  for (let i = 0; i < 10 && (await vc(page, "in").isEnabled()); i++) await vc(page, "in").click();
-  await expect.poll(() => zoomText(page)).toBe("5×");
+  await expect(page).toHaveURL(/zoom=0\.1/);
+  await vc(page, "fit").click();
+  await expect.poll(() => zoomText(page)).toBe("1×");
+  for (let i = 0; i < 30 && (await vc(page, "in").isEnabled()); i++) await vc(page, "in").click();
+  await expect.poll(() => zoomText(page)).toBe("50×");
   await expect(vc(page, "in")).toBeDisabled();
-  await expect(page).toHaveURL(/zoom=5/);
-  // Past the limit in the address is the limit.
-  await page.goto("/judogi.html?mode=jacket&zoom=9");
-  await expect.poll(() => zoomText(page)).toBe("5×");
+  await expect(page).toHaveURL(/zoom=50/);
+  // Past either limit in the address is the limit.
+  await page.goto("/judogi.html?mode=jacket&zoom=99");
+  await expect.poll(() => zoomText(page)).toBe("50×");
   await page.goto("/judogi.html?mode=jacket&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
+  await vc(page, "in").click();
   await vc(page, "fit").click();
   await expect.poll(() => zoomText(page)).toBe("1×");
   await expect(page).not.toHaveURL(/zoom=/);
@@ -288,7 +330,7 @@ test("a flat view zooms as a drawing and has nothing to turn or tip", async ({ p
   await page.goto("/judogi.html?view=flat");
   await expect(page.locator("#judo-stage svg")).toBeVisible();
   // Nothing greyed that does nothing: the turn and tilt controls are not there, with a line to say why; the zoom stays.
-  for (const name of ["angle", "tiltfield", "yaw", "tilt", "play", "front"]) await expect(vc(page, name)).toBeHidden();
+  for (const name of ["angle", "axisAngle", "axisTilt", "yaw", "play", "front"]) await expect(vc(page, name)).toBeHidden();
   await expect(page.locator('[data-testid="judo-flat-note"]')).toBeVisible();
   await vc(page, "in").click();
   await expect(page.locator("#judo-stage")).toHaveAttribute("style", /scale\(/);
@@ -407,7 +449,7 @@ test("every display mode in every view: the turn controls are there only where t
       const flat = view.startsWith("flat");
       await expect(page.locator(flat ? "#judo-stage svg" : "#judo-stage canvas")).toBeVisible();
       const where = `${mode} ${view}`;
-      for (const name of ["angle", "tiltfield", "yaw", "tilt", "play", "front"]) {
+      for (const name of ["angle", "axisAngle", "axisTilt", "yaw", "play", "front"]) {
         const shown = vc(page, name);
         if (flat) await expect(shown, `${where}: ${name} is hidden`).toBeHidden();
         else {
@@ -609,7 +651,8 @@ test("at 1x every piece fits the view with a margin at every angle and tilt, ext
     await page.goto(`/judogi.html?mode=${mode}&belt=red-white`);
     await expect(page.locator("#judo-stage canvas")).toBeVisible();
     for (const tilt of [-30, 0, 30]) {
-      await vc(page, "tilt").fill(String(tilt));
+      await setAxis(page, "tilt", tilt);
+      await vc(page, "axisAngle").click();
       for (const yaw of [-179, -135, -90, -45, 0, 45, 90, 135, 179]) {
         await vc(page, "yaw").fill(String(yaw));
         await inside(`${mode} yaw ${yaw} tilt ${tilt}`);
@@ -637,22 +680,24 @@ test("Reported case on the designer: the belt at -179 degrees and -30 tilt, zoom
   expect(r.b[3]).toBeLessThanOrEqual(r.s[1] + 1);
 });
 
-// A plain press and drag turns the piece at 1x; zoomed in it moves the view unless the Turn button is chosen (kept in the address); Shift, the middle or right button and two fingers always move a zoomed view.
-const dragBy = async (page, dx, dy = 0) => {
+// A plain press and drag turns the piece at every zoom, and a zoomed view moves with Ctrl or Command and a drag, Space and a drag, or the middle or right button and a drag; Shift and a drag rolls it.
+const dragBy = async (page, dx, dy = 0, { button = "left", keys = [] } = {}) => {
   const m = await middle(page);
   await page.mouse.move(m.x, m.y);
-  await page.mouse.down();
+  for (const key of keys) await page.keyboard.down(key);
+  await page.mouse.down({ button });
   // The press stops the automatic turn the pointer's arrival started: the angle is read after it.
   const yaw0 = await attr(page, "data-yaw");
   const b0 = (await page.locator("#judo-stage canvas").getAttribute("data-bounds")).split(" ").map(Number);
   await page.mouse.move(m.x + dx, m.y + dy, { steps: 6 });
-  await page.mouse.up();
+  await page.mouse.up({ button });
+  for (const key of keys) await page.keyboard.up(key);
   await page.waitForTimeout(500);
   const b1 = (await page.locator("#judo-stage canvas").getAttribute("data-bounds")).split(" ").map(Number);
   return { turned: Math.abs((await attr(page, "data-yaw")) - yaw0), moved: [b1[0] - b0[0], b1[1] - b0[1]] };
 };
 
-test("a plain drag turns the piece at 1x, and the move and turn buttons are not there yet", async ({ page }) => {
+test("a plain drag turns the piece at 1x, and there is no pan pad until it is zoomed", async ({ page }) => {
   await page.goto("/judogi.html?mode=jacket&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   await expect(vc(page, "pan")).toBeHidden();
@@ -662,30 +707,26 @@ test("a plain drag turns the piece at 1x, and the move and turn buttons are not 
   expect(r.turned).toBeGreaterThan(30);
 });
 
-test("zoomed in a plain drag moves the view; the Turn button makes it turn, and the choice is kept in the address", async ({ page }) => {
+test("zoomed in a plain drag still turns the piece, the middle button moves the view without turning it, and there are no Move and Turn buttons", async ({ page }) => {
   await page.goto("/judogi.html?mode=jacket&belt=black&zoom=3");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   await expect(vc(page, "pan")).toBeVisible();
-  await expect(vc(page, "move")).toHaveAttribute("aria-pressed", "true");
-  let r = await dragBy(page, 60, 30);
+  await expect(page.locator('kazoku-view-controls [data-b="move"], kazoku-view-controls [data-b="turn"]')).toHaveCount(0);
+  const m = await middle(page);
+  let r = await dragBy(page, m.width / 4);
+  expect(r.turned).toBeGreaterThan(30);
+  await expect(page).not.toHaveURL(/drag=/);
+  r = await dragBy(page, 60, 30, { button: "middle" });
   expect(r.turned).toBeLessThan(2);
   expect(Math.round(r.moved[0])).toBeGreaterThan(20);
-  await vc(page, "turn").click();
-  await expect(page).toHaveURL(/drag=turn/);
-  r = await dragBy(page, 120);
-  expect(r.turned).toBeGreaterThan(10);
-  await page.goto(page.url());
-  await expect(vc(page, "turn")).toHaveAttribute("aria-pressed", "true");
-  await vc(page, "move").click();
-  await expect(page).not.toHaveURL(/drag=/);
 });
 
-// One finger turns the piece at 1x and moves the view when zoomed in (sent as touch pointer events to the view).
+// One finger turns the piece at every zoom (sent as touch pointer events to the view).
 const finger = (page, type, x, y) => page.locator('[data-testid="judo-turntable"]').evaluate((el, [t, cx, cy]) => {
   el.dispatchEvent(new PointerEvent(t, { pointerId: 1, pointerType: "touch", isPrimary: true, clientX: cx, clientY: cy, bubbles: true, cancelable: true, button: 0, buttons: t === "pointerup" ? 0 : 1 }));
 }, [type, x, y]);
 
-test("one finger turns the piece at 1x and moves the view when zoomed in", async ({ page }) => {
+test("one finger turns the piece at 1x and when zoomed in", async ({ page }) => {
   await page.goto("/judogi.html?mode=jacket&belt=black");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   const m = await middle(page);
@@ -695,14 +736,11 @@ test("one finger turns the piece at 1x and moves the view when zoomed in", async
   expect(Math.abs(await attr(page, "data-yaw"))).toBeGreaterThan(30);
   await page.goto("/judogi.html?mode=jacket&belt=black&zoom=3");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
-  const b0 = await page.locator("#judo-stage canvas").getAttribute("data-bounds").then((v) => v.split(" ").map(Number));
   await finger(page, "pointerdown", m.x, m.y);
-  await finger(page, "pointermove", m.x + 60, m.y);
-  await finger(page, "pointerup", m.x + 60, m.y);
+  await finger(page, "pointermove", m.x + m.width / 4, m.y);
+  await finger(page, "pointerup", m.x + m.width / 4, m.y);
   await page.waitForTimeout(500);
-  const b1 = await page.locator("#judo-stage canvas").getAttribute("data-bounds").then((v) => v.split(" ").map(Number));
-  expect(Math.round(b1[0] - b0[0])).toBeGreaterThan(20);
-  expect(await attr(page, "data-yaw")).toBe(0);
+  expect(Math.abs(await attr(page, "data-yaw"))).toBeGreaterThan(30);
 });
 
 test("the arrow buttons move a zoomed view, and Fit puts it back", async ({ page }) => {
@@ -720,36 +758,35 @@ test("the arrow buttons move a zoomed view, and Fit puts it back", async ({ page
   await expect(vc(page, "pan")).toBeHidden();
 });
 
-test("zoomed in, Shift and a drag, the right button and the middle button move the view without turning it; Fit puts it all back", async ({ page }) => {
+test("zoomed in, Ctrl and a drag, the right button and the middle button move the view without turning it, Shift and a drag rolls it; Fit puts it all back", async ({ page }) => {
   await page.goto("/judogi.html?mode=jacket&belt=black&zoom=3");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
   const bounds = () => page.locator("#judo-stage canvas").evaluate((c) => (c.getAttribute("data-bounds") ?? "").split(" ").map(Number));
+  const roll = () => page.locator("kazoku-view-controls").evaluate((el) => el.state.roll ?? 0);
   const m = await middle(page);
   await page.mouse.move(m.x, m.y);
-  await page.keyboard.down("Shift");
-  await page.mouse.down();
-  // The press stops the automatic turn the pointer's arrival started: the angle and the place are read after it.
+  await page.locator("kazoku-view-controls").evaluate((el) => el.pause());
   const yaw0 = await attr(page, "data-yaw");
+  // Ctrl and a left drag.
   let before = await bounds();
-  await page.mouse.move(m.x + 60, m.y + 30, { steps: 5 });
-  await page.mouse.up();
-  await page.keyboard.up("Shift");
-  // The picture is made again when a gesture settles, so the next reading waits for that.
-  await page.waitForTimeout(600);
+  let r = await dragBy(page, 60, 30, { keys: ["Control"] });
   let after = await bounds();
   expect(Math.round(after[0] - before[0])).toBeGreaterThan(20);
+  expect(r.turned).toBeLessThan(2);
   expect(await attr(page, "data-yaw")).toBe(yaw0);
   for (const button of ["right", "middle"]) {
-    await page.mouse.move(m.x, m.y);
-    await page.mouse.down({ button });
     before = await bounds();
-    await page.mouse.move(m.x - 40, m.y, { steps: 5 });
-    await page.mouse.up({ button });
-    await page.waitForTimeout(600);
+    r = await dragBy(page, -40, 0, { button });
     after = await bounds();
     expect(Math.round(before[0] - after[0]), button).toBeGreaterThan(10);
+    expect(r.turned, button).toBeLessThan(2);
     expect(await attr(page, "data-yaw")).toBe(yaw0);
   }
+  // Shift and a drag rolls: the view's roll changes and the piece does not turn.
+  const rolled = await roll();
+  r = await dragBy(page, m.width / 4, 0, { keys: ["Shift"] });
+  expect(Math.abs((await roll()) - rolled)).toBeGreaterThan(5);
+  expect(r.turned).toBeLessThan(2);
   // Fit: zoom and pan back.
   await vc(page, "fit").click();
   await expect.poll(() => zoomText(page)).toBe("1×");
