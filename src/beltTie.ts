@@ -1,7 +1,7 @@
 // How a belt is tied: how many times it goes round, how its two ends fall from the square knot, and how far they hang. Judo's belt goes round twice and its ends
 // part from the knot in a V, 20 to 30 cm long (IJF Judogi Rules, 09 03 2022). The arts that wear the belt long let the ends hang down side by side: a karate gi's
 // belt leaves at least 15 cm free each side of the knot and may reach three-quarters of the thigh in a WKF bout (WKF Kumite Competition Rules 2024, Article 2), and
-// karateka wear it much longer than judoka in training (Wikipedia, "Karate gi"), the ends reaching about the knee in John's reference photograph. An ITF black belt is
+// karateka wear it much longer than judoka in training (Wikipedia, "Karate gi"), the ends reaching about the knee in the reference photograph. An ITF black belt is
 // "of sufficient length to wrap only one time around the waist" (ITF Umpire Rules, Appendix 2, Approved Clothing, in force January 1st, 2015), so its ends hang long too.
 // Only geometry is here: the strap (judogiStrap.ts) and the flat drawing (judogiBelt.ts) both lay their ends from it. Original drawing.
 
@@ -112,7 +112,7 @@ export function tieReach(t: BeltTie | undefined): number {
 }
 
 /**
- * Each garment's own tie, as the belt is worn with it: the judogi's ends 25 cm in a V; the karate gi's hanging side by side to just above the knee, about 50 cm (John's
+ * Each garment's own tie, as the belt is worn with it: the judogi's ends 25 cm in a V; the karate gi's hanging side by side to just above the knee, about 50 cm (the
  * reference photograph; the WKF's least is 15 cm), and in the kumite and kata cuts 25 cm, inside the WKF's 15 cm to three-quarters of the thigh; the WT dobok's twice round and hanging about 38 cm; the ITF dobok's once round, its ends the longer for it, about 40 cm.
  * The lengths past the rules' least are the package's reading of the photographs, not a rule.
  *
