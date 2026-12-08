@@ -47,7 +47,7 @@ Sources:
 - [IJF Judogi Rules (09 03 2022)](https://78884ca60822a34fb0e6-082b8fd5551e97bc65e327988b444396.ssl.cf3.rackcdn.com/up/2022/04/IJF_Judogi_rules_-_09_03_2022_-1649423105.pdf), read 2026-10-27 (primary): Belt thickness 4 to 5 mm; ends 20 to 30 cm from the central knot; worn on the waist above the hip bone, tied tightly; name on one side of a belt only; maker logo at one of the two edges.
 - [IJF, Judo culture: the belts](https://www.ijf.org/history/judo-culture/2250), read 2026-10-27 (primary): Coloured belts from England in the mid-1920s; kyu split into white and brown in 1913 (purple for the young); red and white for 6th to 9th dan from 1931, red for 9th dan from 1943; two-tone belts introduced in France in 1990 for young judoka's intermediate grades.
 - [Judo Canada, Grading](https://judocanada.org/grading/), read 2026-10-27 (primary): Kyu sequence with half grades: white, white-yellow, yellow, yellow-orange, orange, orange-green, green, green-blue, blue, blue-brown, brown; dan from black, ten degrees; 6-7-8 dan and 9-10 dan belts differ from black.
-- [John's reference: 'Martial arts belt ranks' chart (picture, Dropbox belt-stripes)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-martial-arts-belt-ranks-by-art.png), read 2026-10-27 (lead): Aikido, BJJ, capoeira, ju-jutsu, ITF taekwondo, shotokan karate, krav maga and judo belt orders as an infographic; a lead, unsourced.
+- [Reference: 'Martial arts belt ranks' chart (picture, Dropbox belt-stripes)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-martial-arts-belt-ranks-by-art.png), read 2026-10-27 (lead): Aikido, BJJ, capoeira, ju-jutsu, ITF taekwondo, shotokan karate, krav maga and judo belt orders as an infographic; a lead, unsourced.
 
 ## Judo: British Judo Association mon grades (juniors, 8 to 17)
 
@@ -126,7 +126,7 @@ Sources:
 
 - [IBJJF General System of Graduation, v2.0 (2015), French edition hosted by the CFJJB](https://cfjjb.com/images/rules2022/general-graduation-system-french.pdf), read 2026-10-27 (primary): Belt lists for 4 to 15 and 16 and over; belt widths; the black bar of about 10 cm 2 to 3 cm from an end; the red bar of the black belt, white bars at its ends, up to 6 degrees; coral belts' white bar of about 15 cm with silver bars, the red belt's with gold bars of 2 cm; minimum ages; the kids' degree suggestions.
 - [IBJJF, Graduation system](https://ibjjf.com/graduation-system), read 2026-10-27 (primary): Says the system unifies the teaching and competition of jiu-jitsu from white to red, with three suggested kids' degree systems (monthly, triannual, quarterly).
-- [John's references: black belt with tip bars (pictures)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-black-tip-red-bars-degrees.png), read 2026-10-27 (lead): Black belts sold with red or white bars across them (martial-arts supplier); a lead.
+- [References: black belt with tip bars (pictures)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-black-tip-red-bars-degrees.png), read 2026-10-27 (lead): Black belts sold with red or white bars across them (martial-arts supplier); a lead.
 
 ## Brazilian jiu-jitsu: IBJJF belts for 16 and over
 
@@ -157,7 +157,7 @@ Notes:
 Sources:
 
 - [IBJJF General System of Graduation, v2.0 (2015), French edition hosted by the CFJJB](https://cfjjb.com/images/rules2022/general-graduation-system-french.pdf), read 2026-10-27 (primary): Belt lists for 4 to 15 and 16 and over; belt widths; the black bar of about 10 cm 2 to 3 cm from an end; the red bar of the black belt, white bars at its ends, up to 6 degrees; coral belts' white bar of about 15 cm with silver bars, the red belt's with gold bars of 2 cm; minimum ages; the kids' degree suggestions.
-- [John's references: black belt with tip bars (pictures)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-black-tip-red-bars-degrees.png), read 2026-10-27 (lead): Black belts sold with red or white bars across them (martial-arts supplier); a lead.
+- [References: black belt with tip bars (pictures)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-black-tip-red-bars-degrees.png), read 2026-10-27 (lead): Black belts sold with red or white bars across them (martial-arts supplier); a lead.
 
 ## Taekwon-do: ITF colour belts with tips
 
@@ -195,7 +195,7 @@ Sources:
 - [ITF Taekwon-Do, Belt colour meanings](https://www.itftaekwondo.com/belt-colour-meanings/), read 2026-10-27 (primary): The tip system: white, white with yellow tip (9th gup), yellow, yellow with green tip, green, green with blue tip, blue, blue with red tip, red, red with black tip (1st gup), black 1st to 9th degree.
 - [ITF Umpire Rules, Appendix 2, Approved Clothing (in force January 1st, 2015)](https://itftkd.sport/wp-content/uploads/2014/10/2015-Appendix-2-ITF-Approved-Clothing-Jan-20.pdf), read 2026-10-30 (primary): Junior (under 18) and senior black belts: of sufficient length to wrap only one time around the waist; at most 5 cm wide; the degree in gold coloured Roman numerals positioned transversally across one end; the junior belt with a 1 cm white stripe lengthwise down the centre of one face; a name and the federation's name optional, in gold.
 - [World Taekwondo, 2022 Guidelines of Identifications](https://www.worldtaekwondo.org/att_file_up/partners_suppliers/2022/2022_WT_Guidelines_of_Identifications.pdf), read 2026-10-30 (primary): Poomsae uniforms: a Black and Red (Poom Belt) for cadets and juniors, a Black (Dan Belt) for the older divisions; the maker's identification at the end of the belt within 6 cm2; nothing on how a belt is tied or how long its ends are.
-- [John's reference: 'Martial arts belt ranks' chart (picture, Dropbox belt-stripes)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-martial-arts-belt-ranks-by-art.png), read 2026-10-27 (lead): Aikido, BJJ, capoeira, ju-jutsu, ITF taekwondo, shotokan karate, krav maga and judo belt orders as an infographic; a lead, unsourced.
+- [Reference: 'Martial arts belt ranks' chart (picture, Dropbox belt-stripes)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-martial-arts-belt-ranks-by-art.png), read 2026-10-27 (lead): Aikido, BJJ, capoeira, ju-jutsu, ITF taekwondo, shotokan karate, krav maga and judo belt orders as an infographic; a lead, unsourced.
 
 ## Karate: WKF competition belts (aka red, ao blue)
 
@@ -258,8 +258,8 @@ Notes:
 
 Sources:
 
-- [John's reference: karate belt ranking (picture, social media)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-karate-kyu-dan-bars.png), read 2026-10-27 (lead): Nine kyu from white to brown (brown with 1 to 3 bars), dan belts black with 1 to 7 bars across one end; a lead, unsourced.
-- [John's reference: 'Martial arts belt ranks' chart (picture, Dropbox belt-stripes)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-martial-arts-belt-ranks-by-art.png), read 2026-10-27 (lead): Aikido, BJJ, capoeira, ju-jutsu, ITF taekwondo, shotokan karate, krav maga and judo belt orders as an infographic; a lead, unsourced.
+- [Reference: karate belt ranking (picture, social media)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-karate-kyu-dan-bars.png), read 2026-10-27 (lead): Nine kyu from white to brown (brown with 1 to 3 bars), dan belts black with 1 to 7 bars across one end; a lead, unsourced.
+- [Reference: 'Martial arts belt ranks' chart (picture, Dropbox belt-stripes)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-martial-arts-belt-ranks-by-art.png), read 2026-10-27 (lead): Aikido, BJJ, capoeira, ju-jutsu, ITF taekwondo, shotokan karate, krav maga and judo belt orders as an infographic; a lead, unsourced.
 - [JKA, DAN Ranking](https://jka.or.jp/en/about-jka/dan-ranking/), read 2026-10-27 (primary): 10 kyu and 10 dan; the page was unavailable when read (HTTP 503): the figures are from a search result's summary of it, to confirm.
 
 ## Aikido, ju-jutsu, capoeira, krav maga (leads only)
@@ -285,7 +285,7 @@ Notes:
 
 Sources:
 
-- [John's reference: 'Martial arts belt ranks' chart (picture, Dropbox belt-stripes)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-martial-arts-belt-ranks-by-art.png), read 2026-10-27 (lead): Aikido, BJJ, capoeira, ju-jutsu, ITF taekwondo, shotokan karate, krav maga and judo belt orders as an infographic; a lead, unsourced.
+- [Reference: 'Martial arts belt ranks' chart (picture, Dropbox belt-stripes)](dropbox:/Projects/Resources/senshu-jerseys/belt-stripes/2026-10-28-martial-arts-belt-ranks-by-art.png), read 2026-10-27 (lead): Aikido, BJJ, capoeira, ju-jutsu, ITF taekwondo, shotokan karate, krav maga and judo belt orders as an infographic; a lead, unsourced.
 
 ## Aikido: Aikikai Hombu Dojo
 
