@@ -249,7 +249,7 @@ export function patchNotes(p: PatchSpec): { id: string; met: boolean; fact: stri
 const idOf = (uid: string, p: PatchSpec): string => `${uid}pt${hashOf(JSON.stringify(p))}`;
 
 /**
- * A sewn patch's thickness in millimetres: an embroidered or woven patch on its backing, stitched on (spec decided 2026-10-30: 3 to 4 mm).
+ * A sewn patch's thickness in millimetres: an embroidered or woven patch on its backing, stitched on (John's spec, 2026-10-30: 3 to 4 mm).
  *
  * @example
  * ```ts

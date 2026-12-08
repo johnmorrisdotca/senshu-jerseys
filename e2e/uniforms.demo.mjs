@@ -297,7 +297,7 @@ test("at 1x nothing is cut at the canvas's edge at the extreme angles (what is p
   }
 });
 
-test("Reported case: the belt at -179 degrees, -30 tilt and 2x is not cut by the canvas, and the arrow buttons bring every part of it into view", async ({ page }) => {
+test("John's case: the belt at -179 degrees, -30 tilt and 2x is not cut by the canvas, and the arrow buttons bring every part of it into view", async ({ page }) => {
   await page.goto("/uniforms.html?garment=judogi-white&show=belt&belt=red-white&yaw=-179&tilt=-30&zoom=2");
   await expect(page.locator("#uni-stage canvas")).toBeVisible();
   const view = await page.locator('[data-testid="uni-turntable"]').boundingBox();

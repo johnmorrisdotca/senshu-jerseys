@@ -6,7 +6,7 @@
 // retailer's chart states them (the left chest 24 by 18 cm and about 180 cm2, the upper arm 10 by 15 cm and about 80 cm2, a name or affiliation on a
 // lapel hem, a belt end or the trousers' top at most about 20 cm long, a maker's mark 20 cm2). The rules' pictures and wording are not copied. The package
 // ships neutral placeholders only: no maker's, federation's or nation's mark, with one exception, the Kodokan's emblem (`emblem.mark: "kodokan"`, drawn in
-// judogiKodokan.ts; chosen, its trademark status unchecked). Original drawing.
+// judogiKodokan.ts; John's choice, its trademark status unchecked). Original drawing.
 
 import { clean, esc, graphemes, hashOf, lum, type Rgb } from "./colour.ts";
 import type { Mark } from "./judogiCloth.ts";

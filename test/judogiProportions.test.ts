@@ -1,4 +1,4 @@
-// The judogi's proportions, pinned to what the reference photographs measure (the method and every number are in the comments of
+// The judogi's proportions, pinned to what John's reference photographs measure (the method and every number are in the comments of
 // src/judogiJacket.ts and src/judogiPants.ts: landmarks marked on each photograph, divided by that photograph's own jacket height L or
 // trouser length, then the median taken). A figure here is a photograph median with the tolerance it earns: 5 per cent where the photographs
 // agree, 8 where they split into the form's and the man's.

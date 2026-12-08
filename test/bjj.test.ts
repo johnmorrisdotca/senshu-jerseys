@@ -178,7 +178,7 @@ test("a patch is any of five shapes, with a size, a colour, a border and words o
   assert.equal(readBjjPatch({ zone: "upper-back", shape: "custom", outline: "M0 0L5 5A3 3 0 0 1 9 9" }, BJJ_ZONE_IDS)!.shape, "rounded");
 });
 
-test("every patch is 3 to 4 mm thick with its edge stitched, as the spec has it", () => {
+test("every patch is 3 to 4 mm thick with its edge stitched, as John's spec has it", () => {
   const mm = (svg: string): number[] => [...svg.matchAll(/data-thick="([\d.]+)"/g)].map((m) => Number(m[1]));
   const thick = [...mm(renderJudogi({ mode: "pieces", belt: "black", bjj: { patches: "covered" }, view: "flat" })), ...mm(renderJudogi({ mode: "pieces", belt: "black", bjj: { patches: "covered" }, view: "flat-back" }))];
   assert.equal(thick.length, BJJ_ZONES.length, "every patch of the covered look, front and back");
