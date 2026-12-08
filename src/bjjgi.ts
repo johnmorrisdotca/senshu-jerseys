@@ -16,7 +16,7 @@
 //     pearl weave drawn here), the trousers of twill or rip-stop (220 to 300 g/m2), and "solid details in colors other than the color of the kimono will not be allowed".
 // The manual prints no patch size, only the 15 cm. The sizes here are the package's own reading of the diagram's proportions at a 170 cm wearer (each zone's `legal` size, in
 // centimetres) and are said so wherever they are checked. The IBJJF Rules Book's Article 13 (the same locations; read only as Wikipedia, "Brazilian jiu-jitsu gi", cites it) was not read.
-// Thick stitched patches: 3 to 4 mm (spec decided 2026-10-30). The art on a patch is generic; no academy, team, brand or federation mark is drawn. Original drawing.
+// Thick stitched patches: 3 to 4 mm (John's spec, 2026-10-30). The art on a patch is generic; no academy, team, brand or federation mark is drawn. Original drawing.
 
 import { hexOf, type Rgb } from "./colour.ts";
 import type { GiCut } from "./giCut.ts";

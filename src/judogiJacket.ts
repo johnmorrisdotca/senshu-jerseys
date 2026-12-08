@@ -17,7 +17,7 @@ import { sleeveAt, type VolumeDesc } from "./volume.ts";
  * The rows of the body: the top of the collar behind the neck, the neck, the slope of the shoulder, the shoulder point, the armhole, the
  * armpit, above the belt, the waist, below the belt, the waist seam, the skirt and the hem.
  *
- * **The proportions are measured from the reference photographs**, not chosen (L is the jacket's height, the top of the collar to the
+ * **The proportions are measured from John's reference photographs**, not chosen (L is the jacket's height, the top of the collar to the
  * hem, 199 units here; the 2.63 units to the centimetre of a size 170 make that 76 cm). Landmarks were marked on each photograph, in pixels, and
  * divided by that photograph's own L, so the picture's size and distance drop out; the render is then laid over each photograph at the same
  * height and its outline compared with the photograph's (IoU 0.93 on the white form turned a little, 0.87 on the standing man, 0.79 to 0.83

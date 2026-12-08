@@ -1,7 +1,7 @@
 // The Kodokan's emblem, drawn here as plain vector from what it looks like: a white flower of sixteen rounded petals with a thin dark edge round a red disc,
 // a notch between two petals at the top and at each side, the shape the Kodokan wears on its badge and Judo BC shows in its logo (a flower of sixteen lobes, a red disc a little under half its radius). Proportions
 // were measured from those two pictures (docs/judogi.md, "The Kodokan emblem"); nothing is traced and no file of the Kodokan's or Judo BC's is used. The
-// emblem is the Kodokan's mark: its trademark status has not been checked, and it is here by decision.
+// emblem is the Kodokan's mark: its trademark status has not been checked, and it is here at John's choice.
 
 const PETALS = 16;
 /** In a 100 by 100 picture: where a petal's edge meets its neighbour's, how far the small point between two petals stands out, how far a petal bulges from its chord, and the red disc's radius. */

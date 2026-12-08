@@ -1,4 +1,4 @@
-// A sewn patch's thickness (3 to 4 mm, 3.5 by default, the spec decided 2026-10-30) and its edge stitch (running or satin), at the turns the other judogi tests cover.
+// A sewn patch's thickness (3 to 4 mm, 3.5 by default, John's spec of 2026-10-30) and its edge stitch (running or satin), at the turns the other judogi tests cover.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";

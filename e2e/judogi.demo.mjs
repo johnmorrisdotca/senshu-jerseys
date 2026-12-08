@@ -618,7 +618,7 @@ test("at 1x every piece fits the view with a margin at every angle and tilt, ext
   }
 });
 
-test("Reported case on the designer: the belt at -179 degrees and -30 tilt, zoomed in twice with +, stays centred on its own middle", async ({ page }) => {
+test("John's case on the designer: the belt at -179 degrees and -30 tilt, zoomed in twice with +, stays centred on its own middle", async ({ page }) => {
   await basicBar(page);
   await page.goto("/judogi.html?mode=belt&belt=red-white&sb=gold&sbn=4&ss=blue&sc=orange&st=white&yaw=-179&tilt=-30");
   await expect(page.locator("#judo-stage canvas")).toBeVisible();
