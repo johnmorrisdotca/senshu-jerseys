@@ -5,12 +5,21 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 
-import { backgroundsModule, renderEmbed, renderIndex, renderJudogi, renderUniforms } from "./page.mjs";
+import { backgroundsModule, renderBuilder, renderEmbed, renderIndex, renderJudogi, renderUniforms } from "./page.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const port = Number(process.env.PORT ?? 7300);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json", ".webp": "image/webp", ".png": "image/png" };
+const render = new Map([
+  ["index.html", renderIndex],
+  ["judogi.html", renderJudogi],
+  ["uniforms.html", renderUniforms],
+  ["builder.html", renderBuilder],
+  ["embed.html", renderEmbed],
+  ["family-backgrounds.js", backgroundsModule],
+]);
 
 createServer(async (request, response) => {
   const path = decodeURIComponent(new URL(request.url ?? "/", "http://localhost").pathname);
@@ -19,7 +28,8 @@ createServer(async (request, response) => {
   const file = rel.startsWith("kazoku-ui/") ? join(root, "node_modules", "@johnmorrisdotca", "kazoku-ui", "dist", rel.slice("kazoku-ui/".length)) : join(base, rel);
   if (!file.startsWith(root)) { response.writeHead(403).end("no"); return; }
   try {
-    const body = rel === "index.html" ? Buffer.from(renderIndex()) : rel === "judogi.html" ? Buffer.from(renderJudogi()) : rel === "uniforms.html" ? Buffer.from(renderUniforms()) : rel === "embed.html" ? Buffer.from(renderEmbed()) : rel === "family-backgrounds.js" ? Buffer.from(backgroundsModule()) : await readFile(file);
+    const renderPage = render.get(rel);
+    const body = renderPage ? renderPage() : await readFile(rel === "family.css" ? familyCssPath() : file);
     response.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "no-store" }).end(body);
   } catch {
     response.writeHead(404, { "content-type": "text/plain" }).end("not found");

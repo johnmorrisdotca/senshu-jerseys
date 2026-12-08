@@ -547,9 +547,12 @@ test("in Japanese the words change, and nothing scrolls sideways", async ({ page
   await expect(page.locator('[data-testid="seg-cut"] button[data-value="hockey"]')).toHaveText("アイスホッケー");
   await expect(page.locator("#stage svg title")).toContainText("アイスホッケーのジャージ");
   await expect(page.locator("#wall-h")).toHaveText("ユニフォーム一覧");
+  await expect(page).toHaveTitle("選手 Senshu Jerseys：スポーツユニフォームのSVG");
   expect(await noSideways(page)).toBe(true);
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.locator("#try-h")).toHaveText("Try it");
+  await expect(page).toHaveTitle("Senshu Jerseys 選手: Sports jerseys as SVG");
 });
 
 test("44 pixels is the least a control gives a finger", async ({ page }) => {
@@ -821,6 +824,8 @@ test("the tilt slider tips the garment forward up to 30 degrees, is kept in the 
 test("the header's language picker and theme switch answer, and keep their choice in the address", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  const menu = page.locator("header kazoku-menu.fam-menu button.opener");
+  await menu.click();
   await page.locator('kazoku-language-picker [data-v="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator("#unreviewed")).toBeVisible();
@@ -831,7 +836,9 @@ test("the header's language picker and theme switch answer, and keep their choic
   await page.goto(page.url());
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await menu.click();
   await page.locator('kazoku-language-picker [data-v="en"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.keyboard.press("Escape");
   await expect(page.locator("#unreviewed")).toBeHidden();
 });

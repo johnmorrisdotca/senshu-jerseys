@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- The demo pages now show a shared page heading, home link and data credits. The iframe shows compact credits. The demo and documentation use kazoku-ui 1.3.
+
 ## [1.2.0] - 2026-12-06
 
 - Corrected the README's npm status, clarified the preset catalogue and iframe dimensions, and extended the README example check to nested guides.

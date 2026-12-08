@@ -81,4 +81,4 @@ console.log(contrast("#000000", "#ffffff") > 20);
 | `pnpm test:demo` | 実際のブラウザーでのデモ（スマートフォンの幅とデスクトップの幅） |
 | `pnpm docs:check` | すべてのエクスポートにドキュメントコメントと実行できる例があり、すべてのガイドにフロントマターがあり、リンク先が存在する |
 
-同じファミリーのパッケージで共有するファイル（`scripts/family-template.mjs`、`scripts/docs-site.mjs` など）は、パッケージ間でバイト単位で同じコピーです。ここでは編集しないでください。
+共通のヘッダー、ページ枠、スタイルシート、ドキュメント生成ツールは `@johnmorrisdotca/kazoku-ui` が提供します。
