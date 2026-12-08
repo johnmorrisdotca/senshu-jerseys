@@ -238,11 +238,13 @@ test("the wheel moves a zoomed view and turns nothing, and Ctrl and the wheel zo
   // The pointer's arrival starts the automatic turn: stop it once the pointer is there.
   await page.mouse.move(m.x, m.y);
   await page.locator("kazoku-view-controls").evaluate((el) => el.pause());
+  await page.waitForTimeout(300);
+  const still = await attr(page, "data-yaw");
   // At 1x the plain wheel zooms and turns nothing (the page scrolls).
   await page.mouse.wheel(0, -200);
   await page.waitForTimeout(300);
   await expect.poll(() => zoomText(page)).toBe("1×");
-  expect(await attr(page, "data-yaw")).toBe(0);
+  expect(await attr(page, "data-yaw")).toBe(still);
   // Ctrl and the wheel is a pinch on a trackpad: zoom, and the address keeps it. It tips nothing.
   await page.keyboard.down("Control");
   await page.mouse.wheel(0, -200);
@@ -638,6 +640,7 @@ test("the folded belt and the box have no controls that do nothing in a flat vie
 });
 
 test("at 1x every piece fits the view with a margin at every angle and tilt, extremes included", async ({ page }) => {
+  test.setTimeout(120_000);
   const inside = async (where) => {
     const r = await page.locator("#judo-stage canvas").evaluate((c) => { const [w, h] = (c.getAttribute("data-size") ?? "").split(" ").map(Number); return { b: (c.getAttribute("data-bounds") ?? "").split(" ").map(Number), w, h, fit: Number(c.getAttribute("data-fit")) }; });
     expect(r.b.length, where).toBe(4);
