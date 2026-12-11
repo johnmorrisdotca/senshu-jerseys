@@ -154,10 +154,5 @@
   "publishConfig": {
     "access": "public"
   },
-  "packageManager": "pnpm@10.15.0",
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
-  }
+  "packageManager": "pnpm@10.34.10"
 }
