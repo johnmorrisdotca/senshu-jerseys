@@ -113,6 +113,8 @@ const heapOf = async (page) => {
   return usedSize;
 };
 const settle = (page, ms) => page.waitForTimeout(ms);
+/** The load's own frame loops and the glide to a stop are not the turn's: the peaks are counted from here. */
+const peaksOff = (page) => page.evaluate(() => { window.__seen.maxChains = 0; window.__seen.maxOutstanding = 0; });
 const sizeOfCanvases = (page) =>
   page.evaluate(() => {
     const all = [...document.querySelectorAll("canvas")];
@@ -131,6 +133,7 @@ const ready = async (page, url, stage = "judo-stage") => {
   await bar(page).evaluate((node) => node.pause());
   // the turn runs down (the controls glide to a stop) before anything is counted
   await settle(page, 1200);
+  await peaksOff(page);
 };
 
 test.beforeEach(async ({ page }) => {
@@ -382,6 +385,7 @@ test.describe("the jersey page", () => {
     expect(restAfter.callbacks - rest.callbacks).toBe(0);
     const play = page.locator('[data-testid="play"]');
     await expect(play).toBeVisible();
+    await peaksOff(page);
     await play.click();
     await settle(page, 600);
     const a = await usage(page);
