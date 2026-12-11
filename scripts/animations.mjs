@@ -7,7 +7,7 @@
 //   IMAGES_OUT=dir                              writes somewhere else than docs/images
 //   FRAMES=48 DELAY=140 QUALITY=80              the number of frames in the circle, the milliseconds each is shown (140: half the speed of the first pictures, which used 70), the webp quality
 //
-// It serves the demo on port 7303, or TEST_PORT (this package's own block, tests and tools from 7301 up), and stops the server it started.
+// It serves the demo on port 7153, or TEST_PORT (this package's own block, tests and tools from 7151 up), and stops the server it started.
 import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -24,7 +24,7 @@ const only = process.env.ONLY ? process.env.ONLY.split(",") : null;
 const frames = Number(process.env.FRAMES ?? 48);
 const delay = Number(process.env.DELAY ?? 140);
 const quality = Number(process.env.QUALITY ?? 80);
-const port = Number(process.env.TEST_PORT ?? 7303);
+const port = Number(process.env.TEST_PORT ?? 7153);
 const MAX_BYTES = 1.5 * 1024 * 1024;
 
 if (spawnSync("img2webp", ["-version"], { stdio: "ignore" }).status === null) throw new Error("img2webp is not installed: `brew install webp` (libwebp's animation tool)");

@@ -1,5 +1,5 @@
-// A tiny static server for the demo: ./demo at the root, ./dist at /dist. Port 7300 is this package's own (John's port table, 7300 to 7399);
-// PORT overrides it, and a worktree or a test server takes 7301 and up. `pnpm dev` builds first.
+// A tiny static server for the demo: ./demo at the root, ./dist at /dist. Port 7150 is this package's own (John's port table, 7150 to 7174);
+// PORT overrides it, and a worktree or a test server takes 7153 and up. `pnpm dev` builds first.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -10,7 +10,7 @@ import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import { backgroundsModule, renderBuilder, renderEmbed, renderIndex, renderJudogi, renderUniforms } from "./page.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
-const port = Number(process.env.PORT ?? 7300);
+const port = Number(process.env.PORT ?? 7150);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json", ".webp": "image/webp", ".png": "image/png" };
 const render = new Map([
   ["index.html", renderIndex],

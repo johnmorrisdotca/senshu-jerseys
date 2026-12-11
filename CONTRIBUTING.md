@@ -32,8 +32,8 @@ Bug reports and ideas go in the
   package, and checks that the README names every export and that `docs/presets.md` is what the package makes (`pnpm presets:doc`).
 - **Option values and names are kebab case where they are words** (`"lace-up"`, `"full-arm"`).
 - **Needs Node 22 or later**; the tests run the TypeScript source with `node --test`, which needs 22.18 or later.
-- **Ports.** This package owns local ports 7300 to 7399 and nothing outside them. The demo's server is on 7300 (`scripts/dev.mjs`),
-  the tests' on 7301 (`playwright.config.mjs`), the picture script's on 7302, and any other server or worktree takes 7303 and up.
+- **Ports.** This package owns local ports 7150 to 7174 and nothing outside them. The demo's server is on 7150 (`scripts/dev.mjs`),
+  the tests' on 7151 (`playwright.config.mjs`), the picture script's on 7152, and any other server or worktree takes 7153 and up.
   Check with `lsof -iTCP:<port> -sTCP:LISTEN` first, and stop a server by its process id, never by name.
 
 ## Reference images
@@ -61,7 +61,7 @@ pnpm revisions      # after pnpm build: keep the revision ledger (scripts/revisi
 pnpm revisions --release   # at a release only: as pnpm revisions, and stamps the revisions marked next with package.json's new version
 pnpm screenshots    # the README's pictures, into docs/images
 pnpm sheets         # contact sheets of every cut, pattern, cap, helmet and banner
-pnpm dev            # the demo on http://127.0.0.1:7300/
+pnpm dev            # the demo on http://127.0.0.1:7150/
 ```
 
 ## Versions, revisions and ids
