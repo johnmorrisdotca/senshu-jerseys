@@ -6,6 +6,7 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Adopted Biome and Vitest with coverage floors. Added Playwright screenshot and axe accessibility checks for the demo.
 - The demo pages now show a shared page heading, home link and data credits. The iframe shows compact credits. The demo and documentation use kazoku-ui 1.3.
 - The Uniforms intro, the designer's view label and the judogi guide describe the 1.3 gestures (a drag turns, the wheel moves a zoomed view) instead of a sideways scroll.
 

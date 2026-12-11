@@ -245,8 +245,8 @@ function buildControls() {
   for (const r of rows) {
     r.wrap.firstChild.textContent = say(r.label);
     // The label is a word beside the control: the control says it too, for a screen reader.
-    for (const c of r.wrap.querySelectorAll("select, input[type=text], .fam-seg")) if (!c.hasAttribute("aria-label")) c.setAttribute("aria-label", say(r.label));
-    for (const c of r.wrap.querySelectorAll("button[data-key]:not([data-value])")) c.setAttribute("aria-label", say(r.label));
+    for (const c of r.wrap.querySelectorAll("select, input[type=text], input[type=range], .fam-seg")) if (!c.hasAttribute("aria-label")) c.setAttribute("aria-label", say(r.label));
+    for (const c of r.wrap.querySelectorAll("button[data-key]:not([data-value])")) c.setAttribute("aria-label", `${say(r.label)} ${c.textContent}`);
   }
   // The seg for the patch: "none" is no attribute.
   const patch = host.querySelector('[data-key="patch"]');

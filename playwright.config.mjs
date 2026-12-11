@@ -16,9 +16,11 @@ export default defineConfig({
   testMatch: "*.demo.mjs",
   fullyParallel: true,
   forbidOnly: true,
+  workers: process.platform === "darwin" ? 1 : undefined,
+  updateSnapshots: process.env.CI ? "none" : undefined,
   reporter: "list",
   use: { baseURL: `http://127.0.0.1:${port}`, reducedMotion: "no-preference", locale: "en-US" },
-  webServer: { command: "node scripts/dev.mjs", env: { PORT: String(port) }, url: `http://127.0.0.1:${port}/`, reuseExistingServer: false },
+  webServer: { command: "node scripts/dev.mjs --site", env: { PORT: String(port) }, url: `http://127.0.0.1:${port}/`, reuseExistingServer: false },
   projects: [
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone, ...gl } },
     { name: "chromium-desk", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 }, ...gl } },
