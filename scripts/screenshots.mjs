@@ -2,7 +2,7 @@
 // seven angles, the officials, the hockey patterns, the caps and helmets, the retired-number banners, the championship banners, a women's and a men's cut, a national layout, and jerseys on a phone (each light and dark). Every sheet stands on the family's shared backgrounds
 // (scripts/family-backgrounds.ts, drawn in code, copied from taisen-brackets and never edited here), in the dark or the light variant, and its labels and line drawings take the ink the
 // background returns, so they read. The grid runs edge to edge, every row is full, and a sheet may be cut into zones that each have a background of their own (the cuts, one ground per sport).
-// It serves the demo on port 7302, or TEST_PORT (this package's own block, tests and tools from 7301 up) and stops the server it started. It needs a build (`pnpm screenshots` builds first).
+// It serves the demo on port 7152, or TEST_PORT (this package's own block, tests and tools from 7151 up) and stops the server it started. It needs a build (`pnpm screenshots` builds first).
 // IMAGES_OUT writes somewhere else than docs/images; ONLY=name,name takes some; PRESET=name puts one background behind every zone of the sheets taken (to try them: use it with IMAGES_OUT).
 // It also takes the family's thumbnail, dark thumbnail and icon (docs/images/thumbnail.png, thumbnail-dark.png, icon.png; scripts/family-thumbnail.mjs): `--thumbnail` (or ONLY=thumbnail) takes only those three.
 import { spawn } from "node:child_process";
@@ -20,7 +20,7 @@ const only = process.argv.includes("--thumbnail") ? ["thumbnail"] : process.env.
 const override = process.env.PRESET;
 if (override !== undefined && !BACKGROUND_PRESETS.includes(override)) throw new Error(`PRESET ${override} is not one of the family's backgrounds`);
 mkdirSync(out, { recursive: true });
-const port = Number(process.env.TEST_PORT ?? 7302);
+const port = Number(process.env.TEST_PORT ?? 7152);
 const server = spawn(process.execPath, ["scripts/dev.mjs"], { cwd: root, env: { ...process.env, PORT: String(port) }, stdio: "ignore" });
 try {
   await new Promise((resolve, reject) => {

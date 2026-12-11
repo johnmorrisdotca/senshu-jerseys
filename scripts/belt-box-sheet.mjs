@@ -1,6 +1,6 @@
 // Draws the picture in docs/judogi.md of the folded belt and the two gift boxes, from the package itself (the designer's own canvas drawing, so it is what the page shows):
 // a folded red-white belt with its paper band, the kiri box closed, open with the belt in it and empty, and the silver box closed and open. A transparent WebP, so it sits on a
-// light page and a dark one. Run it after the drawing changes (`pnpm belt-box-sheet`; it needs `cwebp`: `brew install webp`). The server uses this package's port 7375 (PORT overrides it).
+// light page and a dark one. Run it after the drawing changes (`pnpm belt-box-sheet`; it needs `cwebp`: `brew install webp`). The server uses this package's port 7154 (PORT overrides it).
 import { spawnSync } from "node:child_process";
 import { readFileSync, rmSync, mkdtempSync } from "node:fs";
 import { createServer } from "node:http";
@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const port = Number(process.env.PORT ?? 7375);
+const port = Number(process.env.PORT ?? 7154);
 if (spawnSync("cwebp", ["-version"], { stdio: "ignore" }).status === null) throw new Error("cwebp is not installed: `brew install webp`");
 
 /** Each cell: what to draw, how far in to look, and the angle. The belt is red-white with the package's own branding, so the marks on its ends show. */

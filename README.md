@@ -714,7 +714,7 @@ pnpm install
 pnpm check          # lint, types, tests, the build and the packed package
 pnpm test:demo      # the demo, played in a real browser at a phone's width and a desk's
 pnpm test:readme    # the README's and the docs' examples, run against the built package
-pnpm dev            # the demo on http://127.0.0.1:7300/
+pnpm dev            # the demo on http://127.0.0.1:7150/
 pnpm sheets         # contact sheets of every cut, pattern, cap, helmet and banner
 ```
 
