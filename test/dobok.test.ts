@@ -3,7 +3,7 @@
 // World Taekwondo's or the ITF's facts (WT Guidelines as of March 1, 2022; ITF Tournament Rules 2023; ITF Umpire Rules, Appendices 2 and 8, 2015).
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { judogiCheck, renderJudogi } from "../src/judogi.ts";
 import { JUDO_CUT } from "../src/giCut.ts";
 import { collarDesc, jacketDesc, jacketOpening, sleeveOutline, topEdge, underEdge } from "../src/judogiJacket.ts";
@@ -48,7 +48,9 @@ test("the WT V-neck: 4 cm wide, its foot some 19 cm under the neck's point, the 
   const top = topEdge(cut);
   const under = underEdge(cut);
   // Mirror images of each other about the middle.
-  top.forEach((p, i) => assert.ok(Math.abs(200 - p[0] - under[i]![0]) < 1e-9 && p[1] === under[i]![1]));
+  top.forEach((p, i) => {
+    assert.ok(Math.abs(200 - p[0] - under[i]![0]) < 1e-9 && p[1] === under[i]![1]);
+  });
   // They cross at the middle, 18 to 20 cm below the neck's point at the shoulder seam (14 units down the drawing).
   const foot = top.find((p) => p[0] === 100)!;
   const depthCm = (foot[1] - 14) / 2.63;

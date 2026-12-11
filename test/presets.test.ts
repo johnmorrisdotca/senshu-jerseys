@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import * as S from "../src/index.ts";
 import { LEAGUES, PRESETS } from "../src/presets-entry.ts";

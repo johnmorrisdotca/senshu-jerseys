@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import * as S from "../src/index.ts";
 import { OFFICIAL_CAPS, OFFICIALS } from "../src/presets/officials.ts";
@@ -139,7 +139,11 @@ test("stripe widths follow each league's spacing: two inches for college, one fo
     const r = by(id)?.options.repeat as number[];
     return r[2] as number; // the centred trim stripe
   };
-  const total = (id: string): number => (by(id)?.options.repeat as number[]).filter((_, i) => i % 2 === 0).reduce((a, b) => a + b, 0);
+  const total = (id: string): number => {
+    const repeat = by(id)?.options.repeat;
+    assert.ok(Array.isArray(repeat), `${id} has a stripe repeat`);
+    return repeat.filter((_, i) => i % 2 === 0).reduce((a, b) => a + b, 0);
+  };
   assert.ok(width("ref:ncaa-football") >= 9 && width("ref:ncaa-football") <= 11);
   assert.ok(width("ref:highschool-football") >= 4 && width("ref:highschool-football") <= 6);
   assert.ok(width("ref:ncaa-football") >= 2 * width("ref:highschool-football") - 1);

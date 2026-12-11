@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { EMBLEM_AT, EMBLEM_ROOM, jacketDesc, sleeveRegion } from "../src/judogiJacket.ts";
 import { readMarks } from "../src/judogiMarks.ts";
 import { CM } from "../src/judogiPatch.ts";
@@ -33,7 +33,9 @@ test("the jacket's body is never wider turned a little than face on, and only na
     for (const [lo, hi] of [[60, 80], [110, 120], [150, 170]] as const) {
       const w = YAWS.map((yaw) => bodyWidth(tied, yaw, lo, hi));
       const front = w[0] as number;
-      w.forEach((v, i) => assert.ok(v <= front * 1.004, `rows ${lo}-${hi} ${tied ? "tied" : "loose"} at ${YAWS[i]} degrees: ${v.toFixed(2)} against ${front.toFixed(2)} face on`));
+      w.forEach((v, i) => {
+        assert.ok(v <= front * 1.004, `rows ${lo}-${hi} ${tied ? "tied" : "loose"} at ${YAWS[i]} degrees: ${v.toFixed(2)} against ${front.toFixed(2)} face on`);
+      });
       // Smooth: no step between neighbouring angles beyond what the turn itself accounts for, and never wider than the one before by more than a hair.
       for (let i = 1; i < w.length; i++) {
         const step = (w[i] as number) - (w[i - 1] as number);

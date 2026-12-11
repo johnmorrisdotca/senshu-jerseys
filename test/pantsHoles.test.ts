@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { pantsDesc } from "../src/judogiPants.ts";
 import { pieceCells } from "../src/pieceVolume.ts";
 import { placeCell } from "../src/volume.ts";

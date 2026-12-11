@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { renderJersey } from "../src/render.ts";
 import { HOCKEY_STYLES, STYLE_COUNTRIES, personalStyle } from "../src/presets/hockey-styles.ts";

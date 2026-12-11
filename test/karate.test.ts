@@ -2,7 +2,7 @@
 // carry nothing unasked, and the check reports the WKF's measures (WKF Kumite Competition Rules 2024 and Karate Competition Rules 2020, Article 2).
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { judogiCheck, renderJudogi } from "../src/judogi.ts";
 import { JUDO_CUT } from "../src/giCut.ts";
 import { jacketDesc, chestSpan, sleeveOutline } from "../src/judogiJacket.ts";

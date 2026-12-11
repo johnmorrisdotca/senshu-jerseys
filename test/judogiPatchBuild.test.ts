@@ -1,7 +1,7 @@
 // A sewn patch's thickness (3 to 4 mm, 3.5 by default, John's spec of 2026-10-30) and its edge stitch (running or satin), at the turns the other judogi tests cover.
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { renderJudogi, judogiFrame } from "../src/judogi.ts";
 import { CM, PATCH_EDGES, PATCH_MM, cloth, patchMm, readPatch } from "../src/judogiPatch.ts";
 

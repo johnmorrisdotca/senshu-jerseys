@@ -256,7 +256,7 @@ function buildControls() {
     const b = e.target.closest("button");
     if (b !== null) setAttr("patch", b.dataset.value === "none" ? null : b.dataset.value);
   });
-  host.querySelectorAll("[data-clear]").forEach((b) => (b.textContent = say("clear")));
+  host.querySelectorAll("[data-clear]").forEach((b) => { b.textContent = say("clear"); });
 }
 
 /** The made-up crests: a ring, a star, a diamond, in the shirt's own trim colours. */

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { attributesFromOptions, chestFromText, optionsFromAttributes } from "../src/attrs.ts";
 import { CUT_IDS, CUTS } from "../src/cuts.ts";
@@ -65,7 +65,9 @@ test("no badge lands on the collar, the crest, the chest text or number, the poc
     for (const extra of [{}, { frontText: "CANADA" }, { frontNumber: true }, { crest }, { pocket: true }, { badge: "round" }, { patch: "C" }, { frontText: "HOME", frontNumber: true, crest }]) {
       const l = layout({ cut, ...extra, chestBadges: [{ kind: "C" }, { kind: "A", side: "right" }, { kind: "flag", flag: { stripes: ["#f00", "#fff"] } }] });
       const r = rects(l);
-      r.forEach((a, i) => r.slice(i + 1).forEach((b) => assert.ok(!meet(a, b), `${cut} ${JSON.stringify(Object.keys(extra))}: two badges meet`)));
+      for (const [i, a] of r.entries()) {
+        for (const b of r.slice(i + 1)) assert.ok(!meet(a, b), `${cut} ${JSON.stringify(Object.keys(extra))}: two badges meet`);
+      }
       for (const [i, a] of r.entries()) {
         if (l[i]?.clear !== true) continue;
         if ("frontText" in extra && !("crest" in extra)) assert.ok(!meet(a, box(spec.text)), `${cut}: the chest text`);

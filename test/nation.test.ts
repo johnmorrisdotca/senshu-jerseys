@@ -1,6 +1,6 @@
 // The country's letters on the shoulder: placed in the shoulder stripe, held to the IJF's 25 by 5 cm (C1.5, page 8), stitched or printed flat, and drawn at the turns.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { judogiCheck, judogiFrame, renderJudogi, type JudogiOptions } from "../src/judogi.ts";
 import { layoutMarks, markNotes, readMarks, type MarkLayout } from "../src/judogiMarks.ts";
 import { CM, fitsArea } from "../src/judogiPlaces.ts";

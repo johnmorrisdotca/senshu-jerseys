@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { canvasPixels, faceScaleFor, MAX_PIXELS, MAX_SIDE, pixelRatioFor } from "../src/pixels.ts";
 

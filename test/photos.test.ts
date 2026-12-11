@@ -1,7 +1,7 @@
 // The five things John's photos of the Canadiens, Rangers, Kraken, Flames and Stars asked for, held on the presets that carry them: contrasting cuffs and a yoke, diagonal chest text either way, stripe sets in three colours,
 // a wide band at the elbow, and a patch at the shoulder (the caller's, since a preset never draws a mark).
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { renderJersey } from "../src/render.ts";
 import { NHL } from "../src/presets/nhl.ts";

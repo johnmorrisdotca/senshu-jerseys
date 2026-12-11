@@ -1,6 +1,6 @@
 // The bundled kana: outlines for a pen hand with no font to load, set as one path the way `fontToPath` sets a font's.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { renderJudogi } from "../src/index.ts";
 import { BRUSH_KANA_CHARS, BRUSH_KANA_FONT, brushKana } from "../src/brushKana-entry.ts";

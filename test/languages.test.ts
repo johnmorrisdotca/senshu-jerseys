@@ -1,7 +1,7 @@
 // Every name the package writes about itself is in each of its languages: no table entry is missing a language or left empty, and the
 // French titles read as French.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import {
   CUT_NAMES, JUDOGI_BELT_LABELS, LABEL_COLOUR_LABELS, LANGUAGE_IDS, PATCH_COLOUR_LABELS, PATTERN_NAMES, THREAD_LABELS, ZEKKEN_INK_LABELS,
   renderBanner, renderCap, renderHelmet, renderJersey, renderJudogi, renderKit,

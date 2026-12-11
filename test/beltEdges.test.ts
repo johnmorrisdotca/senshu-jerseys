@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { renderJudogi } from "../src/judogi.ts";
 import { beltPaint } from "../src/judogiBelt.ts";
 import { EDGE1_Y, EDGE_H, END_FACE_Y, FACE_Y, END_X, STRIP_MARGIN, strapCells, strapFace, strapWidth, type StrapDesc } from "../src/judogiStrap.ts";

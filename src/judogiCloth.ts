@@ -229,7 +229,7 @@ function refine(y: readonly number[], cols: readonly (readonly number[])[]): [nu
     for (let k = 1; k <= n; k++) {
       const f = k / n;
       ys.push(Math.round((y0 + (y1 - y0) * f) * 100) / 100);
-      cols.forEach((c, i) => out[i]!.push(Math.round(((c[j - 1] as number) + ((c[j] as number) - (c[j - 1] as number)) * f) * 1000) / 1000));
+      cols.forEach((c, i) => { out[i]!.push(Math.round(((c[j - 1] as number) + ((c[j] as number) - (c[j - 1] as number)) * f) * 1000) / 1000); });
     }
   }
   return [ys, out];

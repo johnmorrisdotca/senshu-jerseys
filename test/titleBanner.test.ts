@@ -1,6 +1,6 @@
 // Championship pennants and garden flags: honour, years and a caller logo; no league shield; hostile logos ignored.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { TITLE_BANNER_KINDS, renderTitleBanner, yearLines } from "../src/index.ts";
 

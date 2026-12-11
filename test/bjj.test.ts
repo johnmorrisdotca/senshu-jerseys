@@ -2,7 +2,7 @@
 // check. The zones and the sizes of the "ibjjf" preset are held to the manual's authorized locations, and every patch is 3 to 4 mm thick with its edge stitched.
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { judogiCheck, judogiFrame, renderJudogi } from "../src/judogi.ts";
 import { GARMENT_TIES } from "../src/beltTie.ts";
 import { BJJ_COLOURS, BJJ_CUT, BJJ_HEM_CM, BJJ_PRESETS, BJJ_ZONES, BJJ_ZONE_IDS, COLLAR_CM, HEM_CLEAR_CM, PANTS_PATCH_LIMIT, patchCorners, placements, presetPatches, readBjj, zoneAt } from "../src/bjjgi.ts";

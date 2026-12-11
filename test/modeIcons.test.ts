@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { JUDOGI_MODES } from "../src/judogi.ts";
 
 test("the designer's Display tiles each have a picture made from the package's own drawing, and none is missing", () => {

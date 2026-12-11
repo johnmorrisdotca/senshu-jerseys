@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { judogiFrame, renderJudogi } from "../src/judogi.ts";
 import { BELT_PRESETS, STRIPE_COLOURS, beltPreset, stripeHex } from "../src/judogiStripes.ts";
 import { bandsOf, endMark, readStyle } from "../src/judogiStripes.ts";

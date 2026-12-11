@@ -2,7 +2,7 @@
 // laid out with: for every shape, with and without the sweater, in every look, with short, long and very wide names and years, every letter is inside the outline of the cloth, clear of its edge by more than the
 // trim and the inner line take, and on the rectangle it ends above the notch's apex, not across it.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { BANNER_KINDS, BANNER_SHAPES, logoHref, renderBanner, type BannerOptions, type BannerShape } from "../src/index.ts";
 import { inkBox, pathPoints, type Box } from "./svgbox.ts";

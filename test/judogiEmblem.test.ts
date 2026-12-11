@@ -3,7 +3,7 @@
 // emblem style and at the turns where the chest faces the viewer.
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { bodyOutline, chestSpan, jacketDesc, sleeveRegion } from "../src/judogiJacket.ts";
 import { buildMarks, layoutMarks, MERROW, readMarks, type JudogiEmblem } from "../src/judogiMarks.ts";
 import { CM, EDGE_MARGIN, areasFor, corners, insideWithMargin } from "../src/judogiPlaces.ts";

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { CUT_IDS } from "../src/cuts.ts";
 import { JERSEY_HEIGHT, jerseyBox } from "../src/jersey.ts";

@@ -261,7 +261,8 @@ export async function judogiCanvas(svg: Element, options: JudogiCanvasOptions = 
       again();
     },
   });
-  const first = card ?? (flat = flatPainter(canvas, pieces, place, k));
+  if (card === undefined) flat = flatPainter(canvas, pieces, place, k);
+  const first = card ?? flat;
   if (first === undefined) {
     closeFaces();
     return undefined;

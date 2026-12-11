@@ -3,7 +3,7 @@
 // drawing does not change size or jump as it turns. The ink is measured from the finished SVG (test/svgbox.ts: every path, circle and rect with its stroke, its transforms and its clips), never from
 // the numbers the shirt was drawn from.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { CUT_IDS, CUTS, JERSEY_HEIGHT, JERSEY_WIDTH, jerseyLineup, kitMatchup, renderBanner, renderJersey, renderKit, type CutId, type JerseyOptions, type SleeveId } from "../src/index.ts";
 import { jerseyFrame } from "../src/turn-entry.ts";

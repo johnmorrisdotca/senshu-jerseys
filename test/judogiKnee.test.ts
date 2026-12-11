@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { judogiFrame, renderJudogi } from "../src/judogi.ts";
 import { pantsFace } from "../src/judogiPants.ts";
 import { wellFormed } from "./helpers.ts";

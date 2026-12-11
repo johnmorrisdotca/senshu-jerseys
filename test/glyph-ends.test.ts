@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { WEIGHTS } from "../src/glyphs.ts";
 import { drawRun, layout } from "../src/text.ts";

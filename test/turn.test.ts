@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { JERSEY_WIDTH } from "../src/jersey.ts";
 import { SENSHU_ATTRIBUTES } from "../src/element-entry.ts";
@@ -96,7 +96,7 @@ test("applyTurn moves the transforms of a frame that is already there, as the co
   const svg = {
     hasAttribute: () => false,
     setAttribute: (k: string, v: string) => calls.push(["svg" + k, v]),
-    querySelectorAll: () => ({ forEach: (f: (n: unknown, i: number) => void) => slices.forEach((n, i) => f(n, i)) }),
+    querySelectorAll: () => ({ forEach: (f: (n: unknown, i: number) => void) => slices.forEach((n, i) => { f(n, i); }) }),
     querySelector: (q: string) => nodes[q] ?? null,
   };
   assert.equal(applyTurn(svg as unknown as Element, 200), -160);
@@ -115,8 +115,9 @@ function fakeStage() {
     cancelAnimationFrame: () => { next = null; },
     performance: { now: () => now },
   };
-  const doc = { defaultView: win, hidden: false, addEventListener() {}, removeEventListener() {} };
-  const container = { ownerDocument: doc, innerHTML: "", style: {}, clientWidth: 300, querySelector: () => null, setAttribute() {}, addEventListener() {}, removeEventListener() {}, replaceChildren() {} };
+  const noOp = () => { /* This stage has no DOM listeners or child nodes. */ };
+  const doc = { defaultView: win, hidden: false, addEventListener: noOp, removeEventListener: noOp };
+  const container = { ownerDocument: doc, innerHTML: "", style: {}, clientWidth: 300, querySelector: () => null, setAttribute: noOp, addEventListener: noOp, removeEventListener: noOp, replaceChildren: noOp };
   return { container: container as unknown as HTMLElement, frame(ms: number) { now += ms; const callback = next; next = null; callback?.(now); } };
 }
 

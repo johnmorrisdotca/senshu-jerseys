@@ -1,7 +1,7 @@
 // Edge cases of the text on a judogi (embroidery, patches, labels) and of the lettering under it: nothing crashes, the SVG stays well-formed,
 // what cannot be set is taken out and what is left is whole characters.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { clean, graphemes, settable } from "../src/colour.ts";
 import { renderJudogi, type JudogiEmbroidery } from "../src/index.ts";
 import { BELT_TOP } from "../src/judogiJacket.ts";
@@ -28,7 +28,7 @@ test("no text, in any font or direction, throws or draws NaN, undefined or broke
         const svg = draw({ text, direction, font });
         assert.equal(wellFormed(svg), null, `${JSON.stringify(text)} ${direction} ${font}`);
         assert.ok(!/NaN|undefined|Infinity/.test(svg), `${JSON.stringify(text)} ${direction} ${font}`);
-        // eslint-disable-next-line no-control-regex
+        // biome-ignore lint/suspicious/noControlCharactersInRegex: controls are what this assertion checks for.
         assert.ok(!/[\u0000-\u0008\u000b\u000c\u000e-\u001f￾￿]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/.test(svg), `no control or lone surrogate in ${JSON.stringify(text)}`);
       }
     }

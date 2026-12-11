@@ -1,7 +1,7 @@
 // The trousers' hem height: how far above the outer ankle bone the hem stops (the IJF's limit is 5 cm, the IBJJF's 2 cm), at the turns the other judogi tests cover.
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { judogiCheck, judogiFrame, renderJudogi } from "../src/judogi.ts";
 import { PANTS_HEM, PANTS_HEM_CM, pantsFace, pantsHemCm } from "../src/judogiPants.ts";
 import { CM } from "../src/judogiPatch.ts";
@@ -43,7 +43,9 @@ test("a different hem changes the legs and not the knee: the knee panel stays at
   const panel = (cm: number): number[] => [...(PANEL.exec(pantsFace(ink, "front", false, true, cm).body)![1] as string).matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => Number(m[2]));
   const [a, b] = [panel(2), panel(10)];
   assert.equal(a.length, b.length);
-  a.forEach((y, i) => assert.ok(Math.abs(y - (b[i] as number)) < 0.01, `corner ${i}: ${y} against ${b[i]}`));
+  a.forEach((y, i) => {
+    assert.ok(Math.abs(y - (b[i] as number)) < 0.01, `corner ${i}: ${y} against ${b[i]}`);
+  });
   assert.notEqual(pantsFace(ink, "back", false, true, 2).body, pantsFace(ink, "back").body);
 });
 

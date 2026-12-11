@@ -1,6 +1,6 @@
 // Text to outlines: a TrueType font built here, byte by byte, with a triangle, a round shape of off-curve points only and a composite, read back as one path.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { fontToPath, renderJudogi } from "../src/index.ts";
 import { wellFormed } from "./helpers.ts";
 

@@ -62,7 +62,7 @@ export type Weight = keyof typeof WEIGHTS;
 /** The glyph of a character (a lower-case letter is its capital, an accented one its plain one), or `undefined`. */
 export function glyphOf(char: string): Glyph | undefined {
   const plain = char.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
-  return Object.prototype.hasOwnProperty.call(LETTERS, plain) ? LETTERS[plain] : undefined;
+  return Object.hasOwn(LETTERS, plain) ? LETTERS[plain] : undefined;
 }
 
 /** True when every character of `text` has a glyph. */

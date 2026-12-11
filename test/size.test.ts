@@ -1,7 +1,7 @@
 // The bundle-size test: esbuild bundles one named entry, and the result stays small. The pure entry takes no turn, no element and no preset; one league's presets take that league's rows and the renderer.
 import assert from "node:assert/strict";
 import { gzipSync } from "node:zlib";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { build } from "esbuild";
 
@@ -47,7 +47,7 @@ test("the turn and the element, each bundled by itself, stay small", async () =>
 test("one league's presets are small: the data is a few bytes a preset, and a page takes only its league", async () => {
   const sizes: Record<string, number> = {};
   for (const [name, constant] of [["mlb", "MLB"], ["nba", "NBA"], ["nfl", "NFL"], ["soccer", "SOCCER"], ["nhl", "NHL"], ["nhl-classic", "NHL_CLASSIC"]] as const) {
-    let b;
+    let b: Awaited<ReturnType<typeof bundle>>;
     try {
       b = await bundle(`import { ${constant} } from "./src/presets/${name}.ts"; console.log(${constant}.length);`);
     } catch {

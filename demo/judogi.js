@@ -176,7 +176,8 @@ const fontError = { 1: "", 2: "" };
 
 /** A line's words as outlines of the font file picked for it, or undefined when there is no file (or no usable outline): the line then says why and the package's own lettering is used. */
 function fontPath(n, words) {
-  const info = (fontInfo[n] = {});
+  const info = {};
+  fontInfo[n] = info;
   if (fonts[n] === undefined) return undefined;
   try {
     const p = fontToPath(fonts[n].bytes, words, { direction: state[`e${n}dir`] });

@@ -227,7 +227,7 @@ export function applyTurn(svg: Element, yawDeg: unknown, thickness = 14): number
   slab?.setAttribute("x", String(st.slab.x));
   slab?.setAttribute("width", String(st.slab.width));
   const slices = svg.querySelectorAll('[data-turn="slice"]');
-  slices.forEach((el, i) => el.setAttribute("transform", st.slices[i] ?? ""));
+  slices.forEach((el, i) => { el.setAttribute("transform", st.slices[i] ?? ""); });
   for (const which of ["front", "back"] as const) {
     const g = svg.querySelector(`[data-turn="${which}"]`);
     const s = st[which];

@@ -1,6 +1,6 @@
 // The lettering on a cap or a helmet stays whole inside the outline it is sewn on, in every view: measured from the finished drawing, against the crown's or the shell's own outline.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { renderCap, renderHelmet, type CapOptions, type HelmetOptions } from "../src/index.ts";
 import { contrast, readColour } from "../src/colour.ts";

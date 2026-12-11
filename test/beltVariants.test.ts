@@ -2,7 +2,7 @@
 // Roman numerals and tips, the poom belt), and the garments' own ties (a karate gi's long ends, a dobok's). Every preset draws worn, tied alone and folded, from every side.
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { judogiCheck, renderJudogi, type JudogiOptions } from "../src/judogi.ts";
 import { BELT_KNOTS, BELT_TAIL_CM, GARMENT_TIES, endLengths, readTie, tieEnds, tieReach } from "../src/beltTie.ts";
 import { BELT_PRESETS, readStyle, roman, numeralBox } from "../src/judogiStripes.ts";

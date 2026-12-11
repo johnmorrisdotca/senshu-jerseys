@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import * as S from "../src/index.ts";
 import { SenshuJersey, SENSHU_ATTRIBUTES, defineSenshuJersey } from "../src/element-entry.ts";

@@ -2,7 +2,7 @@
 // own work every frame, and a flat SVG draws the face again under each), so the cells are counted and held to a budget: the folded belt
 // is cut finely only where the cloth bends, and a drawing that stands still carries only the cells that show.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { sceneOf, solidCells, FOLDED_TURN } from "../src/beltBox.ts";
 import { renderJudogi } from "../src/judogi.ts";
 import { seenCells } from "../src/pieceVolume.ts";
@@ -70,7 +70,9 @@ test("seenCells agrees with placeCell: every cell it keeps faces the viewer", ()
   const cells: Cell[] = solidCells(beltScene());
   const placed = cells.map((c) => placeCell(c, 0, 44));
   const shown = seenCells(placed, cells.map((_, i) => i));
-  shown.forEach((s, i) => assert.ok(!s || placed[i]!.visible));
+  shown.forEach((s, i) => {
+    assert.ok(!s || placed[i]!.visible);
+  });
 });
 
 test("bare: a drawing for a canvas has each piece's description and one cell for each face's picture, and none of the thousands of cells", () => {

@@ -1,7 +1,7 @@
 // Every mark's box stays inside its allowed area with a margin, clear of seams, edges, the belt, the drawstring, the neck label, a belt end's tip and bars,
 // and of every other mark, at every belt width and size; marks that cannot share an area are left out and said so in `judogiCheck`.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { JUDOGI_SIZES, judogiCheck, renderJudogi, type JudogiOptions } from "../src/judogi.ts";
 import { EMBROIDERY_PLACES, LOGO_PLACES, layoutMarks, readMarks, type MarkLayout } from "../src/judogiMarks.ts";
 import { bounds, boxesClash, EDGE_MARGIN, fitsArea, MARK_GAP } from "../src/judogiPlaces.ts";

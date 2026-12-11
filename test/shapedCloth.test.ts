@@ -1,7 +1,7 @@
 // A patch cut to any shape: the same cloth, thickness, edge, shade, lift and stitching as the rectangle's `cloth`, round a circle, a shield, a rounded rectangle or a custom path.
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BJJ_ZONE_IDS } from "../src/bjjgi.ts";
 import { drawBjjPatch, readBjjPatch, type PatchShape } from "../src/bjjPatch.ts";
 import { judogiFrame } from "../src/judogi.ts";

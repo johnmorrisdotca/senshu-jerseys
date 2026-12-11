@@ -4,7 +4,7 @@
 // agree, 8 where they split into the form's and the man's.
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { beltRound, jacketDesc } from "../src/judogiJacket.ts";
 import { pantsDesc } from "../src/judogiPants.ts";
 

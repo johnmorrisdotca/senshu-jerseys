@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BELT_SOURCES, BELT_SYSTEMS, beltSystem, beltSystemSources } from "../src/index.ts";
 
 test("every system has unique grades, real sources read on a day, and sane measures", () => {

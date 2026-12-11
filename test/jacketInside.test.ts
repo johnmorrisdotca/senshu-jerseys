@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { collarDesc, jacketDesc, jacketOpening } from "../src/judogiJacket.ts";
 import { collarPiece } from "../src/judogiCollar.ts";
 import { INNER_DY } from "../src/judogiInner.ts";

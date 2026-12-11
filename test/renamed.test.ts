@@ -1,6 +1,6 @@
 // A preset renamed after it was released keeps its old id: `presetOf`, `presetOptions` and the element's `preset` give the preset it became.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { PRESETS } from "../src/presets-entry.ts";
 import { RENAMED_IDS, currentId } from "../src/presets/renamed.ts";

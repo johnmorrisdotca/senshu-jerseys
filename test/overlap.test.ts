@@ -1,6 +1,6 @@
 // Overlap: the shirts of a lineup, a matchup's front and back, and the `both` view tucked under one another.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { CUT_IDS, jerseyLineup, kitMatchup, renderJersey } from "../src/index.ts";
 import { DEFAULT_OVERLAP, MAX_OVERLAP, overlapOf } from "../src/overlap.ts";

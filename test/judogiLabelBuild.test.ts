@@ -1,7 +1,7 @@
 // A woven label's thickness (2 to 4 mm, 3 by default) and its sewn-on edge, at the turns the patch tests cover (see judogiPatchBuild.test.ts).
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { judogiFrame, renderJudogi } from "../src/judogi.ts";
 import { LABEL_MM, labelMm, readLabel } from "../src/judogiLabel.ts";
 

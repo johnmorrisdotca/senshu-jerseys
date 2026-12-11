@@ -123,6 +123,6 @@ export function knotCells(s: StrapDesc, cy: number, z0: number, zAt: (x: number)
     across.push(a);
     out.push(o);
   });
-  if ((out[Math.floor(out.length / 2)] as Vec)[2] < 0) out.forEach((o, k) => (out[k] = [-o[0], -o[1], -o[2]]));
+  if ((out[Math.floor(out.length / 2)] as Vec)[2] < 0) out.forEach((o, k) => { out[k] = [-o[0], -o[1], -o[2]]; });
   return [...cells, ...solid({ c: line, across, out, hw: s.w / 2 - 0.25, ht: t / 2, x0: X0 }, also)];
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { judogiFrame, renderJudogi } from "../src/judogi.ts";
 import { wellFormed } from "./helpers.ts";
 import { beltPaint, END_CUTS, STRIP_CUTS } from "../src/judogiBelt.ts";

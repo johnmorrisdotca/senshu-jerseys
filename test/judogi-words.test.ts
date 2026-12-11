@@ -1,7 +1,7 @@
 // The judogi designer's words (demo/words.js): every place, colour and choice the package lists has a name in both languages, so no
 // control ever shows the key it is looked up by (the shoulder logo places once did).
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import {
   BRAND_KANJI, EMBROIDERY_FONTS, EMBROIDERY_PLACES, JUDOGI_MODES, JUDOGI_VIEWS, LOGO_PLACES, MARK_RULES, PATCH_STYLES,
 } from "../src/index.ts";

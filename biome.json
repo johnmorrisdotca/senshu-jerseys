@@ -1,0 +1,54 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "files": {
+    "includes": ["**", "!!.pnpm-store", "!!dist", "!!site", "!!coverage"]
+  },
+  "linter": {
+    "domains": { "react": "none" },
+    "rules": { "a11y": { "preset": "recommended" } }
+  },
+  "overrides": [
+    {
+      "includes": ["examples/react/**"],
+      "linter": { "domains": { "react": "recommended" } }
+    },
+    {
+      "includes": ["examples/react/senshu-jersey.d.ts"],
+      "linter": { "rules": { "style": { "noNamespace": "off" } } }
+    },
+    {
+      "includes": ["examples/svelte/SenshuJersey.svelte"],
+      "linter": { "rules": { "correctness": { "noUnusedVariables": "off" } } }
+    },
+    {
+      "includes": ["src/**/*.ts", "test/**/*.ts"],
+      "linter": { "rules": { "style": { "noNonNullAssertion": "off" } } }
+    },
+    {
+      "includes": ["demo/index.html", "demo/judogi.html", "demo/uniforms.html"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noLabelWithoutControl": "off",
+            "useAnchorContent": "off",
+            "useHeadingContent": "off",
+            "useSemanticElements": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["demo/judogi.html", "demo/uniforms.html"],
+      "linter": { "rules": { "a11y": { "noNoninteractiveTabindex": "off" } } }
+    },
+    {
+      "includes": ["scripts/**/*.mjs", "e2e/**/*.mjs", "playwright.config.mjs"],
+      "javascript": { "globals": ["HTMLCanvasElement", "Image", "PointerEvent", "WebGLRenderingContext", "WebGL2RenderingContext", "document", "matchMedia", "window"] }
+    },
+    {
+      "includes": ["demo/**/*.js", "examples/**/*.{js,mjs}"],
+      "javascript": { "globals": ["CSS", "IntersectionObserver", "MutationObserver", "document", "history", "localStorage", "location", "matchMedia", "navigator", "requestAnimationFrame", "window"] }
+    }
+  ]
+}

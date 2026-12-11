@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BJJ_COLOURS, BJJ_PRESETS } from "../src/bjjgi.ts";
 import { DOBOK_CUTS, DOBOK_GRADES } from "../src/dobok.ts";
 import { JUDOGI_MODES, JUDOGI_VIEWS, judogiFrame, renderJudogi, type JudogiOptions } from "../src/judogi.ts";

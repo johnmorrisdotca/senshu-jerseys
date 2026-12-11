@@ -1,7 +1,7 @@
 // Every preset has a revision, counted by `pnpm revisions` from the fingerprint of its reference drawing: it moves when the drawing does, and for nothing else.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { LEDGER, NEXT, currentOf, hashOf, readLedger, shippedText, updateLedger } from "../scripts/revisions.mjs";
 import type { Ledger } from "../scripts/revisions.mjs";

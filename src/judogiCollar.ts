@@ -123,12 +123,12 @@ export function collarCells(d: CollarDesc): Cell[] {
   // The ways it looks are evened out where the lapels meet the ring, so the band turns over the shoulder without a crease.
   for (let pass = 0; pass < 3; pass++) {
     const outs = mids.map((m, k) => unit(add(add(m.out, mids[Math.max(0, k - 1)]!.out), mids[Math.min(mids.length - 1, k + 1)]!.out)));
-    mids.forEach((m, k) => (m.out = outs[k]!));
+    mids.forEach((m, k) => { m.out = outs[k]!; });
   }
   const centres = mids.map((m) => add(m.p, m.out, m.lift + m.t / 2));
   for (let pass = 0; pass < 2; pass++) {
     const next = centres.map((c, k) => (k === 0 || k === centres.length - 1 ? c : add(add(c, centres[k - 1]!), centres[k + 1]!).map((v) => v / 3) as Vec));
-    next.forEach((c, k) => (centres[k] = c));
+    next.forEach((c, k) => { centres[k] = c; });
   }
   // Its width runs square to its line and to the way it looks.
   const across: Vec[] = [];

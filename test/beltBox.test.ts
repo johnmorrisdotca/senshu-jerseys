@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import {
   BASE_TURN, BOX_MAX_BELT, SPRING_PROUD, SQUASH_MAX, GAP_CLOSED, bundleHeight, closedBundle, openBundle, FOLDED_LAYERS, BOX_SIZES, BOX_TAKES, FOLD_LAYERS, beltCmOfSize, boxBeltRoom, boxDims, boxInnerCm, boxSizeFor, foldPath, foldedLayersFor, gapAt, lidLength, regionsOf, sceneOf, solidBounds, solidCells, stackHeight,
   type BoxState, type BoxType, type SolidDesc,
@@ -158,7 +158,9 @@ test("no picture is mirrored: on every cell of every box, state and belt, the pi
     const cells = solidCells({ ...desc, rot: BASE_TURN });
     assert.ok(cells.length > 100);
     // (A sliver of a rounded edge or of a cut step, less than a unit across or along, may twist: its picture is too small to be seen either way round.)
-    cells.forEach((c, i) => assert.ok(handed(c) > 0 || Math.abs((c.tex[2]! - c.tex[0]!) * (c.tex[5]! - c.tex[1]!) - (c.tex[4]! - c.tex[0]!) * (c.tex[3]! - c.tex[1]!)) < 0.6 || Math.max(Math.abs(c.tex[2]! - c.tex[0]!), Math.abs(c.tex[4]! - c.tex[0]!)) < 1, `a mirrored cell ${i} at tex ${c.tex.slice(0, 2).map((v) => v.toFixed(1))} (${desc.box?.type ?? "belt"} ${desc.box?.state ?? ""})`));
+    cells.forEach((c, i) => {
+      assert.ok(handed(c) > 0 || Math.abs((c.tex[2]! - c.tex[0]!) * (c.tex[5]! - c.tex[1]!) - (c.tex[4]! - c.tex[0]!) * (c.tex[3]! - c.tex[1]!)) < 0.6 || Math.max(Math.abs(c.tex[2]! - c.tex[0]!), Math.abs(c.tex[4]! - c.tex[0]!)) < 1, `a mirrored cell ${i} at tex ${c.tex.slice(0, 2).map((v) => v.toFixed(1))} (${desc.box?.type ?? "belt"} ${desc.box?.state ?? ""})`);
+    });
   }
 });
 

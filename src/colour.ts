@@ -93,7 +93,6 @@ export function inkOn(grounds: readonly Rgb[], candidates: readonly (Rgb | undef
 export const esc = (text: unknown): string => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 // Control characters and the marks that reorder text, kept out of anything that is drawn.
-// eslint-disable-next-line no-control-regex
 const CONTROL = new RegExp("[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]", "g");
 // What thread and type cannot set: invisible format characters (joiners, direction marks, the byte order mark, the soft hyphen), non-characters and
 // lone surrogates, colour pictures (emoji, flags, keycaps) and the scripts written right to left, which need shaping this package does not do.
