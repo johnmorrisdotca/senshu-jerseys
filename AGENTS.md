@@ -46,6 +46,11 @@ This repo is one of the family of John Morris's npm packages. The rules every pa
 | Release | `release.yml` → `reusable-release.yml`; trusted publisher entry: `release.yml` |
 | Hand-off project | `senshu-jerseys` |
 
+`pnpm lint` runs Biome with the shared Kazoku UI configuration. `pnpm typecheck` runs strict TypeScript.
+`pnpm test` runs Vitest, and `pnpm test:coverage` enforces the V8 coverage floors in `vitest.config.ts`.
+The line, branch, function and statement floors may only rise. `pnpm check` also builds and checks the packed package.
+`pnpm test:demo` runs Playwright on phone and desktop, including axe accessibility checks and screenshots compared in CI's Linux browser image.
+
 ## This repo
 
 Sports jerseys, kits, caps, helmets, banners and judogi as SVG strings, with a demo site. Rules true only here (the long form is `CONTRIBUTING.md`):

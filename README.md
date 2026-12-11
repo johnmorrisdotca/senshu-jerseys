@@ -711,9 +711,13 @@ Senshu Jerseys is one of forty-three packages, each made for the same site, each
 
 ```sh
 pnpm install
-pnpm check          # lint, types, tests, the build and the packed package
-pnpm test:demo      # the demo, played in a real browser at a phone's width and a desk's
+pnpm lint           # Biome
+pnpm check          # Biome, strict types, build, Vitest with V8 coverage floors, packed package
+pnpm test           # Vitest without coverage
+pnpm test:coverage  # Vitest with line, branch, function and statement floors
+pnpm test:demo      # Playwright on phone and desktop, with screenshots and axe
 pnpm test:readme    # the README's and the docs' examples, run against the built package
+pnpm test:usage     # the packed package in each framework, bundler and embed example
 pnpm dev            # the demo on http://127.0.0.1:7150/
 pnpm sheets         # contact sheets of every cut, pattern, cap, helmet and banner
 ```

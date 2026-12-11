@@ -17,7 +17,7 @@ class Bytes {
 }
 
 /** em 1000: gid 0 empty, 1 "A" a triangle, 2 "O" four off-curve points, 3 "É" the triangle moved 600 right and 0.5 as big. A space has an advance and no outline. */
-function tinyFont(cmap: "4" | "12" = "4", short = false): Uint8Array {
+function tinyFont(cmap: "4" | "4-array" | "12" = "4", short = false, compact = false): Uint8Array {
   const glyphs: Glyph[] = [
     { contours: [] },
     { contours: [[{ x: 0, y: 0, on: true }, { x: 500, y: 0, on: true }, { x: 250, y: 700, on: true }]] },
@@ -30,7 +30,12 @@ function tinyFont(cmap: "4" | "12" = "4", short = false): Uint8Array {
   const offsets: number[] = [];
   for (const g of glyphs) {
     offsets.push(glyf.b.length);
-    if ("parts" in g) {
+    if (compact && g === glyphs[1]) {
+      // A narrow A with an off-curve first point and two consecutive points along the baseline.
+      glyf.i16(1).i16(0).i16(0).i16(200).i16(700).u16(3).u16(0);
+      // Start, repeated positive byte deltas, then a negative byte delta and a two-byte y delta.
+      glyf.u8(0x30).u8(0x3b).u8(1).u8(0x03).u8(100).u8(100).u8(100).i16(700);
+    } else if ("parts" in g) {
       glyf.i16(-1).i16(0).i16(0).i16(0).i16(0);
       g.parts.forEach((p, i) => {
         const more = i < g.parts.length - 1 ? 0x20 : 0;
@@ -70,6 +75,14 @@ function tinyFont(cmap: "4" | "12" = "4", short = false): Uint8Array {
   if (cmap === "12") {
     sub.u16(12).u16(0).u32(16 + codes.length * 12).u32(0).u32(codes.length);
     for (const [c, g] of [...codes].sort((a, b) => a[0] - b[0])) sub.u32(c).u32(c).u32(g);
+  } else if (cmap === "4-array") {
+    // A through C use an explicit glyph array. The middle entry is unmapped.
+    sub.u16(4).u16(38).u16(0).u16(4).u16(4).u16(1).u16(0);
+    sub.u16(0x43).u16(0xffff).u16(0);
+    sub.u16(0x41).u16(0xffff);
+    sub.i16(1).i16(1);
+    sub.u16(4).u16(0);
+    sub.u16(1).u16(0).u16(2);
   } else {
     const segs = [...codes].sort((a, b) => a[0] - b[0]);
     const n = segs.length + 1;
@@ -82,7 +95,7 @@ function tinyFont(cmap: "4" | "12" = "4", short = false): Uint8Array {
     sub.i16(1);
     for (let i = 0; i < n; i++) sub.u16(0);
   }
-  const cm = new Bytes().u16(0).u16(1).u16(cmap === "12" ? 3 : 3).u16(cmap === "12" ? 10 : 1).u32(12);
+  const cm = new Bytes().u16(0).u16(1).u16(3).u16(cmap === "12" ? 10 : 1).u32(12);
   cm.b.push(...sub.b);
   const tables: [string, Bytes][] = [["cmap", cm], ["glyf", glyf], ["head", head], ["hhea", hhea], ["hmtx", hmtx], ["loca", loca], ["maxp", maxp]];
   const out = new Bytes().u32(0x00010000).u16(tables.length).u16(0).u16(0).u16(0);
@@ -102,6 +115,20 @@ test("a triangle is read, in a path of its own with its top left at 0 0 and the 
       assert.equal(r.d, "M0 70L50 70L25 0Z", `${cmap} ${short}`);
     }
   }
+});
+
+test("a format 4 glyph array applies the segment offset and leaves an unmapped character out", () => {
+  const font = tinyFont("4-array");
+  const round = fontToPath(tinyFont(), "O");
+  const composite = fontToPath(tinyFont(), "É");
+  assert.deepEqual(fontToPath(font, "A"), round);
+  assert.deepEqual(fontToPath(font, "C"), composite);
+  assert.deepEqual(fontToPath(font, "B"), { d: "", width: 0, height: 0, missing: ["B"] });
+});
+
+test("compact TrueType outlines expand repeated flags and start at the last on-curve point if the first is off-curve", () => {
+  const result = fontToPath(tinyFont("4", true, true), "A");
+  assert.deepEqual(result, { d: "M5 0Q-5 70 5 70L15 70Z", width: 15, height: 70, missing: [] });
 });
 
 test("the em box keeps a glyph's place on the line: its width is the advance, its height the em, and the baseline lies 88 down", () => {

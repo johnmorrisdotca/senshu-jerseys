@@ -31,7 +31,7 @@ Bug reports and ideas go in the
 - **The README's examples run**: `pnpm test:readme` runs every `js` block of the README and of `docs/` against the built
   package, and checks that the README names every export and that `docs/presets.md` is what the package makes (`pnpm presets:doc`).
 - **Option values and names are kebab case where they are words** (`"lace-up"`, `"full-arm"`).
-- **Needs Node 22 or later**; the tests run the TypeScript source with `node --test`, which needs 22.18 or later.
+- **Development needs Node 22.18 or later.** Some scripts run TypeScript directly in Node.
 - **Ports.** This package owns local ports 7150 to 7174 and nothing outside them. The demo's server is on 7150 (`scripts/dev.mjs`),
   the tests' on 7151 (`playwright.config.mjs`), the picture script's on 7152, and any other server or worktree takes 7153 and up.
   Check with `lsof -iTCP:<port> -sTCP:LISTEN` first, and stop a server by its process id, never by name.
@@ -49,9 +49,11 @@ for a change a user would notice, and for one to the repository alone.
 ## Commands
 
 ```sh
-pnpm check          # lint, types, tests, the build and the packed package
+pnpm lint           # Biome, using the shared Kazoku UI configuration
+pnpm check          # Biome, strict types, build, Vitest with coverage floors, packed package
+pnpm test:coverage  # V8 coverage for src/, written to coverage/
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry, bundle one item
-pnpm test:demo      # build the demo and play it in a real browser at a phone's width and a desk's
+pnpm test:demo      # build the demo, run Playwright on phone and desktop, compare screenshots and run axe
 pnpm test:readme    # run the examples of the README and of docs/ against the built package
 pnpm test:usage     # every way to use the package (CDN, ESM, Vite, webpack, React, Vue, Svelte, Angular, iframe, TypeScript, Node), built or run from the package as npm packs it
 pnpm docs:check     # the doc comments, the guides and their examples
@@ -63,6 +65,10 @@ pnpm screenshots    # the README's pictures, into docs/images
 pnpm sheets         # contact sheets of every cut, pattern, cap, helmet and banner
 pnpm dev            # the demo on http://127.0.0.1:7150/
 ```
+
+The screenshot baselines use the Linux x64 Playwright image pinned in `.github/workflows/ci.yml`. To update them after an intended visual change, run
+`TEST_PORT=7151 pnpm test:demo e2e/presentation.demo.mjs --project=chromium-phone --project=chromium-desk --update-snapshots=all`
+in that image. Check the port first and use your worktree's assigned port when applicable. Review the images before committing them.
 
 ## Versions, revisions and ids
 

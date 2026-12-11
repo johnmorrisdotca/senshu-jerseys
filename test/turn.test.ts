@@ -105,20 +105,41 @@ test("applyTurn moves the transforms of a frame that is already there, as the co
   assert.ok(calls.some(([k]) => k === "svgdata-yaw"));
 });
 
-// A container and a window with just what bindTurn uses, and a clock that only moves when the test says so.
-function fakeStage() {
+// DOM events and a clock that only moves when the test says so.
+function fakeStage(prefersReducedMotion = false) {
   let now = 0;
   let next: ((time: number) => void) | null = null;
   const win = {
-    matchMedia: () => ({ matches: false }),
+    matchMedia: () => ({ matches: prefersReducedMotion }),
     requestAnimationFrame: (callback: (time: number) => void) => { next = callback; return 1; },
     cancelAnimationFrame: () => { next = null; },
     performance: { now: () => now },
   };
-  const noOp = () => { /* This stage has no DOM listeners or child nodes. */ };
-  const doc = { defaultView: win, hidden: false, addEventListener: noOp, removeEventListener: noOp };
-  const container = { ownerDocument: doc, innerHTML: "", style: {}, clientWidth: 300, querySelector: () => null, setAttribute: noOp, addEventListener: noOp, removeEventListener: noOp, replaceChildren: noOp };
-  return { container: container as unknown as HTMLElement, frame(ms: number) { now += ms; const callback = next; next = null; callback?.(now); } };
+  const doc = Object.assign(new EventTarget(), { defaultView: win, hidden: false });
+  const attributes = new Map<string, string>();
+  const captured = new Set<number>();
+  const container = Object.assign(new EventTarget(), {
+    ownerDocument: doc,
+    innerHTML: "",
+    style: {},
+    clientWidth: 300,
+    querySelector: () => null,
+    setAttribute(name: string, value: string) { attributes.set(name, value); },
+    setPointerCapture(id: number) { captured.add(id); },
+    replaceChildren() { this.innerHTML = ""; },
+  });
+  return {
+    container: container as unknown as HTMLElement,
+    doc,
+    attributes,
+    captured,
+    frame(ms: number) {
+      now += ms;
+      const callback = next;
+      next = null;
+      callback?.(now);
+    },
+  };
 }
 
 test("the automatic turn goes counterclockwise by default and clockwise when asked, at the same speed, and the direction can change while it turns", () => {
@@ -220,4 +241,103 @@ test("the automatic turn waits while its container is out of sight and goes on w
   assert.equal(seen.length, 2);
   handle.destroy();
   assert.equal(gone, true);
+});
+
+test("the keyboard turns the focusable jersey, and updating it keeps the angle and changes its name", () => {
+  const { container, attributes, frame } = fakeStage();
+  const playing: boolean[] = [];
+  const handle = bindTurn(container, { cut: "hockey" }, { onPlay: (active) => playing.push(active) });
+  const key = (value: string, modifiers: KeyboardEventInit = {}) => {
+    const event = Object.assign(new Event("keydown", { cancelable: true }), { key: value, ...modifiers });
+    container.dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+
+  assert.equal(attributes.get("tabindex"), "0");
+  assert.equal(attributes.get("aria-roledescription"), "turntable");
+  assert.match(attributes.get("aria-label") ?? "", /hockey/i);
+  assert.equal(key("ArrowLeft", { ctrlKey: true }), false);
+  assert.equal(key("Enter"), false);
+  assert.equal(handle.yaw(), 0);
+  assert.equal(key("ArrowLeft", { shiftKey: true }), true);
+  assert.equal(handle.yaw(), -45);
+  assert.equal(key("ArrowRight"), true);
+  assert.equal(handle.yaw(), -30);
+
+  handle.update({ cut: "soccer", number: 10 });
+  assert.match(attributes.get("aria-label") ?? "", /soccer.*number 10/i);
+  assert.match(container.innerHTML, /data-yaw="-30"/);
+  assert.equal(key("Home"), true);
+  assert.equal(handle.yaw(), 0);
+  assert.equal(key(" "), true);
+  frame(50);
+  assert.equal(handle.yaw(), 2);
+  assert.equal(key("Spacebar"), true);
+  frame(50);
+  assert.equal(handle.yaw(), 2);
+  assert.deepEqual(playing, [true, false]);
+
+  handle.destroy();
+  handle.destroy();
+  handle.update({ cut: "baseball" });
+  assert.equal(container.innerHTML, "");
+  assert.equal(key("Home"), false);
+  assert.equal(handle.yaw(), 2);
+});
+
+test("dragging pauses the automatic turn until the pointer is released or cancelled", () => {
+  const { container, captured, frame } = fakeStage();
+  const handle = bindTurn(container, {}, { autoPlay: true });
+  const pointer = (type: string, x: number, button = 0, pointerType = "mouse") => {
+    container.dispatchEvent(Object.assign(new Event(type), { pointerType, button, clientX: x, pointerId: 1 }));
+  };
+
+  pointer("pointerdown", 50, 2);
+  pointer("pointermove", 200);
+  frame(50);
+  assert.equal(captured.size, 0);
+  assert.equal(handle.yaw(), 2);
+
+  pointer("pointerdown", 50, 0, "touch");
+  assert.ok(captured.has(1));
+  pointer("pointermove", 200, 0, "touch");
+  assert.equal(handle.yaw(), 92);
+  frame(50);
+  assert.equal(handle.yaw(), 92);
+  pointer("pointercancel", 200, 0, "touch");
+  frame(50);
+  assert.equal(handle.yaw(), 94);
+
+  pointer("pointerdown", 200);
+  pointer("pointermove", 50);
+  pointer("pointerup", 50);
+  assert.equal(handle.yaw(), 4);
+  handle.destroy();
+});
+
+test("reduced motion starts still, and hiding the page pauses a requested turn without a jump", () => {
+  const stage = fakeStage(true);
+  const handle = bindTurn(stage.container, {}, { autoPlay: true, yaw: 30 });
+  stage.frame(50);
+  assert.equal(handle.playing(), false);
+  assert.equal(handle.yaw(), 30);
+
+  handle.play();
+  stage.frame(50);
+  assert.equal(handle.yaw(), 32);
+  stage.doc.hidden = true;
+  stage.doc.dispatchEvent(new Event("visibilitychange"));
+  stage.frame(5_000);
+  assert.equal(handle.yaw(), 32);
+  stage.doc.hidden = false;
+  stage.doc.dispatchEvent(new Event("visibilitychange"));
+  stage.frame(50);
+  assert.equal(handle.yaw(), 34);
+  handle.destroy();
+
+  const forced = fakeStage(true);
+  const override = bindTurn(forced.container, {}, { autoPlay: true, force: true });
+  forced.frame(50);
+  assert.equal(override.yaw(), 2);
+  override.destroy();
 });
