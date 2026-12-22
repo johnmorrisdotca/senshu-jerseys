@@ -28,7 +28,21 @@
     "zero-dependencies",
     "browser",
     "node",
-    "itsutsu"
+    "itsutsu",
+    "ice-hockey",
+    "american-football",
+    "handball",
+    "judo",
+    "judogi",
+    "karate",
+    "belt",
+    "lineup",
+    "jersey-number",
+    "ユニフォーム",
+    "ジャージ",
+    "背番号",
+    "柔道衣",
+    "スポーツ"
   ],
   "homepage": "https://johnmorrisdotca.github.io/senshu-jerseys/",
   "repository": {
