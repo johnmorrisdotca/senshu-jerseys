@@ -53,6 +53,9 @@ test("the searches by construction match how the uniform is drawn", () => {
   assert.ok(all(found("サッカー ストライプ"), "football-kit"));
   assert.ok(all(found("football kit"), "football-kit"));
   assert.ok(all(found("Toronto Maple Leafs away"), "away"));
+  assert.ok(found("サッカー").every((preset) => !preset.id.startsWith("ref:") || preset.id.startsWith("ref:soccer-")));
+  assert.ok(found("basketball referee").some((preset) => preset.id === "ref:nba-modern"));
+  assert.ok(all(found("ホッケー"), "hockey-sweater"));
   assert.deepEqual(found("zzzx-no-such-kind"), []);
 });
 

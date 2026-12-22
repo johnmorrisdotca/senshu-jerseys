@@ -26,11 +26,11 @@ interface TagDefinition {
  */
 export const TAGS = [
   { id: "uniform", en: "Uniform", ja: "ユニフォーム", reading: "ゆにふぉーむ", fr: "Uniforme", search: { en: ["uniforms"], ja: ["ユニホーム"], fr: ["uniformes", "tenue"] } },
-  { id: "jersey", en: "Jersey", ja: "ジャージ", reading: "じゃーじ", fr: "Maillot", parent: "uniform", search: { en: ["jerseys", "shirt", "shirts"], ja: ["シャツ"], fr: ["maillots"] } },
-  { id: "hockey-sweater", en: "Hockey sweater", ja: "ホッケーのユニフォーム", reading: "ほっけーのゆにふぉーむ", fr: "Chandail de hockey", parent: "jersey", search: { en: ["hockey", "hockey sweaters", "hockey jersey", "hockey jerseys", "hockey uniform", "hockey uniforms"], ja: ["アイスホッケー", "ホッケージャージ"], fr: ["chandails de hockey"] } },
+  { id: "jersey", en: "Jersey", ja: "ジャージ", reading: "じゃーじ", fr: "Maillot", parent: "uniform", search: { en: ["jerseys", "shirt", "shirts"], ja: ["シャツ"], fr: ["maillots", "chandail", "chandails"] } },
+  { id: "hockey-sweater", en: "Hockey sweater", ja: "ホッケーのユニフォーム", reading: "ほっけーのゆにふぉーむ", fr: "Chandail de hockey", parent: "jersey", search: { en: ["hockey", "hockey sweaters", "hockey jersey", "hockey jerseys", "hockey uniform", "hockey uniforms"], ja: ["ホッケー", "アイスホッケー", "ホッケージャージ"], fr: ["chandails de hockey"] } },
   { id: "baseball-jersey", en: "Baseball jersey", ja: "野球のユニフォーム", reading: "やきゅうのゆにふぉーむ", fr: "Chandail de baseball", parent: "jersey", search: { en: ["baseball", "baseball jerseys", "baseball uniform", "baseball uniforms"], ja: ["野球", "やきゅう"], fr: ["chandails de baseball"] } },
   { id: "basketball-jersey", en: "Basketball jersey", ja: "バスケットボールのユニフォーム", reading: "ばすけっとぼーるのゆにふぉーむ", fr: "Maillot de basketball", parent: "jersey", search: { en: ["basketball", "basketball jerseys", "basketball uniform", "basketball uniforms"], ja: ["バスケ", "バスケットボール"], fr: ["maillots de basketball"] } },
-  { id: "football-jersey", en: "Football jersey", ja: "アメフトのユニフォーム", reading: "あめふとのゆにふぉーむ", fr: "Chandail de football", parent: "jersey", search: { en: ["football", "american football", "canadian football", "football jerseys", "football uniform", "football uniforms"], ja: ["アメフト", "アメリカンフットボール"], fr: ["chandails de football"] } },
+  { id: "football-jersey", en: "Football jersey", ja: "アメフトのユニフォーム", reading: "あめふとのゆにふぉーむ", fr: "Chandail de football", parent: "jersey", search: { en: ["football", "american football", "canadian football", "football jerseys", "football uniform", "football uniforms"], ja: ["アメフト", "アメリカンフットボール", "カナディアンフットボール"], fr: ["chandails de football"] } },
   { id: "football-kit", en: "Football kit", ja: "サッカーのユニフォーム", reading: "さっかーのゆにふぉーむ", fr: "Maillot de soccer", parent: "jersey", search: { en: ["soccer", "football kits", "football shirt", "football shirts", "soccer kit", "soccer kits", "soccer jersey", "soccer jerseys", "soccer shirt", "soccer shirts"], ja: ["サッカー"], fr: ["maillots de soccer"] } },
   { id: "rugby-shirt", en: "Rugby shirt", ja: "ラグビーのジャージ", reading: "らぐびーのじゃーじ", fr: "Maillot de rugby", parent: "jersey", search: { en: ["rugby", "rugby shirts", "rugby jersey", "rugby jerseys"], ja: ["ラグビー"], fr: ["maillots de rugby"] } },
   { id: "officials", en: "Officials' shirt", ja: "審判のシャツ", reading: "しんぱんのしゃつ", fr: "Chandail d'officiel", parent: "jersey", search: { en: ["officials", "referee", "referees", "umpire", "umpires"], ja: ["審判", "しんぱん"], fr: ["arbitre", "arbitres"] } },
@@ -39,7 +39,7 @@ export const TAGS = [
   { id: "alternate", en: "Alternate", ja: "サードユニフォーム", reading: "さーどゆにふぉーむ", fr: "Troisième maillot", search: { en: ["alt", "third", "third jersey", "alternate jersey"], ja: ["オルタネート"], fr: ["troisième chandail"] } },
   { id: "striped", en: "Striped", ja: "縞模様", reading: "しまもよう", fr: "Rayé", search: { en: ["stripes", "stripe"], ja: ["ストライプ", "縞"], fr: ["rayures", "rayée"] } },
   { id: "vertical-striped", en: "Vertical stripes", ja: "縦縞", reading: "たてじま", fr: "Rayures verticales", parent: "striped", search: { en: ["vertically striped"], ja: ["縦じま"], fr: ["rayé à la verticale"] } },
-  { id: "hooped", en: "Hooped", ja: "横縞", reading: "よこじま", fr: "Cerclé", parent: "striped", search: { en: ["hoops"], ja: ["横じま", "ボーダー"], fr: ["cerceaux", "cerclée"] } },
+  { id: "hooped", en: "Hooped", ja: "横縞", reading: "よこじま", fr: "Cerclé", parent: "striped", search: { en: ["hoop", "hoops"], ja: ["横じま", "ボーダー"], fr: ["cerceaux", "cerclée"] } },
   { id: "pinstriped", en: "Pinstriped", ja: "ピンストライプ", reading: "ぴんすとらいぷ", fr: "Fines rayures", parent: "striped", search: { en: ["pinstripes", "pinstripe"], ja: ["細い縦縞"], fr: ["rayures fines"] } },
   { id: "trim-stripes", en: "Sleeve or hem stripes", ja: "袖や裾のライン", reading: "そでやすそのらいん", fr: "Bandes aux manches ou à la taille", parent: "striped", search: { en: ["sleeve stripes", "hem stripes"], ja: ["袖のライン", "裾のライン"], fr: ["bandes aux manches"] } },
   { id: "chest-band", en: "Chest band", ja: "胸の帯", reading: "むねのおび", fr: "Bande à la poitrine", search: { en: ["chest bands", "chest stripe"], ja: ["胸のライン"], fr: ["bande de poitrine"] } },
@@ -70,6 +70,8 @@ export type UniformTag = Definition["id"];
 const byId: ReadonlyMap<string, Definition> = new Map(TAGS.map((tag) => [tag.id, tag]));
 
 const CUT_TAGS: Partial<Record<CutId, UniformTag>> = { hockey: "hockey-sweater", baseball: "baseball-jersey", basketball: "basketball-jersey", football: "football-jersey", soccer: "football-kit", rugby: "rugby-shirt" };
+// Officials of other sports than soccer are drawn in the soccer cut too.
+const BASKETBALL_OFFICIALS = /^ref:(nba|wnba|fiba|euroleague|nbl|ncaa-basketball)/;
 const WAY_TAGS: Readonly<Record<string, UniformTag>> = { home: "home", away: "away", alt: "alternate", third: "alternate" };
 
 /** Whether stripes as a preset writes them show: a count over none, bands with a colour in them, or shrinking stripes; `standard` is what the cut wears when the preset says nothing. */
@@ -107,7 +109,8 @@ export function presetTags(preset: Preset): UniformTag[] {
     if (definition !== undefined && "parent" in definition) add(definition.parent);
   };
   add("jersey");
-  const sport = CUT_TAGS[cut];
+  const borrowed = preset.league === "ref" && cut === "soccer" && !preset.id.startsWith("ref:soccer-");
+  const sport = !borrowed ? CUT_TAGS[cut] : BASKETBALL_OFFICIALS.test(preset.id) ? "basketball-jersey" : undefined;
   if (sport !== undefined) add(sport);
   if (preset.league === "ref") add("officials");
   const way = WAY_TAGS[preset.way.split(" ")[0] ?? ""];
