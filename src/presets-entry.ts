@@ -18,6 +18,10 @@ import type { Preset } from "./presets/core.ts";
 export { decode, defineLeague } from "./presets/core.ts";
 export type { Preset, PresetRevision, RevisionsFile, Row, Teams } from "./presets/core.ts";
 export { RENAMED_IDS } from "./presets/renamed.ts";
+export { presetTagCounts, presetTags, TAGS } from "./presetTags.ts";
+export type { UniformTag } from "./presetTags.ts";
+export { findPresets } from "./presetFind.ts";
+export type { FindPresetsOptions } from "./presetFind.ts";
 
 /**
  * The leagues in the order a page lists them: `id` is the module's name.

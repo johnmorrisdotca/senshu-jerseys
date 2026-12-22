@@ -664,11 +664,13 @@ function filterWall() {
   if (!wallBuilt) return;
   const { PRESETS, LEAGUES } = presetsApi;
   const word = ui.wq.trim().toLowerCase();
+  // Beside the words of a preset: the names of the kinds of uniform.
+  const found = new Set(word === "" ? [] : presetsApi.findPresets(PRESETS, word).map((p) => p.id));
   let matched = 0;
   let shown = 0;
   const idOf = new Map(LEAGUES.flatMap((l) => l.presets.map((p) => [p.id, l.id])));
   for (const li of $("wallgrid").children) {
-    const ok = (ui.wl === "all" || idOf.get(li.dataset.id) === ui.wl) && (ui.we === "all" || li.dataset.era === ui.we) && (word === "" || li.dataset.search.includes(word));
+    const ok = (ui.wl === "all" || idOf.get(li.dataset.id) === ui.wl) && (ui.we === "all" || li.dataset.era === ui.we) && (word === "" || li.dataset.search.includes(word) || found.has(li.dataset.id));
     if (ok) matched++;
     const visible = ok && matched <= wallLimit;
     li.hidden = !visible;
@@ -831,7 +833,7 @@ async function loadPresets() {
   try {
     const mod = await import("./dist/presets-entry.js");
     const byId = new Map(mod.PRESETS.map((p) => [p.id, p]));
-    presetsApi = { PRESETS: mod.PRESETS, LEAGUES: mod.LEAGUES, byId };
+    presetsApi = { PRESETS: mod.PRESETS, LEAGUES: mod.LEAGUES, findPresets: mod.findPresets, byId };
     usePresets(mod.PRESETS);
   } catch {
     $("wall-count").textContent = "";
