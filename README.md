@@ -590,6 +590,8 @@ More than fifteen hundred uniforms of one team in one era, each written as a sho
 
 Apart from the real teams, `presets/hockey-styles` holds twelve original national hockey styles, home and away, each with a layout of its own and made to be personalised (`personalStyle`): see [national styles](./docs/hockey-styles.md), and [national layouts](./docs/national.md) for each country's own mark or flag in eight arrangements (`national: "canada:diagonal"`).
 
+`findPresets`, `presetTags`, `presetTagCounts` and `TAGS` find presets by kind, such as pinstripes or lace-up, in English, Japanese or French: [find a uniform by kind](./docs/tags.md) ([日本語](./docs/tags.ja.md)).
+
 The four `presets/hockey-patterns` sweaters show the shrinking sleeve bands, the sawtooth sleeves and the pointed yoke ([hockey patterns](./docs/hockey-patterns.md)).
 
 <p align="center">
