@@ -6,10 +6,13 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-23
+
 - Presets can be found by kind: `findPresets` searches by team, years, way or kind in English, Japanese and French, and `TAGS`, `presetTags` and `presetTagCounts` give the kinds (all in `/presets`). The demo's preset search uses it.
 - Adopted Biome and Vitest with coverage floors. Added Playwright screenshot and axe accessibility checks for the demo.
 - The demo pages now show a shared page heading, home link and data credits. The iframe shows compact credits. The demo and documentation use kazoku-ui 1.3.
 - The Uniforms intro, the designer's view label and the judogi guide describe the 1.3 gestures (a drag turns, the wheel moves a zoomed view) instead of a sideways scroll.
+- The README is a short front page in English and Japanese, and the detail is in guides in both languages.
 
 ## [1.2.0] - 2026-12-06
 
