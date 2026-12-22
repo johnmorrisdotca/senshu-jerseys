@@ -519,6 +519,7 @@ console.log(embedCode(options, "iframe").includes("embed.html?cut=rugby")); // t
 | `kitMatchup`, `kitClash`, `jerseyLineup`, `formationRows` | Two kits face to face, whether they clash, a formation of shirts (tucked under each other with `overlap`), and the rows a formation means. |
 | `useEmblems` | Plug in an emblem renderer so that `crest` can be an id. |
 | `usePresets`, `presetOf`, `presetOptions`, `loadedPresets`, `decode`, `defineLeague` | Load presets, find one, and read or write a preset's one-line spec. |
+| `findPresets`, `presetTags`, `presetTagCounts`, `TAGS` (from `/presets`) | Presets by kind, team or years, the kinds of one, how many there are of each, and the kinds themselves: [find a uniform by kind](./docs/tags.md). |
 | `embedCode`, `EMBED_KINDS`, `SITE`, `CDN` | The text that puts a jersey in a page: element, iframe, module, SVG or data address. |
 | `OPTION_ATTRIBUTES`, `attributesFromOptions`, `optionsFromAttributes`, `jerseyToParams`, `jerseyFromParams` | Options as attributes and as a query. |
 | `CUT_IDS`, `CUTS`, `COLLAR_IDS`, `SLEEVE_IDS`, `BADGE_IDS`, `PATTERN_IDS`, `TEXT_ANGLE_IDS`, `YOKE_IDS`, `CLOSURE_IDS`, `VIEW_IDS`, `LOOK_IDS`, `ARCH_IDS`, `PATCH_IDS`, `CHEST_KINDS`, `LANGUAGE_IDS` | The lists of what an option may be, and each cut's measures. |
