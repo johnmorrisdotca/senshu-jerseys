@@ -732,7 +732,7 @@ pnpm sheets         # contact sheets of every cut, pattern, cap, helmet and bann
 
 ## Credits
 
-Drawn for this package by John Morris. The team presets record facts from public sources: see [NOTICE.md](./NOTICE.md) and [docs/references.md](./docs/references.md).
+Drawn for this package by the package's author. The team presets record facts from public sources: see [NOTICE.md](./NOTICE.md) and [docs/references.md](./docs/references.md).
 
 ## Licence
 
