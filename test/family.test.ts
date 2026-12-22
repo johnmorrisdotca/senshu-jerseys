@@ -55,6 +55,6 @@ test("the README's family is the block the shared writer makes, under a heading 
   assert.notEqual(block, null, "README.md has no family markers");
   assert.equal(block, writer.familyReadmeBlock(id));
   assert.equal(readme.split("<!-- family:start").length - 1, 1);
-  assert.match(readme, /\n#{2,3} The family\n+<!-- family:start/);
+  assert.match(readme, /\n#{2,3} The family(?: \/ [^\n]+)?\n+<!-- family:start/);
   for (const one of template.FAMILY) assert.equal((block ?? "").split(`](${template.familyRepo(one.id)})`).length - 1, 1, one.id);
 });

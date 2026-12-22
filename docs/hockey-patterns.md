@@ -29,4 +29,4 @@ const back = renderJersey({ ...presetOptions("hockey:shrinking-bands-2026-away")
 console.log(front.includes("<svg"), back.includes("<svg")); // true true
 ```
 
-The options behind each preset are in [the sleeves page](./sleeves.md) and [the README](../README.md#cuffs-diagonal-text-and-wide-arm-bands), so the same bands and teeth can go on any colours, and every preset is listed with its colours in [the presets](./presets.md).
+The options behind each preset are in [the sleeves page](./sleeves.md) and [the drawing guide](guides/drawing-jerseys.md#cuffs-diagonal-text-and-wide-arm-bands), so the same bands and teeth can go on any colours, and every preset is listed with its colours in [the presets](./presets.md).
