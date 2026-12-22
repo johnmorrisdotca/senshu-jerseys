@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/senshu-jerseys",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Senshu Jerseys 選手 — Sports jerseys and judogi as SVG for JavaScript: hockey, baseball, basketball, football, soccer, rugby and handball cuts, sweaters, kits, caps, helmets and retired-number banners, front and back, in stripes, hoops, halves and pinstripes, with numbers and names drawn as vectors, optional 2.5D turning and a custom element. Zero dependencies.",
   "keywords": [
     "jersey",
@@ -28,7 +28,21 @@
     "zero-dependencies",
     "browser",
     "node",
-    "itsutsu"
+    "itsutsu",
+    "ice-hockey",
+    "american-football",
+    "handball",
+    "judo",
+    "judogi",
+    "karate",
+    "belt",
+    "lineup",
+    "jersey-number",
+    "ユニフォーム",
+    "ジャージ",
+    "背番号",
+    "柔道衣",
+    "スポーツ"
   ],
   "homepage": "https://johnmorrisdotca.github.io/senshu-jerseys/",
   "repository": {

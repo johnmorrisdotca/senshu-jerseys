@@ -1,4 +1,4 @@
-// The docs are single-language (CONTRIBUTING.md, "Docs pages are single-language"): an English page has no Japanese outside code, a Japanese page
+// The docs other than the README are single-language (CONTRIBUTING.md, "Docs pages are single-language"): an English page has no Japanese outside code, a Japanese page
 // (`<name>.ja.md`, or a guide's twin in `docs/guides/ja/`) has no English prose outside code, and the two of a pair link to each other at the top. What is allowed to be otherwise is
 // listed in ALLOWED, each with its reason; an entry that no longer applies fails, so the list cannot go stale.
 import assert from "node:assert/strict";
@@ -12,13 +12,8 @@ type Allowed = { file: string; reason: string; both?: boolean; quoted?: string[]
 const ALLOWED: Allowed[] = [
   {
     file: "README.md",
-    between: ["<!-- family:start", "<!-- family:end -->"],
-    reason: "The shared kazoku-family-readme command lists each sibling package with its Japanese name, a proper noun.",
-  },
-  {
-    file: "README.md",
-    quoted: ["<sub>選手</sub>", "選手, せんしゅ"],
-    reason: "The package's own name in Japanese, in the title and once in the section that says what the name means.",
+    both: true,
+    reason: "The README is the front page in both languages: every heading carries both, and every paragraph is in English and then in Japanese.",
   },
   {
     file: "docs/guides/ja/troubleshooting.md",

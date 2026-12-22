@@ -3,7 +3,7 @@
 // names itself through its `exports`, so this is the built package in this checkout), and run. A block's `console.log(x); // 4`
 // says what it prints, and the comment lines that end a block say what the block printed: both are compared with the output.
 // Flags on the fence: `no-run` does not run the block, `no-check` skips it (an excerpt). Every export of the package must be
-// named in the README. A block that fails is named by its page and line.
+// named in the README or the API guide. A block that fails is named by its page and line.
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -66,12 +66,12 @@ for (const [file, text] of pages) {
 }
 console.log(`${ran} examples run, ${failed} failed`);
 
-// Every export of the package is in the README.
-const readme = pages[0][1];
+// Every export of the package is in the README or the API guide.
+const readme = pages[0][1] + readFileSync(join(root, "docs", "guides", "api-and-theming.md"), "utf8");
 const lib = await import(new URL("../dist/index.js", import.meta.url).href);
 const missing = Object.keys(lib).filter((name) => !new RegExp(`\\b${name}\\b`).test(readme));
 if (missing.length > 0) {
   failed++;
-  console.error(`FAIL the README does not name these exports: ${missing.join(", ")}`);
-} else console.log(`ok   the README names every export (${Object.keys(lib).length})`);
+  console.error(`FAIL neither the README nor the API guide names these exports: ${missing.join(", ")}`);
+} else console.log(`ok   the README or the API guide names every export (${Object.keys(lib).length})`);
 process.exit(failed > 0 ? 1 : 0);
