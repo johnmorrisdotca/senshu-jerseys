@@ -21,7 +21,7 @@ console.log(front.includes("Football jersey, number 12, front")); // true
 console.log(back.includes("Football jersey, number 12, back")); // true
 ```
 
-### 柄、襟、線
+### 柄、襟、縞
 
 ```js
 import { renderJersey } from "@johnmorrisdotca/senshu-jerseys";
@@ -87,9 +87,9 @@ console.log(renderJersey({ cut: "soccer", crest: "crest:shield" }).includes("<im
 useEmblems(undefined);
 ```
 
-### プリセット：チームの色と線
+### プリセット：チームの色と縞
 
-プリセットは、あるチームのある年代の色、線の配置、ヨーク、襟、番号の色と、分かる場合は合わせるパンツ、靴下、ヘルメットを持っています。紋章、ロゴ、頭文字のマーク、ロゴ文字、スポンサーのマークは描きません。リーグを読み込んでから、id でプリセットを使います。
+プリセットは、あるチームのある年代の色、縞の配置、ヨーク、襟、番号の色と、分かる場合は合わせるパンツ、靴下、ヘルメットを持っています。紋章、ロゴ、頭文字のマーク、ロゴ文字、スポンサーのマークは描きません。リーグを読み込んでから、id でプリセットを使います。
 
 ```js
 import { renderJersey, usePresets, presetOptions } from "@johnmorrisdotca/senshu-jerseys";
@@ -135,7 +135,7 @@ console.log(renderJersey({ ...set, kit: true }) === renderKit(set)); // true
 
 ### ジャージを回す
 
-`jerseyFrame` は、ある角度のジャージです。0 は正面、90 は生地の厚みが見える横、180 は背面です。`bindTurn` は入れ物を回せるようにします。
+`jerseyFrame` は、ある角度のジャージです。0 は正面、90 は生地の厚みが見える真横、180 は背面です。`bindTurn` は入れ物を回せるようにします。
 
 ```js
 import { jerseyFrame } from "@johnmorrisdotca/senshu-jerseys/turn";

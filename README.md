@@ -35,7 +35,7 @@ Hockey, baseball, basketball, football, soccer, rugby and handball cuts in strip
 - **Games and cards** that need a jersey with a number, front and back, that turns.
   <br>**ゲームやカード**。番号があり、正面と背面があって、回るジャージが必要なときに使えます。
 - **Pages that care about weight**: the drawing is about 19 kB gzipped, the turn about 14 kB more, and a league of presets about 5 kB; the package says `sideEffects` only for the element's registration.
-  <br>**ページの軽さを大事にする方**。描画は gzip で約 19 kB、回転は約 14 kB の追加、1リーグ分のプリセットは約 5 kB です。`sideEffects` があるのは、要素の登録だけです。
+  <br>**ページの軽さを大事にする方**。描画は gzip で約 19 kB、回転は約 14 kB の追加、1リーグ分のプリセットは約 5 kB です。副作用があると `sideEffects` で宣言しているのは、要素の登録だけです。
 
 ## In 30 seconds / 30秒で使う
 
@@ -123,11 +123,11 @@ console.log(front.includes("Football jersey, number 12, front")); // true
 console.log(back.includes("Football jersey, number 12, back")); // true
 ```
 
-### Presets: a team's colours and stripes / プリセット：チームの色と線
+### Presets: a team's colours and stripes / プリセット：チームの色と縞
 
 A preset holds a team's colours, stripe layout, yoke, collar and number colours for one era, and the matching pants, socks and helmet where they are known. It never draws a crest, a logo, a monogram, a wordmark or a sponsor's mark. Load a league, then use a preset by its id.
 
-プリセットは、あるチームのある年代の色、線の配置、ヨーク、襟、番号の色と、分かる場合は合わせるパンツ、靴下、ヘルメットを持っています。紋章、ロゴ、頭文字のマーク、ロゴ文字、スポンサーのマークは描きません。リーグを読み込んでから、id でプリセットを使います。
+プリセットは、あるチームのある年代の色、縞の配置、ヨーク、襟、番号の色と、分かる場合は合わせるパンツ、靴下、ヘルメットを持っています。紋章、ロゴ、頭文字のマーク、ロゴ文字、スポンサーのマークは描きません。リーグを読み込んでから、id でプリセットを使います。
 
 ```js
 import { renderJersey, usePresets, presetOptions } from "@johnmorrisdotca/senshu-jerseys";
@@ -146,7 +146,7 @@ console.log(MLB.some((p) => p.team === "Houston Astros")); // true
 
 `jerseyFrame` is the jersey at one angle: 0 is the front, 90 an edge where the cloth's thickness shows, 180 the back. `bindTurn` makes a container turn.
 
-`jerseyFrame` は、ある角度のジャージです。0 は正面、90 は生地の厚みが見える横、180 は背面です。`bindTurn` は入れ物を回せるようにします。
+`jerseyFrame` は、ある角度のジャージです。0 は正面、90 は生地の厚みが見える真横、180 は背面です。`bindTurn` は入れ物を回せるようにします。
 
 ```js
 import { jerseyFrame } from "@johnmorrisdotca/senshu-jerseys/turn";
@@ -160,11 +160,11 @@ console.log(frames[2].includes('data-yaw="90"')); // true
 
 More than fifteen hundred uniforms of one team in one era, each written as a short line of colours and stripes and read into `renderJersey`'s options: [docs/presets.md](./docs/presets.md) lists every one with its id. They reproduce **colours and stripe patterns only, with no logos or crests**: no club crest, logo, monogram, wordmark or sponsor mark is drawn, and the chest stays empty or takes your own `crest`. That holds for defunct teams too, whose marks are still owned and sold today. Where a uniform's identity is mostly its chest mark, the preset still reads by its colours and stripes.
 
-1500を超える、あるチームのある年代のユニフォームを、色と線の短い1行で書き、`renderJersey` のオプションに読み込みます。[docs/presets.md](./docs/presets.md) に id つきの一覧があります。再現するのは**色と縞の柄だけで、ロゴや紋章はありません**。クラブの紋章、ロゴ、頭文字のマーク、ロゴ文字、スポンサーのマークは描かず、胸は空けておくか、自分の `crest` を置きます。消滅したチームも同じで、そのマークは今も権利者がいて販売されています。胸のマークが主な特徴のユニフォームでも、色と縞でプリセットとして分かります。
+1500を超える、あるチームのある年代のユニフォームを、色と縞の短い1行で書き、`renderJersey` のオプションに読み込みます。[docs/presets.md](./docs/presets.md) に id つきの一覧があります。再現するのは**色と縞の柄だけで、ロゴや紋章はありません**。クラブの紋章、ロゴ、頭文字のマーク、ロゴ文字、スポンサーのマークは描かず、胸は空けておくか、自分の `crest` を置きます。消滅したチームも同じで、そのマークは今も権利者がいて販売されています。胸のマークが主な特徴のユニフォームでも、色と縞でプリセットとして分かります。
 
 `findPresets`, `presetTags`, `presetTagCounts` and `TAGS` find presets by kind, such as pinstripes or lace-up, in English, Japanese or French: [find a uniform by kind](./docs/tags.md) ([日本語](./docs/tags.ja.md)).
 
-`findPresets`、`presetTags`、`presetTagCounts`、`TAGS` で、ピンストライプや編み上げの襟などの種類からプリセットを探せます。英語、日本語、フランス語が使えます。[種類からユニフォームを探す](./docs/tags.ja.md)（[日本語](./docs/tags.ja.md)）。
+`findPresets`、`presetTags`、`presetTagCounts`、`TAGS` で、ピンストライプや編み上げの襟などの種類からプリセットを探せます。英語、日本語、フランス語が使えます。[種類からユニフォームを探す](./docs/tags.ja.md)をご覧ください。
 
 ## Guides / ガイド
 

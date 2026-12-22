@@ -26,7 +26,7 @@ description: すべての関数とオプションと、スタイルごとの色�
 | `CUT_NAMES`, `PATTERN_NAMES` | 英語、日本語、フランス語の名前。 |
 | `NATIONAL_COUNTRIES`, `NATIONAL_LAYOUTS`, `NATIONAL_DIRECTIONS`, `NATIONAL_NAMES` | 12の国、8つの国別の配置、斜めの名前が流れる向き（`down`、`up`）、各国が胸に置く言葉：[国別の配置](../../national.md)。 |
 | `FIT_IDS`, `cutSpec` | 型（`mens`、`womens`）と、その型の寸法の表：[メンズとレディースの型](../../fit.md)。 |
-| `HELMET_KINDS`, `HELMET_MARKS`, `BANNER_SHAPES`, `BANNER_KINDS`, `TITLE_BANNER_KINDS`, `logoHref`, `yearLines` | ヘルメット、そのマーク、バナーの形、天井から下げる型か吊るす型、優勝ペナントかガーデンフラッグ、呼び出し側のロゴの確認、優勝年の行分け。 |
+| `HELMET_KINDS`, `HELMET_MARKS`, `BANNER_SHAPES`, `BANNER_KINDS`, `TITLE_BANNER_KINDS`, `logoHref`, `yearLines` | ヘルメット、そのマーク、バナーの形、天井から下げる型か、竿から吊るす型、優勝ペナントかガーデンフラッグ、呼び出し側のロゴの確認、優勝年の行分け。 |
 | `contrast`, `readColour` | 2色のコントラスト比と、文字列から読む色。 |
 | `JERSEY_WIDTH`, `JERSEY_HEIGHT`, `jerseyBox`, `VERSION` | 身頃の 200 × 232 の単位、形を描く枠（袖が身頃より外に出る形では少し広くなります）、パッケージのバージョン。 |
 

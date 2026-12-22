@@ -36,7 +36,7 @@ console.log(judogiCheck({ size: "170" }).ok); // true
 console.log(renderJudogi({ colour: "white", mode: "jacket" }).includes("<svg")); // true
 ```
 
-帽子（3文字まで）とバナーには、呼び出し側の文字が入ります。優勝バナーは、表彰名、都市、クラブ、年を、ジャージの縫いつけ文字ではなく、幅の狭いスポーツ書体（SVG の `<text>`）で組みます。ヘルメット、帽子、バナーが、チームのマークを自分で描くことはありません。下げるバナーや優勝バナーにロゴが出るのは、呼び出し側が渡した場合だけです。トロフィーと指輪は [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) にあります。
+帽子（3文字まで）とバナーには、自分で指定した文字を入れられます。優勝バナーは、表彰名、都市、クラブ、年を、ジャージの縫いつけ文字ではなく、幅の狭いスポーツ書体（SVG の `<text>`）で組みます。ヘルメット、帽子、バナーが、チームのマークを自分で描くことはありません。下げるバナーや優勝バナーにロゴが出るのは、呼び出し側が渡した場合だけです。トロフィーと指輪は [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) にあります。
 
 ## 2つのキットと選手の並び
 
