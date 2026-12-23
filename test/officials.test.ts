@@ -13,7 +13,7 @@ const count = (svg: string, text: string): number => svg.split(text).length - 1;
 // A drawing's ids come from a hash of its options, so two drawings are compared with them taken out.
 const plain = (svg: string): string => svg.replace(/sj[a-z0-9]{4,8}/g, "sj");
 
-test("the officials' presets include every look asked for, keyed ref:...", () => {
+test("the officials' presets cover the listed sports and eras with distinct ref: IDs", () => {
   for (const id of [
     "ref:nhl-modern-referee", "ref:nhl-modern-linesman", "ref:nhl-modern-referee-zip", "ref:nhl-modern-linesman-zip", "ref:nhl-1950s-candy",
     "ref:nba-classic", "ref:nba-modern", "ref:nfl", "ref:cfl", "ref:ncaa-football",
