@@ -13,9 +13,15 @@ const zoomText = (page) => page.locator("kazoku-view-controls").evaluate((el) =>
 // One slider stands for the axis the chips name; the tilt and roll sliders stay in the tree, hidden, and hold the values the address keeps.
 test.beforeEach(({ page }) => page.addInitScript(() => { try { window.localStorage.setItem("kazoku-view-controls", "advanced"); } catch { /* a page with no storage */ } }));
 
+// A press of an axis starts the turn as well, so the turn is stopped before a slider is set.
+const chooseAxis = async (page, name) => {
+  await vc(page, name).click();
+  await vc(page, "play").click();
+  await expect(vc(page, "play")).toHaveAttribute("aria-pressed", "false");
+};
 /** Choose an axis chip, then set the one slider: the angle by default, the tilt after the Tilt chip. */
 const setAxis = async (page, axis, degrees) => {
-  await vc(page, axis === "tilt" ? "axisTilt" : "axisAngle").click();
+  await chooseAxis(page, axis === "tilt" ? "axisTilt" : "axisAngle");
   await vc(page, "yaw").fill(String(degrees));
 };
 
@@ -227,7 +233,7 @@ test("the tilt slider tips the view by up to 30 degrees and the address keeps it
   await page.goto(page.url());
   await expect(vc(page, "tilt")).toHaveValue("30");
   expect(await attr(page, "data-tilt")).toBe(-30);
-  await vc(page, "axisTilt").click();
+  // The address keeps the axis too, so the one slider still stands for the tilt.
   await expect(vc(page, "yaw")).toHaveValue("30");
 });
 
@@ -655,7 +661,7 @@ test("at 1x every piece fits the view with a margin at every angle and tilt, ext
     await expect(page.locator("#judo-stage canvas")).toBeVisible();
     for (const tilt of [-30, 0, 30]) {
       await setAxis(page, "tilt", tilt);
-      await vc(page, "axisAngle").click();
+      await chooseAxis(page, "axisAngle");
       for (const yaw of [-179, -135, -90, -45, 0, 45, 90, 135, 179]) {
         await vc(page, "yaw").fill(String(yaw));
         await inside(`${mode} yaw ${yaw} tilt ${tilt}`);

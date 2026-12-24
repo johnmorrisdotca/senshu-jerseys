@@ -10,9 +10,15 @@ const vc = (page, name) => page.locator(`kazoku-view-controls ${PARTS[name]}`);
 const yawOf = (page) => page.locator("#uni-stage canvas").getAttribute("data-yaw").then(Number);
 
 // The controls open at their basic level (the angle, Auto-turn and the zoom): these tests use the rest (Front and the pan pad), which a reader has asked for with More, and the controls remember that.
+// A press of an axis starts the turn as well, so the turn is stopped before a slider is set.
+const chooseAxis = async (page, name) => {
+  await vc(page, name).click();
+  await vc(page, "play").click();
+  await expect(vc(page, "play")).toHaveAttribute("aria-pressed", "false");
+};
 // One slider stands for the axis the chips name: the angle by default, the tilt after the Tilt chip.
 const setAxis = async (page, axis, degrees) => {
-  await vc(page, axis === "tilt" ? "axisTilt" : "axisAngle").click();
+  await chooseAxis(page, axis === "tilt" ? "axisTilt" : "axisAngle");
   await vc(page, "yaw").fill(String(degrees));
 };
 test.beforeEach(({ page }) => page.addInitScript(() => { try { window.localStorage.setItem("kazoku-view-controls", "advanced"); } catch { /* a page with no storage */ } }));
@@ -278,7 +284,7 @@ test("at 1x every garment, in every display and with the longest belt ends, fits
       await expect(page.locator("#uni-stage canvas")).toBeVisible();
       for (const tilt of [-30, 0, 30]) {
         await setAxis(page, "tilt", tilt);
-        await vc(page, "axisAngle").click();
+        await chooseAxis(page, "axisAngle");
         for (const yaw of [-179, 0, 90]) {
           await vc(page, "yaw").fill(String(yaw));
           await inside(page, `${garment} ${show} yaw ${yaw} tilt ${tilt}`);
