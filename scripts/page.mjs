@@ -19,14 +19,14 @@ const CREDITS = {
 function withFamily(html, texts, credits = CREDITS) {
   return html
     .replace("<!--family:head-->", familyHead({ id, title: pageTitle(texts.en, "en"), description: texts.en.description }))
-    .replace("<!--family:header-->", familyHeader({ id }))
+    .replace("<!--family:header-->", familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }))
     .replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true }))
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
     .replace("<!--frame:credits-->", pageCreditsHtml(credits, { href: NOTICE }))
     .replace("<!--family:footer-->", familyFooter({ id }))
     .replace(
       /<!--family:scripts ([\w.-]+)-->/,
-      (_, script) => `<script>${FAMILY_SCRIPT}</script>\n<script>window.senshuLanguage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)}, onChange: function (lang) { window.dispatchEvent(new CustomEvent("senshu-language", { detail: lang })); } });</script>\n<script type="module">import "./kazoku-ui/language-picker/define.js"; import "./kazoku-ui/theme-switch/define.js"; import "./kazoku-ui/menu/define.js"; import "./kazoku-ui/page-frame/define.js";</script>${script === "none" ? "" : `\n<script type="module" src="${script}"></script>`}`,
+      (_, script) => `<script>${FAMILY_SCRIPT}</script>\n<script>window.senshuLanguage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)}, onChange: function (lang) { window.dispatchEvent(new CustomEvent("senshu-language", { detail: lang })); } });</script>\n<script>(function () { var link = document.querySelector('header [data-say="pageDocs"]'); var set = function (lang) { link.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html"); }; set(window.senshuLanguage.lang); window.addEventListener("senshu-language", function (event) { set(event.detail); }); })();</script>\n<script type="module">import "./kazoku-ui/language-picker/define.js"; import "./kazoku-ui/theme-switch/define.js"; import "./kazoku-ui/menu/define.js"; import "./kazoku-ui/page-frame/define.js";</script>${script === "none" ? "" : `\n<script type="module" src="${script}"></script>`}`,
     );
 }
 
