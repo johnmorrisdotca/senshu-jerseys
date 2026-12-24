@@ -118,3 +118,6 @@ header .name a { white-space: nowrap; }
 .fields input { width: 100%; }
 .controls .fields input.fam-field { width: 100%; }
 @media (min-width: 900px) { .builder { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); } }
+/* The narrowest phones: the Japanese links stay in one row, and the words get the room of the longer language. */
+@media (max-width: 359px) { header nav { gap: 6px 2px; } header nav a { padding: 0; min-width: 24px; font-size: .8rem; } }
+@media (max-width: 339px) { header .intro { min-height: 9.5rem; } }
