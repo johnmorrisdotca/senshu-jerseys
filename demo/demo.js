@@ -9,12 +9,13 @@ import { embedSnippet } from "./kazoku-ui/embed-panel/index.js";
 import { saveImage } from "./kazoku-ui/save-image/index.js";
 import { giRow, keepRow, rowOptions } from "./giRow.js";
 import { canTurn, DEFAULT_SIZE, KINDS, LABELS, panelCode, pictureOf, SIZES } from "./embedPanel.js";
-import { WORDS } from "./words.js";
+import { BACKGROUND_JA, WAY_JA, WORDS } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const lang = () => window.senshuLanguage?.lang ?? "en";
 const say = (key) => WORDS[lang()][key] ?? WORDS.en[key] ?? key;
+const wayName = (way) => (lang() === "ja" ? (WAY_JA[way] ?? way) : way);
 
 // ----- The state: the jersey's options as attributes (the same words as <senshu-jersey>), and the page's own choices.
 const DEFAULTS = { cut: "hockey", body: "#c8102e", trim: "#f4f0e4", accent: "#1b2a6b", number: "23", name: "Morris", "name-arch": "arched", view: "front", look: "cloth", pattern: "solid" };
@@ -573,7 +574,6 @@ const panel = $("embed-panel");
 const here = new URL(".", location.href).href;
 const NOTE_KEYS = { html: "embedElementNote", iframe: "embedIframeNote", module: "embedModuleNote", svg: "embedSvgNote", data: "embedDataNote" };
 panel.kinds = KINDS;
-panel.labels = LABELS;
 panel.sizes = SIZES;
 panel.kind = KINDS.includes(ui.et) ? ui.et : "html";
 panel.size = SIZES.includes(Number(ui.es)) ? Number(ui.es) : DEFAULT_SIZE;
@@ -641,7 +641,7 @@ function buildWall() {
       observer.unobserve(li);
       const p = presetsApi.byId.get(li.dataset.id);
       if (p === undefined) continue;
-      li.querySelector(".wsvg").innerHTML = renderJersey({ ...p.options, view: "front", size: 100, look: "cloth", title: `${p.team}, ${p.years}, ${p.way}` });
+      li.querySelector(".wsvg").innerHTML = renderJersey({ ...p.options, view: "front", size: 100, look: "cloth", title: `${p.team}, ${p.years}, ${wayName(p.way)}` });
     }
   }, { rootMargin: "400px" });
   const frag = document.createDocumentFragment();
@@ -650,10 +650,10 @@ function buildWall() {
     const b = el("button", { type: "button", class: "wcard", "data-testid": "wcard", title: say("tryThis"), onclick: () => { applyPreset(p.id); location.hash = "#try"; $("try").scrollIntoView(); } },
       el("span", { class: "wsvg" }),
       el("span", { class: "wname", text: lang() === "ja" ? p.ja : p.team }),
-      el("span", { class: "wyears", text: `${p.years} · ${p.way}` }));
+      el("span", { class: "wyears", text: `${p.years} · ${wayName(p.way)}` }));
     li.append(b);
     li.dataset.era = eraOf(p);
-    li.dataset.search = `${p.team} ${p.ja} ${p.years} ${p.way} ${p.id}`.toLowerCase();
+    li.dataset.search = `${p.team} ${p.ja} ${p.years} ${p.way} ${WAY_JA[p.way] ?? ""} ${p.id}`.toLowerCase();
     frag.append(li);
   }
   grid.append(frag);
@@ -782,11 +782,11 @@ function buildOfficials() {
   grid.replaceChildren();
   list.forEach((p, i) => {
     const li = el("li", { "data-id": p.id, "data-sport": sportOf(p.id) });
-    const svg = renderJersey({ ...p.options, view: "both", number: 4 + ((i * 11) % 90), name: MADE_UP[i % MADE_UP.length], size: 104, look: "cloth", title: `${p.team}, ${p.years}, ${p.way}` });
+    const svg = renderJersey({ ...p.options, view: "both", number: 4 + ((i * 11) % 90), name: MADE_UP[i % MADE_UP.length], size: 104, look: "cloth", title: `${p.team}, ${p.years}, ${wayName(p.way)}` });
     const b = el("button", { type: "button", class: "wcard ocard", "data-testid": "ocard", title: say("tryThis"), onclick: () => { applyPreset(p.id); location.hash = "#try"; $("try").scrollIntoView(); } },
       el("span", { class: "osvg" }),
       el("span", { class: "wname", text: lang() === "ja" ? p.ja : p.team }),
-      el("span", { class: "wyears", text: `${p.years} · ${p.way}` }));
+      el("span", { class: "wyears", text: `${p.years} · ${wayName(p.way)}` }));
     b.querySelector(".osvg").innerHTML = svg;
     li.append(b);
     grid.append(li);
@@ -811,7 +811,7 @@ function fillPresetSelects() {
   const { LEAGUES } = presetsApi;
   const groups = () => LEAGUES.map((l) => {
     const g = el("optgroup", { label: leagueName(l.id) });
-    for (const p of l.presets) g.append(el("option", { value: p.id, text: `${lang() === "ja" ? p.ja : p.team}, ${p.years}, ${p.way}` }));
+    for (const p of l.presets) g.append(el("option", { value: p.id, text: `${lang() === "ja" ? p.ja : p.team}, ${p.years}, ${wayName(p.way)}` }));
     return g;
   });
   const fill = (id, first) => {
@@ -953,7 +953,13 @@ $("embed-download").addEventListener("click", () => {
   saveImage(new globalThis.DOMParser().parseFromString(embedCode(options(), "svg"), "image/svg+xml").documentElement, { format: "svg", name: "senshu-jersey", inlineStyles: false });
 });
 
+/** What has no data-say: the panel's own tab and the backgrounds' names. */
+function sayRest() {
+  panel.labels = lang() === "ja" ? { ...LABELS, data: say("tabData") } : LABELS;
+  for (const option of $("background").options) if (option.value !== "") option.textContent = lang() === "ja" ? BACKGROUND_JA[option.value] : option.value;
+}
 function everything() {
+  sayRest();
   buildControls();
   render();
   drawRafters();
@@ -970,6 +976,7 @@ function everything() {
 }
 window.addEventListener("senshu-language", everything);
 
+sayRest();
 buildControls();
 render();
 paintBackground();

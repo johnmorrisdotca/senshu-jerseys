@@ -6,6 +6,9 @@ export const WORDS = {
     name: "Senshu (選手, せんしゅ) is Japanese for a player or an athlete.",
     nameLink: "The name",
     pageDocs: "Docs",
+    builderBack: "← The demo", builderHeading: "Build a jersey, copy the code", builderLede: "Choose what you want and the jersey is drawn here by the package. The code under it puts the same jersey in a page.",
+    builderStart: "Getting started", builderArchitecture: "Architecture", builderJudogi: "The judogi designer", builderPanelCredit: "Drawings by Senshu Jerseys (MIT). Every jersey is drawn for this package.", tabData: "Data URI",
+    "palette_Red and navy": "Red and navy", "palette_Blue and white": "Blue and white", "palette_Green and gold": "Green and gold", "palette_Black and orange": "Black and orange", "palette_Sky and white": "Sky and white",
     pageApi: "API",
     foot: "Jerseys as SVG, with no dependencies.",
     navLabel: "Sections",
@@ -127,6 +130,9 @@ export const WORDS = {
     name: "選手（せんしゅ）は、競技に出る人です。",
     nameLink: "名前について",
     pageDocs: "ドキュメント",
+    builderBack: "← デモに戻る", builderHeading: "ジャージを作ってコードをコピー", builderLede: "好きな設定を選ぶと、パッケージがここにジャージを描きます。下のコードを使うと、同じジャージをページに組み込めます。",
+    builderStart: "はじめに", builderArchitecture: "アーキテクチャ", builderJudogi: "柔道着デザイナー", builderPanelCredit: "図はSenshu Jerseys（MIT）のものです。ジャージはすべてこのパッケージのために描いたものです。", tabData: "データURI",
+    "palette_Red and navy": "赤と紺", "palette_Blue and white": "青と白", "palette_Green and gold": "緑と金", "palette_Black and orange": "黒とオレンジ", "palette_Sky and white": "水色と白",
     pageApi: "API",
     foot: "ジャージをSVGで描きます。依存パッケージはありません。",
     navLabel: "セクション",
@@ -149,7 +155,7 @@ export const WORDS = {
     frontText: "胸の文字", frontTextAngle: "文字の形", textAngle_straight: "まっすぐ", textAngle_arch: "アーチ", "textAngle_diagonal-up": "右上がり", "textAngle_diagonal-down": "右下がり", cuffs: "袖口", frontNumber: "胸の番号", patch: "パッチ", patch_none: "なし",
     armbands: "腕章", pocket: "胸ポケット", badge: "バッジの位置", badge_none: "なし", badge_round: "丸", badge_shield: "盾型", badge_square: "四角", protector: "プロテクター", chestLeft: "胸（着用者の左）", chestRight: "胸（着用者の右）", chest_none: "なし", chest_C: "C", chest_A: "A", chest_patch: "パッチ", chest_flag: "旗", sleeveNumbers: "袖の番号", sn_off: "なし", sn_both: "両袖", sn_left: "着用者の左", sn_right: "着用者の右", sleevePatch: "袖のパッチ", sleeveSize: "袖の番号の大きさ", sleeveAt: "袖の上下の位置", sleeveAround: "腕まわりの位置", sleeveStripes: "袖のライン", hemStripes: "裾のライン", chestBand: "胸の横帯", kit: "ユニフォーム一式", crest: "エンブレム", crest_none: "なし", crest_ring: "輪", crest_star: "星", crest_diamond: "ひし形",
     on: "あり", off: "なし",
-    turn: "回転", angle: "角度", tilt: "傾き (Tilt)", background: "背景", backgroundNone: "なし", backgroundHint: "ステージの後ろに表示する画像です。プレビュー専用で、パッケージが描くジャージには影響しません。", play: "自動で回す", pause: "一時停止", reverse: "逆回転", front: "正面に戻す", volume: "立体", compare: "比較", flatLabel: "平面（回る一枚の布）", volLabel: "立体（回る服）", viewsLabel: "固定の向き", viewFront: "正面", viewLeft: "左側面", viewBack: "背面", viewRight: "右側面", viewThree: "斜め", turnBoth: "両面を同時に表示しています。回すには「前」か「後ろ」を選んでください。",
+    turn: "回転", angle: "角度", tilt: "傾き", background: "背景", backgroundNone: "なし", backgroundHint: "ステージの後ろに表示する画像です。プレビュー専用で、パッケージが描くジャージには影響しません。", play: "自動で回す", pause: "一時停止", reverse: "逆回転", front: "正面に戻す", volume: "立体", compare: "比較", flatLabel: "平面（回る一枚の布）", volLabel: "立体（回る服）", viewsLabel: "固定の向き", viewFront: "正面", viewLeft: "左側面", viewBack: "背面", viewRight: "右側面", viewThree: "斜め", turnBoth: "両面を同時に表示しています。回すには「前」か「後ろ」を選んでください。",
     stylesTitle: "アイスホッケー代表スタイル12種",
     stylesText: "各国の色を使った12種類のオリジナルデザインです（ホームとアウェイ）。タップして試し、名前・背番号・色を自分で変えられます。色と配置だけで、紋章・メーカーのマークは描いていません。国のマークと旗は下の「国別レイアウト」で選べます。",
     nationalTitle: "国別レイアウト", nationalText: "どの国も8種類のレイアウトで、その国のマークと旗を大きく描きます。胸の四分の一、斜めに切る、中央、アーチ、ぎざぎざ、階段文字、横文字、旗全面です。マークは簡単な形で、協会の紋章ではありません。ホームとアウェイは上のボタンで切り替わります。タップして試せます。", nationalLayouts: "レイアウト",
@@ -243,4 +249,37 @@ export const WORDS = {
     judoExportSvg: "SVGを保存", judoExportPng: "PNGを保存",
     judoOk: "このサイズは、引用したIJFの長さの数値に合っています", judoOkKarate: "このサイズは、引用したWKFの長さの数値に合っています",
   },
+};
+
+// The Japanese of the names the package holds in English only: a preset's kind of uniform, the real belts and their systems, and the backgrounds.
+export const WAY_JA = {
+  home: "ホーム", away: "アウェー", third: "サード", red: "赤", white: "白", alt: "別デザイン", blue: "青", black: "黒", orange: "オレンジ", purple: "紫", gold: "金", navy: "紺", yellow: "黄", green: "緑", burgundy: "えんじ", teal: "青緑", sunday: "日曜日用", powder: "水色（パウダーブルー）", brown: "茶", grey: "灰色", aqua: "アクア",
+  referee: "レフェリー", "referee zip": "レフェリー（ジップ襟）", linesman: "ラインズマン", "linesman zip": "ラインズマン（ジップ襟）", classic: "クラシック", modern: "現代", "summer league": "サマーリーグ", men: "男子", women: "女子", college: "大学", "high school": "高校", lime: "ライム", coral: "コーラル", cyan: "シアン", turquoise: "ターコイズ", "navy polo": "紺のポロ", plate: "プロテクター", "light blue": "水色", postseason: "ポストシーズン", boys: "少年", girls: "少女",
+};
+export const SYSTEM_JA = {
+  "Judo Canada kyu": "柔道カナダの級", "British Judo Mon grades": "英国柔道のモン級", "Junior bars at each end": "少年の帯の両端の線", "Junior stripes at both ends": "少年の帯の両端の線（赤）", "AJJF women's black belt (Japan)": "女子の黒帯（日本、AJJF）", "Jiu-jitsu kids' belts": "柔術の子どもの帯", "Degree stripes on a tip": "先端の段の線",
+  "Karate kyu and dan bars (a lead, style by style)": "空手の級と段の線（流派により異なります）", "ITF colour belts with tips": "ITFの色帯（先端の色つき）", "ITF black belts (degree in gold Roman numerals)": "ITFの黒帯（段は金のローマ数字）", "Kukkiwon poom belt (junior black belt)": "国技院の品帯（少年の黒帯）", "Taekwondo dan bars (a lead)": "テコンドーの段の線（一例）",
+};
+const BELT_PRESET_JA = {
+  "half-white-yellow": "白黄帯（6歳以上）", "half-yellow-orange": "黄橙帯（5歳以上）", "half-orange-green": "橙緑帯（4歳以上）", "half-green-blue": "緑青帯（3歳以上）", "half-blue-brown": "青茶帯（2歳以上）",
+  "bars-white-3": "両端に白い線3本（10歳未満）", "bars-white-2": "両端に白い線2本（10〜13歳）", "bars-white-1": "両端に白い線1本（13〜16歳）", "stripes-red-2": "両端に赤い線2本（少年）", "womens-black-white-line": "女子の黒帯（白線）",
+  "kids-centre-white": "子ども：色帯の中央に白い線", "kids-centre-black": "子ども：色帯の中央に黒い線", "kids-centre-black-yellow": "子ども：黄帯の中央に黒い線", "tip-black-degrees-3": "黒い先端に白い段の線3本", "tip-red-degrees-3": "赤い先端に白い段の線3本",
+  "itf-gup-blue-red": "ITF：青帯、赤い先端（3級）", "itf-gup-red-black": "ITF：赤帯、黒い先端（1級）", poom: "品帯：黒と赤を縦に二分", "wt-dan-bars-3": "テコンドー：黒帯、金の線3本（3段）",
+};
+const MON_COLOURS = { yellow: "黄", orange: "橙", green: "緑", blue: "青", brown: "茶" };
+
+/** A real belt's name in Japanese: the numbered grades from their parts, the rest from the table. */
+export function beltPresetJa(preset) {
+  const number = Number(preset.id.split("-").at(-1));
+  if (preset.id.startsWith("mon-")) return `モン${number}級：${MON_COLOURS[preset.belt]}帯に赤い線${((number - 4) % 3) + 1}本`;
+  if (preset.id.startsWith("karate-brown-")) return `空手：茶帯、黒い線${number}本（${4 - number}級）`;
+  if (preset.id.startsWith("karate-dan-")) return `空手：黒帯、金の線${number}本（${number}段）`;
+  if (preset.id.startsWith("itf-senior-")) return `ITF：黒帯（${number}段）`;
+  if (preset.id.startsWith("itf-junior-")) return `ITF：少年の黒帯（${number}段）`;
+  return BELT_PRESET_JA[preset.id] ?? preset.label;
+}
+
+export const BACKGROUND_JA = {
+  midnight: "真夜中", crimson: "深紅", royal: "ロイヤルブルー", emerald: "エメラルド", pitch: "サッカー場", ice: "氷", hardwood: "木の床", infield: "内野", turf: "人工芝", "ball-panels": "ボール柄", swirl: "渦巻き", waves: "波", glow: "光",
+  floodlights: "照明塔", confetti: "紙吹雪", carbon: "カーボン", aurora: "オーロラ", sunburst: "放射状の光", chevrons: "山形模様", halftone: "網点", argyle: "アーガイル", contour: "等高線", stardust: "星くず", mesh: "色のぼかし", spotlight: "スポットライト",
 };
