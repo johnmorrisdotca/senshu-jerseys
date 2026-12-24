@@ -26,6 +26,10 @@
       import "./kazoku-ui/page-frame/define.js";
       const frame = document.getElementById("frame");
       const q = new URLSearchParams(location.search);
+      if (q.get("lang") === "ja") {
+        document.documentElement.lang = "ja";
+        document.title = "Senshu Jerseys の埋め込み";
+      }
       const options = { ...jerseyFromParams(q), size: 400 };
       const turn = q.get("turn");
       // `volume=1` draws the shirt as a garment with depth, and `yaw` stops it at an angle (0 the front, 90 the wearer's right side, 180 the back).
