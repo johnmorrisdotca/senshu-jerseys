@@ -94,13 +94,13 @@ header .intro { flex: 1 1 0; min-height: 6.75rem; }
 header .name a { white-space: nowrap; }
 @media (max-width: 999px) { header .intro { flex-basis: 100%; min-height: 5.25rem; } }
 @media (max-width: 799px) { header .intro { min-height: 7rem; } }
-@media (max-width: 429px) { header .intro { min-height: 9.5rem; } }
+@media (max-width: 429px) { header .intro { min-height: 8rem; } }
 @media (max-width: 480px) { header nav a { padding: 0 2px; } }
 /* On a phone the page opens on the turning jersey and its controls: a shorter header, and the sentence under "Try it" is left for the desk. */
 @media (max-width: 899px) {
   main { padding-top: 12px; }
   header { margin-bottom: 6px; gap: 4px 12px; }
-  header nav { gap: 6px 8px; }
+  header nav { gap: 6px clamp(4px, 5vw - 14px, 8px); }
   #try-h { margin: 6px 0 6px; }
   #try > p { display: none; }
 }

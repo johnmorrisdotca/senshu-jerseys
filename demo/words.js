@@ -123,8 +123,8 @@ export const WORDS = {
     judoOk: "This size meets the cited IJF length facts", judoOkKarate: "This size meets the cited WKF length facts",
   },
   ja: {
-    pitch: "ジャージ、ユニフォーム、キャップ、ヘルメット、永久欠番バナーをSVGで描きます。前も後ろも描けます。",
-    name: "選手（せんしゅ）は、競技に出る人のことです。",
+    pitch: "ジャージの前と後ろ、キャップ、ヘルメット、永久欠番バナーをSVGで描きます。",
+    name: "選手（せんしゅ）は、競技に出る人です。",
     nameLink: "名前について",
     pageDocs: "ドキュメント",
     pageApi: "API",
