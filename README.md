@@ -197,6 +197,8 @@ More pages: [judogi](./docs/judogi.md), [presets](./docs/presets.md), [turning](
 
 ほかのページ：[柔道衣](./docs/judogi.md)、[プリセット](./docs/presets.md)、[回転](./docs/turning.md)、[参考資料](./docs/references.md)（英語のみ）。
 
+<a name="the-name"></a>
+
 ## The name / 名前の由来
 
 Senshu (選手, せんしゅ) is Japanese for a player or an athlete: the person who wears the shirt.
