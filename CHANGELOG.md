@@ -6,6 +6,9 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- The builder page has the family's header, footer and look, and both languages.
+- With Japanese chosen, the demo now says the kinds of uniform, the real belts and their systems, the backgrounds and the embed page in Japanese.
+
 ## [1.3.0] - 2026-12-23
 
 - Presets can be found by kind: `findPresets` searches by team, years, way or kind in English, Japanese and French, and `TAGS`, `presetTags` and `presetTagCounts` give the kinds (all in `/presets`). The demo's preset search uses it.

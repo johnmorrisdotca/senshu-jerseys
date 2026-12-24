@@ -21,3 +21,11 @@ test("a choice redraws the jersey and rewrites the code", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test("with Japanese chosen, the builder says its rows and the panel in Japanese", async ({ page }) => {
+  await page.goto("/builder.html?lang=ja");
+  await page.waitForSelector('body[data-ready="true"]');
+  await expect(page.locator('[data-choice="view"] button')).toHaveText(["前", "後ろ", "両面"]);
+  await expect(page.locator('[data-choice="pattern"] button').first()).toHaveText("無地");
+  await expect(page.locator('#embed-panel button[data-kind="data"]')).toHaveText("データURI");
+});

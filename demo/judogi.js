@@ -13,7 +13,7 @@ import { clamp, fillView, oneAtATime, paced, viewSize } from "./judogiView.js";
 import { createAddressState } from "./kazoku-ui/address-state/index.js";
 import { saveImage } from "./kazoku-ui/save-image/index.js";
 import "./kazoku-ui/view-controls/define.js";
-import { WORDS } from "./words.js";
+import { beltPresetJa, SYSTEM_JA, WORDS } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
 const bar = $("judo-bar");
@@ -618,11 +618,11 @@ function rows() {
     preset.append(first);
     for (const sys of [...new Set(BELT_PRESETS.map((p) => p.system))]) {
       const group = document.createElement("optgroup");
-      group.label = sys;
+      group.label = lang() === "ja" ? SYSTEM_JA[sys] : sys;
       for (const p of BELT_PRESETS.filter((q) => q.system === sys)) {
         const opt = document.createElement("option");
         opt.value = p.id;
-        opt.textContent = p.label;
+        opt.textContent = lang() === "ja" ? beltPresetJa(p) : p.label;
         group.append(opt);
       }
       preset.append(group);

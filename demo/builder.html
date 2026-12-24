@@ -1,58 +1,35 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <!--frame:head-->
-  <style>
-    :root { color-scheme: light dark; --bg: #f6f4ee; --ink: #10151b; --muted: #434b54; --card: #fff; --line: #b9b3a3; --accent: #1f5fa8; --tab: #10151b; --tab-ink: #fff; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #0d1218; --ink: #f6f3ea; --muted: #bcc3cb; --card: #18212a; --line: #475463; --accent: #7fb2ee; --tab: #f6f3ea; --tab-ink: #0d1218; } }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; }
-    main { max-width: 1100px; margin: 0 auto; padding: 12px 16px 32px; }
-    kazoku-page-header, kazoku-page-credits { --kazoku-ink: var(--ink); --kazoku-surface: var(--card); --kazoku-line: var(--line); --kazoku-accent: var(--accent); }
-    h1 { font-size: 1.6rem; margin: 0 0 4px; }
-    p { margin: 0 0 10px; max-width: 70ch; }
-    .lede, .note { color: var(--muted); }
-    a { color: var(--accent); }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
-    @media (min-width: 900px) { .layout { grid-template-columns: 320px minmax(0, 1fr); align-items: start; } .controls { position: sticky; top: 8px; } }
-    .controls { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
-    .row { margin: 0 0 8px; }
-    .row b { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 3px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chips button { font: inherit; font-size: .9rem; font-weight: 700; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
-    .chips button[aria-pressed="true"] { border-color: var(--tab); background: var(--tab); color: var(--tab-ink); }
-    .chips button.swatch { display: inline-flex; gap: 0; padding: 0; width: 64px; overflow: hidden; }
-    .chips button.swatch i { flex: 1; align-self: stretch; }
-    .fields { display: flex; gap: 8px; }
-    .fields label { display: grid; gap: 2px; font-size: .8rem; color: var(--muted); flex: 1; }
-    .fields input { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; min-height: 44px; width: 100%; }
-    .stage { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; justify-items: center; min-height: 260px; overflow-x: auto; }
-    .stage svg { max-width: 100%; height: auto; }
-  </style>
+  <!--family:head-->
+  <link rel="stylesheet" href="family.css" />
+  <link rel="stylesheet" href="demo.css" />
 </head>
 <body>
-  <main>
-    <!--frame:header-->
-    <p><a href="./">← The demo</a></p>
-    <h1>Build a jersey, copy the code</h1>
-    <p class="lede">Choose what you want and the jersey is drawn here by the package. The code under it puts the same jersey in a page.</p>
-    <div class="layout">
-      <div class="controls" id="controls" data-testid="controls"></div>
-      <div>
-        <div class="stage" id="stage" data-testid="stage"></div>
-        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size no-preview docs-href="docs/"></kazoku-embed-panel>
-        <p class="note" style="margin-top:12px"><a href="https://github.com/johnmorrisdotca/senshu-jerseys/blob/main/docs/guides/getting-started.md">Getting started</a> · <a href="https://github.com/johnmorrisdotca/senshu-jerseys/blob/main/docs/guides/architecture.md">Architecture</a> · <a href="./judogi.html">The judogi designer</a> · <a href="./uniforms.html">Uniforms</a></p>
-      </div>
+<main>
+  <!--family:header-->
+  <!--frame:header-->
+  <p><a href="./" data-say="builderBack">← The demo</a></p>
+  <h2 data-say="builderHeading">Build a jersey, copy the code</h2>
+  <p data-say="builderLede">Choose what you want and the jersey is drawn here by the package. The code under it puts the same jersey in a page.</p>
+  <section class="fam-panels builder">
+    <div class="fam-panel controls" id="controls" data-testid="controls"></div>
+    <div class="fam-panel">
+      <div class="stage" id="stage" data-testid="stage"></div>
+      <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size no-preview docs-href="docs/"></kazoku-embed-panel>
+      <p class="builder-links"><a href="https://github.com/johnmorrisdotca/senshu-jerseys/blob/main/docs/guides/getting-started.md" data-say="builderStart">Getting started</a> · <a href="https://github.com/johnmorrisdotca/senshu-jerseys/blob/main/docs/guides/architecture.md" data-say="builderArchitecture">Architecture</a> · <a href="./judogi.html" data-say="builderJudogi">The judogi designer</a> · <a href="./uniforms.html" data-say="uniformsTitle">Uniforms</a></p>
     </div>
-    <!--frame:credits-->
-  </main>
+  </section>
+  <!--family:unreviewed-->
+  <!--frame:credits-->
+  <!--family:footer-->
+</main>
+<!--family:scripts none-->
   <script type="module">
     // The builder: the cut, the pattern, the colours, the look and the view are rows of buttons, the number and the name two fields; the jersey is drawn by the package's own build beside this
     // page, and the code under it is what `embedCode` writes for the same options. Nothing is sent or stored.
     import { CUT_IDS, CUT_NAMES, LOOK_IDS, PATTERN_IDS, PATTERN_NAMES, VIEW_IDS, attributesFromOptions, embedCode, jerseyToParams, renderJersey } from "./dist/index.js";
+    import { WORDS } from "./words.js";
     import "./kazoku-ui/embed-panel/define.js";
     import "./kazoku-ui/page-frame/define.js";
     import { embedSnippet } from "./kazoku-ui/embed-panel/index.js";
@@ -66,11 +43,11 @@
       "Sky and white": ["#6cace4", "#ffffff", "#1c2c5b"],
     };
     const CHOICES = {
-      cut: { label: "Cut", values: CUT_IDS, name: (id) => CUT_NAMES[id].en, default: "hockey" },
-      pattern: { label: "Pattern", values: PATTERN_IDS, name: (id) => PATTERN_NAMES[id].en, default: "stripes" },
-      palette: { label: "Colours", values: Object.keys(PALETTES), swatch: true, default: "Red and navy" },
-      look: { label: "Style", values: LOOK_IDS, default: "cloth" },
-      view: { label: "View", values: VIEW_IDS, default: "both" },
+      cut: { label: "cut", values: CUT_IDS, name: (id) => CUT_NAMES[id][lang()], default: "hockey" },
+      pattern: { label: "pattern", values: PATTERN_IDS, name: (id) => PATTERN_NAMES[id][lang()], default: "stripes" },
+      palette: { label: "colours", values: Object.keys(PALETTES), swatch: true, default: "Red and navy" },
+      look: { label: "look", values: LOOK_IDS, name: (id) => (lang() === "ja" ? say(`look_${id}`) : id), default: "cloth" },
+      view: { label: "view", values: VIEW_IDS, name: (id) => (lang() === "ja" ? say(`view_${id}`) : id), default: "both" },
     };
     const state = Object.fromEntries(Object.entries(CHOICES).map(([key, one]) => [key, one.default]));
     state.number = "9";
@@ -78,6 +55,8 @@
     const query = new URLSearchParams(location.search);
     for (const [key, one] of Object.entries(CHOICES)) if (one.values.includes(query.get(key))) state[key] = query.get(key);
     const $ = (id) => document.getElementById(id);
+    const lang = () => (document.documentElement.lang === "ja" ? "ja" : "en");
+    const say = (key) => WORDS[lang()][key] ?? key;
     const options = () => {
       const out = { cut: state.cut, colors: PALETTES[state.palette], pattern: state.pattern, look: state.look, view: state.view };
       if (/^\d{1,2}$/.test(state.number)) out.number = Number(state.number);
@@ -87,9 +66,7 @@
     const api = { embedSnippet, embedCode, attributesFromOptions };
     const panel = $("embed-panel");
     panel.kinds = KINDS;
-    panel.labels = LABELS;
     panel.generate = ({ kind }) => panelCode(api, kind, options());
-    panel.credits = "Drawings by Senshu Jerseys (MIT). Every jersey is drawn for this package.";
     function draw() {
       const o = options();
       $("stage").innerHTML = renderJersey(o);
@@ -98,41 +75,56 @@
       for (const group of document.querySelectorAll("[data-choice]")) for (const button of group.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.value === state[group.dataset.choice]));
       document.body.dataset.ready = "true";
     }
-    const rows = Object.entries(CHOICES).map(([key, one]) => {
+    const rows = () => Object.entries(CHOICES).map(([key, one]) => {
       const row = document.createElement("div");
-      row.className = "row";
-      const label = document.createElement("b");
-      label.textContent = one.label;
+      row.className = "fam-row";
+      const label = document.createElement("span");
+      label.className = "fam-label";
+      label.textContent = say(one.label);
       const chips = document.createElement("div");
-      chips.className = "chips";
+      chips.className = "fam-seg";
       chips.dataset.choice = key;
       chips.setAttribute("role", "group");
-      chips.setAttribute("aria-label", one.label);
+      chips.setAttribute("aria-label", say(one.label));
       for (const value of one.values) {
         const button = document.createElement("button");
         button.type = "button";
         button.dataset.value = value;
         if (one.swatch) {
-          button.className = "swatch";
-          button.title = value;
-          button.setAttribute("aria-label", value);
+          const paletteName = lang() === "ja" ? say(`palette_${value}`) : value;
+          button.className = "palette";
+          button.title = paletteName;
+          button.setAttribute("aria-label", paletteName);
           button.innerHTML = PALETTES[value].map((colour) => `<i style="background:${colour}"></i>`).join("");
-        } else button.textContent = one.name ? one.name(value) : value;
+        } else button.textContent = one.name(value);
         button.addEventListener("click", () => { state[key] = value; draw(); });
         chips.append(button);
       }
       row.append(label, chips);
       return row;
     });
-    const fields = document.createElement("div");
-    fields.className = "fields";
-    for (const [key, label, extra] of [["number", "Number", 'inputmode="numeric" maxlength="2"'], ["name", "Name", 'maxlength="14"']]) {
-      const wrap = document.createElement("label");
-      wrap.innerHTML = `<span>${label}</span><input id="f-${key}" data-testid="${key}" ${extra} value="${state[key]}" />`;
-      wrap.querySelector("input").addEventListener("input", (event) => { state[key] = event.target.value; draw(); });
-      fields.append(wrap);
+    function fields() {
+      const row = document.createElement("div");
+      row.className = "fields";
+      for (const [key, word, extra] of [["number", "number", 'inputmode="numeric" maxlength="2"'], ["name", "nameField", 'maxlength="14"']]) {
+        const wrap = document.createElement("label");
+        wrap.innerHTML = `<span>${say(word)}</span><input class="fam-field" id="f-${key}" data-testid="${key}" ${extra} />`;
+        const input = wrap.querySelector("input");
+        input.value = state[key];
+        input.addEventListener("input", () => { state[key] = input.value; draw(); });
+        row.append(wrap);
+      }
+      return row;
     }
-    $("controls").replaceChildren(...rows, fields);
+    /** The controls and the panel's words, in the header's language. */
+    function words() {
+      $("controls").replaceChildren(...rows(), fields());
+      panel.labels = lang() === "ja" ? { ...LABELS, data: say("tabData") } : LABELS;
+      panel.credits = say("builderPanelCredit");
+      panel.setAttribute("docs-href", lang() === "ja" ? "docs/ja/index.html" : "docs/");
+    }
+    window.addEventListener("senshu-language", () => { words(); draw(); });
+    words();
     draw();
   </script>
 </body>

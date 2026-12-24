@@ -10,7 +10,7 @@ import { clamp, fillView, oneAtATime, paced, viewSize } from "./judogiView.js";
 import { createAddressState } from "./kazoku-ui/address-state/index.js";
 import "./kazoku-ui/view-controls/define.js";
 import { GARMENTS } from "./uniformsList.js";
-import { WORDS } from "./words.js";
+import { beltPresetJa, WORDS } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
 const bar = $("uni-bar");
@@ -68,7 +68,7 @@ const beltRowMode = () => (state.show === "folded" ? "folded" : "belt");
 const garmentOf = (id) => GARMENTS.find((g) => g.id === id);
 const beltName = (id) => {
   const preset = beltPreset(id);
-  if (preset !== undefined) return preset.label;
+  if (preset !== undefined) return lang() === "ja" ? beltPresetJa(preset) : preset.label;
   return lang() === "ja" ? JUDOGI_BELT_LABELS[id].ja : JUDOGI_BELT_LABELS[id].en;
 };
 

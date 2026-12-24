@@ -6,7 +6,7 @@ import { transformSync } from "esbuild";
 
 import { WORDS } from "../demo/words.js";
 import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
-import { pageCreditsHtml, pageHeadHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
 const id = "senshu-jerseys";
 const NOTICE = "https://github.com/johnmorrisdotca/senshu-jerseys/blob/main/NOTICE.md";
@@ -60,10 +60,7 @@ export function renderBuilder() {
     en: { name: "Senshu Jerseys", what: "Build a jersey and copy the code", description: "Choose the cut, the pattern, the colours, the number and the name, see the jersey, and copy the code that puts it in a page: a custom element, a frame, a module, an SVG or a data address." },
     ja: { name: "選手 Senshu Jerseys", what: "ユニフォーム作成とコードのコピー", description: "形、柄、色、背番号、名前を選んでユニフォームを作成し、ウェブページに組み込むコードをコピーできます。" },
   };
-  return readFileSync(new URL("../demo/builder.html", import.meta.url), "utf8")
-    .replace("<!--frame:head-->", pageHeadHtml(texts))
-    .replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true }))
-    .replace("<!--frame:credits-->", pageCreditsHtml(CREDITS, { href: NOTICE }));
+  return withFamily(readFileSync(new URL("../demo/builder.html", import.meta.url), "utf8"), texts);
 }
 
 /** demo/embed.html, the frame a page puts in an iframe. */
