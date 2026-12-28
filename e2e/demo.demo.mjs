@@ -435,7 +435,7 @@ test("the element applies live yaw, autoplay and speed changes", async ({ page }
 });
 
 test("a preset sets the colours and the cut, and the wall lists every preset, filters them and tries one", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#wall");
   const count = page.locator('[data-testid="wall-count"]');
   await expect(count).toContainText("presets");
   const total = await page.locator("#wallgrid li").count();
@@ -463,7 +463,7 @@ test("a preset sets the colours and the cut, and the wall lists every preset, fi
 });
 
 test("the officials section lists every referee, filters by sport and tries one, and the wall has an Officials filter", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#officials");
   const cards = page.locator('[data-testid="officials"] li');
   await expect(cards.first()).toBeAttached();
   const total = await cards.count();
@@ -483,6 +483,7 @@ test("the officials section lists every referee, filters by sport and tries one,
   await expect(page.locator("#stage svg")).toBeVisible();
   expect(await page.locator("#stage").innerHTML()).not.toContain('fill="#f58220"');
   // The wall's own filter.
+  await page.evaluate(() => { location.hash = "#wall"; });
   await page.locator('[data-testid="chip-officials"]').click();
   await expect(page).toHaveURL(/wl=officials/);
   expect(await page.locator("#wallgrid li:not([hidden])").count()).toBe(total);
@@ -504,7 +505,7 @@ test("the controls take the officials' parts: armbands, a pocket, a badge spot a
 });
 
 test("the hall of rafters, the matchup, the lineup and the caps draw", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#teams");
   await expect.poll(() => page.locator('[data-testid="rafters"] svg').count()).toBeGreaterThanOrEqual(14);
   await expect.poll(() => page.locator('[data-testid="titles"] svg').count()).toBeGreaterThanOrEqual(4);
   await expect(page.locator('[data-testid="m-out"] svg')).toBeVisible();
@@ -521,7 +522,7 @@ test("the hall of rafters, the matchup, the lineup and the caps draw", async ({ 
 
 test("the copy tabs show the code for the jersey, and copy it", async ({ page, context, browserName }) => {
   if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/?cut=hockey&number=9");
+  await page.goto("/?cut=hockey&number=9#embed");
   const panel = page.locator("#embed-panel");
   const code = panel.locator('[part="code"]');
   await expect(code).toContainText("<senshu-jersey");
@@ -557,15 +558,19 @@ test("in Japanese the words change, and nothing scrolls sideways", async ({ page
 
 test("44 pixels is the least a control gives a finger", async ({ page, hasTouch }) => {
   test.skip(!hasTouch, "a mouse is given smaller controls");
-  test.setTimeout(60_000);
+  test.setTimeout(120_000);
   await page.goto("/?turn=0");
-  await expect(page.locator('[data-testid="chip-mlb"]')).toBeVisible();
-  const controls = await page.locator("#controls button:not([hidden]), #controls select:not([hidden]), #controls input:not([hidden]), #background, #turnbar button, #turnbar input, #viewbar button, #cmp, #wallbar button, #wallbar select, #wallbar input, #officials-sports button, #teams select, #teams button, #embed button").all();
-  expect(controls.length).toBeGreaterThan(40);
-  for (const control of controls) {
-    if (!(await control.isVisible())) continue;
-    const box = await control.boundingBox();
-    expect(box.height, await control.evaluate((n) => n.outerHTML.slice(0, 90))).toBeGreaterThanOrEqual(43.5);
+  await expect(page.locator("#controls button").first()).toBeVisible();
+  const controls = "#controls button:not([hidden]), #controls select:not([hidden]), #controls input:not([hidden]), #background, #turnbar button, #turnbar input, #viewbar button, #cmp, #wallbar button, #wallbar select, #wallbar input, #officials-sports button, #teams select, #teams button, #embed button";
+  expect(await page.locator(controls).count()).toBeGreaterThan(40);
+  // Each control is measured on the tab that shows it.
+  for (const hash of ["#try", "#wall", "#officials", "#teams", "#embed"]) {
+    await page.evaluate((to) => { location.hash = to; }, hash);
+    await expect(page.locator(hash)).toBeVisible();
+    const small = await page.locator(controls).evaluateAll((nodes) => nodes
+      .filter((node) => node.checkVisibility({ visibilityProperty: true }) && node.getBoundingClientRect().width > 0 && node.getBoundingClientRect().height < 43.5)
+      .map((node) => node.outerHTML.slice(0, 90)));
+    expect(small, hash).toEqual([]);
   }
 });
 
@@ -726,7 +731,7 @@ test("the chest controls put a captain's letter and a flag on either breast, and
 test("the twelve national styles are on a sheet, home or away, and a tap puts one on the stage to be personalised", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
+  await page.goto("/#styles");
   const grid = page.locator("#styles-grid");
   await expect(grid.locator("li")).toHaveCount(12);
   await expect(grid.locator("li svg").first()).toBeVisible();
@@ -744,7 +749,7 @@ test("the twelve national styles are on a sheet, home or away, and a tap puts on
   await expect(page.locator("#stage svg title")).toContainText("number 19");
   expect(await noSideways(page)).toBe(true);
   // In Japanese the names are Japanese.
-  await page.goto("/?lang=ja");
+  await page.goto("/?lang=ja#styles");
   await expect(page.locator("#styles-grid li").first()).toContainText("カナダ");
   expect(await noSideways(page)).toBe(true);
   expect(errors).toEqual([]);
@@ -753,7 +758,7 @@ test("the twelve national styles are on a sheet, home or away, and a tap puts on
 test("the national layouts: every country in eight layouts, one at a time, and a tap puts it on the stage", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
+  await page.goto("/#national");
   const grid = page.locator("#national-grid");
   await expect(page.locator("#national-layouts button")).toHaveCount(8);
   await expect(grid.locator("li")).toHaveCount(12);
@@ -768,7 +773,7 @@ test("the national layouts: every country in eight layouts, one at a time, and a
   expect(await noSideways(page)).toBe(true);
   await page.goto("/?national=canada:diagonal&view=back");
   await expect(page.locator("#stage svg")).toBeVisible();
-  await page.goto("/?lang=ja");
+  await page.goto("/?lang=ja#national");
   await expect(page.locator("#national-layouts button").first()).toBeVisible();
   expect(await noSideways(page)).toBe(true);
   expect(errors).toEqual([]);
@@ -785,6 +790,7 @@ test("the fit: a control makes the shirt a women's cut, a preset keeps it, and e
   await expect.poll(() => page.locator("#stage svg").first().innerHTML()).not.toBe(flat);
   await page.locator('[data-testid="preset"]').selectOption({ index: 1 });
   await expect(page).toHaveURL(/fit=womens/);
+  await page.evaluate(() => { location.hash = "#fits"; });
   await expect(page.locator("#fit-grid li")).toHaveCount(7);
   await expect(page.locator("#fit-grid li svg")).toHaveCount(14);
   await page.getByTestId("fit-soccer-womens").click();
@@ -793,14 +799,14 @@ test("the fit: a control makes the shirt a women's cut, a preset keeps it, and e
   expect(await noSideways(page)).toBe(true);
   await page.goto("/?fit=womens&vol=1&yaw=90");
   await expect(page.locator("#stage svg")).toBeVisible();
-  await page.goto("/?lang=ja");
+  await page.goto("/?lang=ja#fits");
   await expect(page.locator("#fit-grid li").first()).toBeVisible();
   expect(await noSideways(page)).toBe(true);
   expect(errors).toEqual([]);
 });
 
 test("the officials section shows the caps, and a number on a striped referee goes on both sleeves", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#officials");
   await expect(page.locator("#official-caps figure")).toHaveCount(5);
   await expect(page.locator("#official-caps figure svg").first()).toBeVisible();
   expect(await noSideways(page)).toBe(true);

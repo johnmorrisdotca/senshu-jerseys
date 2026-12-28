@@ -15,7 +15,7 @@ for (const lang of ["en", "ja"]) {
       test.setTimeout(240_000);
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
-      await page.goto(`${path}?lang=${lang}`);
+      await page.goto(`${path}?lang=${lang}#gi`);
       const row = page.locator('[data-testid="gi-row"]');
       await row.scrollIntoViewIfNeeded();
       await expect(row.locator(".gi-group")).toHaveCount(3);
@@ -45,7 +45,7 @@ for (const lang of ["en", "ja"]) {
 }
 
 test("a tile on the home page opens that garment on the Uniforms page, with its controls", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#gi");
   const tile = page.locator('[data-testid="gi-dobok-itf-dan5"]');
   await tile.scrollIntoViewIfNeeded();
   await tile.click();

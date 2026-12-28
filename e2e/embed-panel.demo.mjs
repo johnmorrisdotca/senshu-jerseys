@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 const PANEL = "#embed-panel";
 
 test("the index panel keeps the five ways with a note each, Turnable, Copy and Download, and adds the frameworks, a size, the picture, the links and the credit", async ({ page }) => {
-  await page.goto("/?cut=hockey&number=9");
+  await page.goto("/?cut=hockey&number=9#embed");
   const panel = page.locator(PANEL);
   await expect(panel.locator('[role="tab"]')).toHaveText(["HTML", "ES module", "React", "Vue", "Angular", "Svelte", "iframe", "SVG", "Data URI"]);
   await expect(panel.locator('[part="size-button"]')).toHaveText(["160", "200", "320", "480"]);
@@ -40,7 +40,7 @@ test("the index panel keeps the five ways with a note each, Turnable, Copy and D
 });
 
 test("Turnable adds turnable to the tag, the frame and the framework tabs, and Download shows on the SVG tab only", async ({ page }) => {
-  await page.goto("/?cut=hockey&number=9");
+  await page.goto("/?cut=hockey&number=9#embed");
   const panel = page.locator(PANEL);
   const code = panel.locator('[part="code"]');
   const turnable = page.locator("#embed-turnable");
@@ -61,7 +61,7 @@ test("Turnable adds turnable to the tag, the frame and the framework tabs, and D
 });
 
 test("a size is in the code when it is not the drawing's own 200, and the address keeps it", async ({ page }) => {
-  await page.goto("/?cut=hockey&number=9");
+  await page.goto("/?cut=hockey&number=9#embed");
   const panel = page.locator(PANEL);
   await expect(panel.locator('[part="code"]')).not.toContainText('size="');
   await panel.locator('[part="size-button"]', { hasText: "320" }).click();

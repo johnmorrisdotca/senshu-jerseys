@@ -362,7 +362,7 @@ test.describe("on a 5K screen", () => {
 
 test("the home page's row of gi is drawn on one WebGL context, one picture at a time, and nothing runs after", async ({ page }) => {
   test.setTimeout(240_000);
-  await page.goto("/");
+  await page.goto("/#gi");
   await page.locator('[data-testid="gi-row"]').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelectorAll("#gi-row .gi-tile[data-ready='1']").length >= 21, null, { timeout: 120_000 });
   await settle(page, 600);

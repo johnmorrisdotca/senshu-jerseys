@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { transformSync } from "esbuild";
 
 import { WORDS } from "../demo/words.js";
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
 const id = "senshu-jerseys";
@@ -17,13 +17,21 @@ const CREDITS = {
 
 /** A page's text with the family's blocks put in where its comments say. The page's words (both languages) are the table in demo/words.js. */
 function withFamily(html, texts, credits = CREDITS) {
+  const title = pageTitle(texts.en, "en");
+  const head = familyHead({ id, title, description: texts.en.description })
+    .replace("<title>", `<title data-text-en="${title}" data-text-ja="${pageTitle(texts.ja, "ja")}">`);
+  const links = [
+    ...(credits === CREDITS ? [{ href: "index.html", say: "navTry" }] : []),
+    { href: "docs/index.html", say: "pageDocs" },
+    { href: "api.html", say: "pageApi" },
+  ];
   return html
-    .replace("<!--family:head-->", familyHead({ id, title: pageTitle(texts.en, "en"), description: texts.en.description }))
-    .replace("<!--family:header-->", familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }))
+    .replace("<!--family:head-->", head)
+    .replace("<!--family:header-->", familyHeader({ id, links }))
     .replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true }))
-    .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
     .replace("<!--frame:credits-->", pageCreditsHtml(credits, { href: NOTICE }))
-    .replace("<!--family:footer-->", familyFooter({ id }))
+    .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
+    .replace("<!--family:footer-->", familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: NOTICE }))
     .replace(
       /<!--family:scripts ([\w.-]+)-->/,
       (_, script) => `<script>${FAMILY_SCRIPT}</script>\n<script>window.senshuLanguage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)}, onChange: function (lang) { window.dispatchEvent(new CustomEvent("senshu-language", { detail: lang })); } });</script>\n<script>(function () { var link = document.querySelector('header [data-say="pageDocs"]'); var set = function (lang) { link.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html"); }; set(window.senshuLanguage.lang); window.addEventListener("senshu-language", function (event) { set(event.detail); }); })();</script>\n<script type="module">import "./kazoku-ui/language-picker/define.js"; import "./kazoku-ui/theme-switch/define.js"; import "./kazoku-ui/menu/define.js"; import "./kazoku-ui/page-frame/define.js";</script>${script === "none" ? "" : `\n<script type="module" src="${script}"></script>`}`,
@@ -32,10 +40,14 @@ function withFamily(html, texts, credits = CREDITS) {
 
 /** demo/index.html, the playground. */
 export function renderIndex() {
-  return withFamily(readFileSync(new URL("../demo/index.html", import.meta.url), "utf8"), {
+  const html = withFamily(readFileSync(new URL("../demo/index.html", import.meta.url), "utf8"), {
     en: { name: "Senshu Jerseys 選手", what: "Sports jerseys as SVG", description: "Jerseys, sweaters, kits, caps, helmets and retired-number banners as SVG strings, front and back, with optional 2.5D turning and a custom element. Zero dependencies." },
     ja: { name: "選手 Senshu Jerseys", what: "スポーツユニフォームのSVG", description: "ユニフォーム、キャップ、ヘルメット、永久欠番バナーの表と裏をSVGで描画します。2.5Dの回転表示とカスタム要素にも対応し、依存関係はありません。" },
   }, { en: WORDS.en.credits, ja: WORDS.ja.credits });
+  return withFamilyTabs(html, {
+    id, docs: "docs/index.html", api: "api.html",
+    own: [{ id: "gallery", en: "Gallery", ja: "ギャラリー" }],
+  });
 }
 
 /** demo/judogi.html, the judogi designer. */

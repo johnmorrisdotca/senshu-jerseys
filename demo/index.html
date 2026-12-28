@@ -11,7 +11,8 @@
 <body>
 <main>
   <!--family:header-->
-  <!--frame:header-->
+  <!--family:tabs-->
+  <!--tab:browse-->
 
   <section class="more" id="try" aria-labelledby="try-h">
     <h2 id="try-h" data-say="tryTitle"></h2>
@@ -56,17 +57,26 @@
     </div>
   </section>
 
-  <nav class="jump" id="jump" aria-label="Sections" data-say-label="navLabel">
-    <a href="#try" data-say="navTry"></a><a href="#styles" data-say="navStyles"></a><a href="#gi" data-say="navGi"></a><a href="#wall" data-say="navWall"></a><a href="#officials" data-say="navOfficials"></a><a href="#rafters" data-say="navRafters"></a><a href="#titles" data-say="navTitles"></a><a href="#teams" data-say="navTeams"></a><a href="#caps" data-say="navCaps"></a><a href="#embed" data-say="navEmbed"></a>
-  </nav>
-
+  <!--tab:gallery-->
+  <div class="fam-actions" id="gallery-choices" role="group" data-say-label="navLabel">
+    <button type="button" class="fam-chip" data-gallery="gi" data-say="navGi" aria-pressed="true"></button>
+    <button type="button" class="fam-chip" data-gallery="styles" data-say="navStyles" aria-pressed="false"></button>
+    <button type="button" class="fam-chip" data-gallery="fits" data-say="fitsTitle" aria-pressed="false"></button>
+    <button type="button" class="fam-chip" data-gallery="national" data-say="nationalTitle" aria-pressed="false"></button>
+    <button type="button" class="fam-chip" data-gallery="wall" data-say="navWall" aria-pressed="false"></button>
+    <button type="button" class="fam-chip" data-gallery="officials" data-say="navOfficials" aria-pressed="false"></button>
+    <button type="button" class="fam-chip" data-gallery="rafters" data-say="navRafters" aria-pressed="false"></button>
+    <button type="button" class="fam-chip" data-gallery="titles" data-say="navTitles" aria-pressed="false"></button>
+    <button type="button" class="fam-chip" data-gallery="teams" data-say="navTeams" aria-pressed="false"></button>
+    <button type="button" class="fam-chip" data-gallery="caps" data-say="navCaps" aria-pressed="false"></button>
+  </div>
   <section class="more" id="gi" aria-labelledby="gi-h">
     <h2 id="gi-h" data-say="giTitle"></h2>
     <p data-say="giIntro"></p>
     <div id="gi-row" data-testid="gi-row"></div>
   </section>
 
-  <section class="more" id="styles" aria-labelledby="styles-h">
+  <section class="more" id="styles" hidden aria-labelledby="styles-h">
     <h2 id="styles-h" data-say="stylesTitle"></h2>
     <p data-say="stylesText"></p>
     <div class="wallbar"><span class="fam-seg" id="styles-way" role="group" data-say-label="stylesWay" aria-label="Home or away">
@@ -76,20 +86,20 @@
     <ul class="wallgrid" id="styles-grid" data-testid="styles"></ul>
   </section>
 
-  <section class="more" id="fits" aria-labelledby="fits-h">
+  <section class="more" id="fits" hidden aria-labelledby="fits-h">
     <h2 id="fits-h" data-say="fitsTitle"></h2>
     <p data-say="fitsText"></p>
     <ul class="wallgrid fitgrid" id="fit-grid" data-testid="fits"></ul>
   </section>
 
-  <section class="more" id="national" aria-labelledby="national-h">
+  <section class="more" id="national" hidden aria-labelledby="national-h">
     <h2 id="national-h" data-say="nationalTitle"></h2>
     <p data-say="nationalText"></p>
     <div class="chips" id="national-layouts" role="group" data-say-label="nationalLayouts" aria-label="Layout" data-testid="national-layouts"></div>
     <ul class="wallgrid" id="national-grid" data-testid="national"></ul>
   </section>
 
-  <section class="more" id="wall" aria-labelledby="wall-h">
+  <section class="more" id="wall" hidden aria-labelledby="wall-h">
     <h2 id="wall-h" data-say="wallTitle"></h2>
     <p data-say="wallText"></p>
     <div class="wallbar" id="wallbar"></div>
@@ -98,7 +108,7 @@
     <p class="wallmore"><button type="button" class="fam-button" id="wall-more" data-testid="wall-more" hidden></button></p>
   </section>
 
-  <section class="more" id="officials" aria-labelledby="officials-h">
+  <section class="more" id="officials" hidden aria-labelledby="officials-h">
     <h2 id="officials-h" data-say="officialsTitle"></h2>
     <p data-say="officialsText"></p>
     <div class="chips" id="officials-sports" role="group" data-testid="officials-sports"></div>
@@ -108,19 +118,19 @@
     <div class="capsrow" id="official-caps" data-testid="official-caps"></div>
   </section>
 
-  <section class="more" id="rafters" aria-labelledby="rafters-h">
+  <section class="more" id="rafters" hidden aria-labelledby="rafters-h">
     <h2 id="rafters-h" data-say="raftersTitle"></h2>
     <p data-say="raftersText"></p>
     <div class="rafters" id="rafters-grid" data-testid="rafters"></div>
   </section>
 
-  <section class="more" id="titles" aria-labelledby="titles-h">
+  <section class="more" id="titles" hidden aria-labelledby="titles-h">
     <h2 id="titles-h" data-say="titlesTitle"></h2>
     <p data-say="titlesText"></p>
     <div class="rafters" id="titles-grid" data-testid="titles"></div>
   </section>
 
-  <section class="more" id="teams" aria-labelledby="teams-h">
+  <section class="more" id="teams" hidden aria-labelledby="teams-h">
     <h2 id="teams-h" data-say="teamsTitle"></h2>
     <p data-say="teamsText"></p>
     <div class="fam-panels builders">
@@ -142,12 +152,13 @@
     </div>
   </section>
 
-  <section class="more" id="caps" aria-labelledby="caps-h">
+  <section class="more" id="caps" hidden aria-labelledby="caps-h">
     <h2 id="caps-h" data-say="capsTitle"></h2>
     <p data-say="capsText"></p>
     <div class="capsrow" id="caps-grid" data-testid="caps"></div>
   </section>
 
+  <!--tab:use-->
   <section class="more" id="embed" aria-labelledby="embed-h">
     <h2 id="embed-h" data-say="embedTitle"></h2>
     <p data-say="embedText"></p>
@@ -162,9 +173,9 @@
   </section>
 
   <div class="credits">
-    <!--frame:credits-->
     <p class="fam-fine"><a href="https://github.com/johnmorrisdotca/senshu-jerseys/blob/main/docs/presets.md" data-say="presetsLink"></a> · <a href="judogi.html" data-say="navJudogi"></a></p>
   </div>
+  <!--/family:tabs-->
   <!--family:unreviewed-->
   <!--family:footer-->
 </main>

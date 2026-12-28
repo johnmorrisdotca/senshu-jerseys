@@ -1,9 +1,7 @@
 /* Senshu's own part of the demo: the controls, the stage, the wall, the banners and the code. family.css is the shared look. */
 kazoku-page-header, kazoku-page-credits { --kazoku-ink: var(--ink); --kazoku-surface: var(--surface); --kazoku-line: var(--rule); --kazoku-accent: var(--felt); }
-.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
-.jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); text-decoration: none; font-size: .9rem; font-weight: 600; }
-.jump a:hover { border-color: var(--ink); }
-.fam-fine { color: var(--muted); font-size: .8rem; margin: 0; }
+#gallery > section[hidden] { display: none; }
+#gallery-choices { margin-bottom: 18px; }
 /* The jersey and its turn controls stay in view while the options scroll past: on a phone the pinned stage sits on top and the panel runs under it; on a desk the panel is on the left and the stage stays on the right. */
 .try { display: flex; flex-direction: column; overflow: clip; }
 .stagebox { display: contents; }
@@ -29,8 +27,8 @@ kazoku-page-header, kazoku-page-credits { --kazoku-ink: var(--ink); --kazoku-sur
 .swatch { width: 44px; height: 44px; padding: 2px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); cursor: pointer; }
 .swatch.unset { opacity: .45; }
 .stage { display: grid; justify-items: center; align-items: center; min-height: 0; padding: 6px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 4%, var(--surface)); overflow-x: auto; outline-offset: 3px; }
-.stage svg { display: block; max-width: 100%; max-height: 24vh; height: auto; }
-@media (min-width: 900px) { .stage { min-height: 340px; padding: 10px; } .stage svg { max-height: none; } }
+.stage svg { display: block; max-width: min(100%, 21svh); max-height: 21svh; height: auto; }
+@media (min-width: 900px) { .stage { min-height: clamp(240px, calc(100svh - 545px), 340px); padding: 10px; } .stage svg { max-width: 100%; max-height: none; } }
 .stage:focus-visible { outline: 2px solid var(--ink); }
 .viewbtns { display: flex; flex-wrap: wrap; gap: 6px; }
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -89,21 +87,6 @@ input.fam-field { height: 44px; }
 .wallmore { margin: 10px 0 0; text-align: center; }
 .controls .sep { border: 0; border-top: 1px solid var(--rule); margin: 8px 0 2px; width: 100%; }
 .builders .fam-panel { align-content: start; }
-/* The header keeps the same rows in both languages: the links beside the title on a wide window, in a row of their own on a narrow one, and room for the longer words. */
-header .intro { flex: 1 1 0; min-height: 6.75rem; }
-header .name a { white-space: nowrap; }
-@media (max-width: 999px) { header .intro { flex-basis: 100%; min-height: 5.25rem; } }
-@media (max-width: 799px) { header .intro { min-height: 7rem; } }
-@media (max-width: 429px) { header .intro { min-height: 8rem; } }
-@media (max-width: 480px) { header nav a { padding: 0 2px; } }
-/* On a phone the page opens on the turning jersey and its controls: a shorter header, and the sentence under "Try it" is left for the desk. */
-@media (max-width: 899px) {
-  main { padding-top: 12px; }
-  header { margin-bottom: 6px; gap: 4px 12px; }
-  header nav { gap: 6px clamp(4px, 5vw - 14px, 8px); }
-  #try-h { margin: 6px 0 6px; }
-  #try > p { display: none; }
-}
 @media (max-width: 899px) { .stagepin .viewbar, .stagepin .viewbar .viewbtns { gap: 4px; } .stagepin .viewbar .fam-button { padding-inline: 9px; font-size: .8rem; } }
 /* The builder: the choices beside the jersey on a desk, above it on a phone. */
 .builder { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
@@ -121,3 +104,5 @@ header .name a { white-space: nowrap; }
 /* The narrowest phones: the Japanese links stay in one row, and the words get the room of the longer language. */
 @media (max-width: 359px) { header nav { gap: 6px 2px; } header nav a { padding: 0; min-width: 24px; font-size: .8rem; } }
 @media (max-width: 339px) { header .intro { min-height: 9.5rem; } }
+/* On a phone the page opens on the turning jersey and its controls: the sentence under "Try it" is left for the desk. */
+@media (max-width: 899px) { #try-h { margin: 6px 0; } #try > p { display: none; } }

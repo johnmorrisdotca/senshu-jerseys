@@ -23,11 +23,11 @@ test("it lists every package of the family, in order, each with its Japanese nam
   assert.ok(template.FAMILY.some((one) => one.id === id));
 });
 
-test("this package is on npm: the header has the npm pill and the footer the install line", () => {
+test("this package is on npm: the header has the npm pill and the footer links to it", () => {
   assert.ok(!template.FAMILY_NOT_ON_NPM.includes(id));
   assert.ok(template.familyHeader({ id }).includes(`https://www.npmjs.com/package/@johnmorrisdotca/${id}`));
-  assert.ok(template.familyFooter({ id }).includes(`npm install @johnmorrisdotca/${id}`));
-  assert.ok(!template.familyFooter({ id }).includes("Not on npm yet"));
+  assert.ok(template.familyFooter({ id, creditsHref: "NOTICE.md" }).includes(`https://www.npmjs.com/package/@johnmorrisdotca/${id}`));
+  assert.ok(!template.familyFooter({ id, creditsHref: "NOTICE.md" }).includes("Not on npm yet"));
 });
 
 test("the demo page is made with the family's header and footer", () => {
@@ -39,7 +39,7 @@ test("the demo page is made with the family's header and footer", () => {
 
 test("each rendered page has a title and credits, and the full pages link home", async () => {
   const pages = (await import(new URL("../scripts/page.mjs", import.meta.url).href)) as Record<string, () => string>;
-  for (const name of ["renderIndex", "renderJudogi", "renderUniforms", "renderBuilder", "renderEmbed"]) {
+  for (const name of ["renderJudogi", "renderUniforms", "renderBuilder", "renderEmbed"]) {
     const html = pages[name]!();
     const embed = name === "renderEmbed";
     assert.deepEqual(pageProblems(html, { embed }), [], name);
@@ -47,6 +47,11 @@ test("each rendered page has a title and credits, and the full pages link home",
     assert.match(html, /<kazoku-page-credits[^>]*credits-ja="[^"]+"[^>]*href="[^"]*\/NOTICE\.md"/, name);
     if (!embed) assert.match(html, /<kazoku-page-header[^>]*what-ja="[^"]+"[^>]*home="index\.html"/, name);
   }
+  // The front page is in tabs: the family's header and footer say what it is and credit its drawings.
+  const front = pages["renderIndex"]!();
+  assert.match(front, /<title[^>]*>[^<]*\S[^<]*<\/title>/);
+  assert.match(front, /role="tablist"/);
+  assert.match(front, /<footer[\s\S]*\/NOTICE\.md/);
 });
 
 test("the README's family is the block the shared writer makes, under a heading of its own, naming every package once", () => {
