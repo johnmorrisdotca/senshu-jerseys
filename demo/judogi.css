@@ -90,3 +90,5 @@ kazoku-view-controls { --kazoku-ink: var(--ink); --kazoku-surface: var(--surface
 .judo-fontnote:empty { display: none; }
 .judo-fontnote[data-error="1"] { color: var(--bad); }
 .judo-fontbox .fam-button { min-height: 48px; }
+/* On a phone the page opens on the garment and its controls: the sentence under the heading is left for the desk. */
+@media (max-width: 599px) { #judo-h { margin-top: 0; } [data-say="judoIntro"] { display: none; } main { padding-top: 12px; } header { margin-bottom: 6px; } }

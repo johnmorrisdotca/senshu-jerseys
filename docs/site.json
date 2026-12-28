@@ -1,4 +1,9 @@
 {
+  "credits": {
+    "en": "Every drawing is made for this package. The team presets reproduce colours and stripe patterns only, with no logos or crests (see Presets).",
+    "ja": "すべての図はこのパッケージのために描いたものです。チームのプリセットは色と縞の柄だけを再現し、ロゴや紋章は描いていません（プリセットの説明を参照）。",
+    "href": "https://github.com/johnmorrisdotca/senshu-jerseys/blob/main/NOTICE.md"
+  },
   "job": "Sports jerseys and judogi as SVG for JavaScript",
   "pitch": {
     "en": "Sports jerseys, sweaters, kits, caps, helmets, retired-number banners and judogi as SVG strings, front and back, in stripes, hoops, halves and pinstripes, with numbers and names drawn as vectors and optional turning.",

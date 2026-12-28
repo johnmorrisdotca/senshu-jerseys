@@ -51,6 +51,32 @@ function syncUrl() {
   address.setMany(next);
 }
 
+// Each gallery choice keeps its own controls and the older section addresses still work.
+const galleryChoices = [...$("gallery-choices").querySelectorAll("button")];
+function showGallery(key) {
+  for (const choice of galleryChoices) {
+    const active = choice.dataset.gallery === key;
+    choice.setAttribute("aria-pressed", String(active));
+    $(choice.dataset.gallery).hidden = !active;
+  }
+}
+function openTry() {
+  $("tab-browse").click();
+  $("try").scrollIntoView();
+}
+function restoreSection() {
+  const key = location.hash.slice(1);
+  if (galleryChoices.some((choice) => choice.dataset.gallery === key)) {
+    showGallery(key);
+    $("tab-gallery").click();
+  } else if (key === "try" || key === "embed") {
+    $(key === "try" ? "tab-browse" : "tab-use").click();
+  }
+}
+for (const choice of galleryChoices) choice.addEventListener("click", () => showGallery(choice.dataset.gallery));
+window.addEventListener("hashchange", restoreSection);
+restoreSection();
+
 // ----- Small builders.
 const el = (tag, props = {}, ...kids) => {
   const n = document.createElement(tag);
@@ -647,7 +673,7 @@ function buildWall() {
   const frag = document.createDocumentFragment();
   for (const p of PRESETS) {
     const li = el("li", { "data-id": p.id, "data-league": p.league });
-    const b = el("button", { type: "button", class: "wcard", "data-testid": "wcard", title: say("tryThis"), onclick: () => { applyPreset(p.id); location.hash = "#try"; $("try").scrollIntoView(); } },
+    const b = el("button", { type: "button", class: "wcard", "data-testid": "wcard", title: say("tryThis"), onclick: () => { applyPreset(p.id); openTry(); } },
       el("span", { class: "wsvg" }),
       el("span", { class: "wname", text: lang() === "ja" ? p.ja : p.team }),
       el("span", { class: "wyears", text: `${p.years} · ${wayName(p.way)}` }));
@@ -693,7 +719,7 @@ function buildStyles() {
   grid.replaceChildren();
   for (const p of list) {
     const name = lang() === "ja" ? p.ja : p.team;
-    const open = el("button", { type: "button", class: "fam-button", "data-testid": `style-${p.id.slice(6).replace(/-2026-(home|away)$/, "")}`, text: say("tryThis"), onclick: () => { applyPreset(p.id); $("try").scrollIntoView({ block: "start" }); } });
+    const open = el("button", { type: "button", class: "fam-button", "data-testid": `style-${p.id.slice(6).replace(/-2026-(home|away)$/, "")}`, text: say("tryThis"), onclick: () => { applyPreset(p.id); openTry(); } });
     const li = el("li", { "data-id": p.id }, el("div", { class: "wsvg", role: "img", "aria-label": name }), el("strong", { text: name }), open);
     li.querySelector(".wsvg").innerHTML = renderJersey({ ...p.options, number: 19, size: 120, language: lang() });
     grid.append(li);
@@ -710,7 +736,7 @@ function buildNational() {
   for (const p of presetsApi.PRESETS.filter((q) => q.league === "style" && q.way === ui.sw)) {
     const id = p.id.slice(6).replace(/-2026-(home|away)$/, "");
     const name = lang() === "ja" ? p.ja : p.team;
-    const open = el("button", { type: "button", class: "fam-button", "data-testid": `national-${id}`, text: say("tryThis"), onclick: () => { applyPreset(p.id); attrs.national = `${id}:${ui.nl}`; render(); $("try").scrollIntoView({ block: "start" }); } });
+    const open = el("button", { type: "button", class: "fam-button", "data-testid": `national-${id}`, text: say("tryThis"), onclick: () => { applyPreset(p.id); attrs.national = `${id}:${ui.nl}`; render(); openTry(); } });
     const li = el("li", { "data-id": p.id }, el("div", { class: "wsvg", role: "img", "aria-label": `${name}, ${say(`nl_${ui.nl}`)}` }), el("strong", { text: name }), open);
     li.querySelector(".wsvg").innerHTML = renderJersey({ ...p.options, national: `${id}:${ui.nl}`, number: 19, size: 120, language: lang() });
     grid.append(li);
@@ -724,7 +750,7 @@ function buildFits() {
   for (const cut of CUT_IDS) {
     const li = el("li", { "data-cut": cut });
     for (const fit of FIT_IDS) {
-      const open = el("button", { type: "button", class: "fam-button", "data-testid": `fit-${cut}-${fit}`, text: say(`fit_${fit}`), onclick: () => { attrs.cut = cut; attrs.fit = fit; delete attrs.sleeve; delete attrs.collar; ui.preset = ""; render(); $("try").scrollIntoView({ block: "start" }); } });
+      const open = el("button", { type: "button", class: "fam-button", "data-testid": `fit-${cut}-${fit}`, text: say(`fit_${fit}`), onclick: () => { attrs.cut = cut; attrs.fit = fit; delete attrs.sleeve; delete attrs.collar; ui.preset = ""; render(); openTry(); } });
       const box = el("div", { class: "wsvg", role: "img", "aria-label": `${say(`cutShort_${cut}`)}, ${say(`fit_${fit}`)}` });
       box.innerHTML = renderJersey({ ...base, cut, fit, size: 120 });
       li.append(el("div", { class: "fit" }, box, open));
@@ -783,7 +809,7 @@ function buildOfficials() {
   list.forEach((p, i) => {
     const li = el("li", { "data-id": p.id, "data-sport": sportOf(p.id) });
     const svg = renderJersey({ ...p.options, view: "both", number: 4 + ((i * 11) % 90), name: MADE_UP[i % MADE_UP.length], size: 104, look: "cloth", title: `${p.team}, ${p.years}, ${wayName(p.way)}` });
-    const b = el("button", { type: "button", class: "wcard ocard", "data-testid": "ocard", title: say("tryThis"), onclick: () => { applyPreset(p.id); location.hash = "#try"; $("try").scrollIntoView(); } },
+    const b = el("button", { type: "button", class: "wcard ocard", "data-testid": "ocard", title: say("tryThis"), onclick: () => { applyPreset(p.id); openTry(); } },
       el("span", { class: "osvg" }),
       el("span", { class: "wname", text: lang() === "ja" ? p.ja : p.team }),
       el("span", { class: "wyears", text: `${p.years} · ${wayName(p.way)}` }));

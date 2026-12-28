@@ -6,8 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-28
+
 - The builder page has the family's header, footer and look, and both languages.
 - With Japanese chosen, the demo now says the kinds of uniform, the real belts and their systems, the backgrounds and the embed page in Japanese.
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1.
 
 ## [1.3.0] - 2026-12-23
 
