@@ -24,6 +24,8 @@ export function jerseyOptions(call) {
   }
   if (options.name !== undefined) {
     options.name = options.name.trim().slice(0, 14);
+    // A name from a link can cross the field limit halfway through a character.
+    if (!options.name.isWellFormed()) options.name = options.name.slice(0, -1);
     if (!options.name) delete options.name;
   }
   return options;
@@ -32,8 +34,10 @@ export function jerseyOptions(call) {
 // Braces in a name or title must stay text in a framework template.
 function snippet(kind, spec) {
   const attrs = attrText(spec.attrs);
-  const escaped = attrs.replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("{", "&#123;").replaceAll("}", "&#125;");
-  return embedSnippet(kind, spec).replace(attrs, () => escaped);
+  // Angular writes the tag inside a template literal.
+  const written = kind === "angular" ? attrs.replace(/\\|`|\$\{/g, "\\$&") : attrs;
+  const escaped = written.replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("{", "&#123;").replaceAll("}", "&#125;");
+  return embedSnippet(kind, spec).replace(written, () => escaped);
 }
 
 export const builder = familyEmbedBuilder({

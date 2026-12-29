@@ -55,25 +55,26 @@ test("changing an option rewrites the code, and the preview follows it", async (
     const group = groups.nth(at);
     // Which button of the group is pressed, by its place: a locator for "the pressed one" would find the new one after the press.
     const wasPlace = await group.locator("button").evaluateAll((buttons) => buttons.findIndex((button) => button.getAttribute("aria-pressed") === "true"));
-    const was = wasPlace < 0 ? null : await group.locator("button").nth(wasPlace).getAttribute("data-value");
     // The button itself is pressed, not found again by its value: a choice such as "none" may carry no value at all.
     const target = group.locator('button[aria-pressed="false"]').last();
     const value = await target.getAttribute("data-value");
     const previewBefore = await preview(page);
     await target.click();
-    if ((await code(page)) !== before) changed = { group, was, wasPlace, value, previewBefore };
+    if ((await code(page)) !== before) changed = { group, wasPlace, value, previewBefore };
   }
   expect(changed, "pressing a choice changes the code").not.toBeNull();
+  expect(await preview(page)).not.toBe(changed.previewBefore);
   // A choice with a value is written as that value, and the address carries it too, so a copied link opens the same page.
   if (changed.value) {
     expect(await code(page)).toContain(changed.value);
     await expect.poll(() => page.url()).toContain(`=${encodeURIComponent(changed.value).replaceAll("%20", "+")}`);
   }
 
-  // The way back: pressing what was pressed returns the code to what it said.
+  // Restoring the choice should restore both the code and the drawing.
   if (changed.wasPlace >= 0) {
     await changed.group.locator("button").nth(changed.wasPlace).click();
     expect(await code(page)).toBe(before);
+    expect(await preview(page)).toBe(changed.previewBefore);
   }
   expect(errors).toEqual([]);
 });
@@ -83,13 +84,26 @@ test("every format the page offers writes code for the same choices", async ({ p
   await serve(page);
   await page.goto("http://builder.test/builder.html?lang=en");
   await expect(page.locator("#bld-code")).not.toHaveText("");
+  await page.locator('[data-option="cut"] button[data-value="handball"]').click();
   const tabs = page.locator("#bld-formats [data-format]");
-  const seen = new Set();
-  for (let at = 0; at < (await tabs.count()); at += 1) {
-    await tabs.nth(at).click();
+  const formats = [
+    ["element", /^<script type="module".*element-define\.js/, 'cut="handball"'],
+    ["module", /renderJersey\(\{/, '"cut": "handball"'],
+    ["react", /useEffect/, 'cut="handball"'],
+    ["vue", /onMounted/, 'cut="handball"'],
+    ["angular", /@Component\(/, 'cut="handball"'],
+    ["svelte", /onMount\(/, 'cut="handball"'],
+    ["iframe", /^<iframe\s/, "cut=handball"],
+    ["svg", /^<svg\s/, "Handball shirt"],
+    ["data", /^data:image\/svg\+xml;charset=utf-8,/, "Handball%20shirt"],
+    ["html", /^<!doctype html>/, 'cut="handball"'],
+    ["url", /^https:\/\/.*\/embed\.html\?/, "cut=handball"],
+  ];
+  await expect(tabs).toHaveCount(formats.length);
+  for (const [format, syntax, choice] of formats) {
+    await page.locator(`#bld-formats [data-format="${format}"]`).click();
     const written = await code(page);
-    expect(written.length).toBeGreaterThan(0);
-    seen.add(written);
+    expect(written, format).toMatch(syntax);
+    expect(written, format).toContain(choice);
   }
-  expect(seen.size).toBeGreaterThan(1);
 });

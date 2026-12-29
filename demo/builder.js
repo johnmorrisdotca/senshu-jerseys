@@ -32,6 +32,11 @@ const palettes = builder.options.find((option) => option.id === "colors");
 const colors = palettes.choices.find((value) => palettes.choiceLabels.en[value] === query.get("palette"));
 const start = { cut: "hockey", pattern: "stripes", view: "both", number: "9", name: "Beaumont", colors: colors ?? palettes.choices[0] };
 
+// The builder writes the address on input, before the preview runs.
+byId("bld-groups").addEventListener("input", ({ target }) => {
+  if (target.type === "text" && !target.value.isWellFormed()) target.value = target.value.toWellFormed();
+}, true);
+
 builder.mount({
   words: WORDS,
   language: ({ onChange }) => {
@@ -50,7 +55,7 @@ builder.mount({
     byId("opt-number").maxLength = 2;
     byId("opt-name").maxLength = 14;
     byId("opt-front-text").maxLength = 14;
-    const palette = options.colors ?? ["#1f3a8a", "#f4f0e4", options.trim ?? "#f4f0e4"];
+    const palette = settings.colors?.split(",") ?? ["#1f3a8a", "#f4f0e4", options.trim ?? "#f4f0e4"];
     for (const [index, key] of ["body", "trim", "accent"].entries()) {
       const input = byId(`opt-${key}`);
       input.defaultValue = palette[index];
