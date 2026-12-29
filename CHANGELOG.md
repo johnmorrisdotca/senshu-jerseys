@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- The jersey builder adds custom colours, trim, lettering and kit choices. Copy a link to reopen the same design and code tab.
+
 ## [1.3.1] - 2026-12-28
 
 - The builder page has the family's header, footer and look, and both languages.

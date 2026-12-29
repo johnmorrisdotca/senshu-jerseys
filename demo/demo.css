@@ -88,19 +88,29 @@ input.fam-field { height: 44px; }
 .controls .sep { border: 0; border-top: 1px solid var(--rule); margin: 8px 0 2px; width: 100%; }
 .builders .fam-panel { align-content: start; }
 @media (max-width: 899px) { .stagepin .viewbar, .stagepin .viewbar .viewbtns { gap: 4px; } .stagepin .viewbar .fam-button { padding-inline: 9px; font-size: .8rem; } }
-/* The builder: the choices beside the jersey on a desk, above it on a phone. */
-.builder { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.builder .stage { min-height: 260px; margin: 12px; }
-.builder .stage svg { max-height: none; }
-.builder kazoku-embed-panel { display: block; padding: 0 12px; }
-.builder-links { padding: 0 12px 12px; }
-.fam-seg button.palette { display: inline-flex; gap: 0; padding: 0; width: 64px; overflow: hidden; }
-.palette i { flex: 1; align-self: stretch; }
-.fields { display: flex; gap: 8px; }
-.fields label { display: grid; gap: 2px; font-size: .8rem; color: var(--muted); flex: 1; }
-.fields input { width: 100%; }
-.controls .fields input.fam-field { width: 100%; }
-@media (min-width: 900px) { .builder { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); } }
+.builder { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 12px; }
+.builder > .fam-panel { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
+.builder h3, .builder-links { margin: 0; }
+.builder .stage svg { max-width: 100%; max-height: 32svh; }
+.builder [hidden], .builder summary, .builder .fam-fine:empty { display: none; }
+.builder .family-bld-group { padding: 0; }
+.family-bld-options, .family-bld-colours { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.family-bld-colours { grid-column: 1 / -1; }
+.family-bld-option { display: grid; gap: 4px; min-width: 0; align-content: start; }
+.family-bld-option:is([data-option="cut"], [data-option="pattern"], [data-option="colors"], [data-option="collar"]) { grid-column: 1 / -1; }
+.family-bld-number { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 8px; }
+.family-bld-colour { display: flex; gap: 8px; }
+.family-bld-colour input { width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+.builder-code { grid-column: 1 / -1; }
+.builder-code .fam-tabs { flex-wrap: wrap; }
+.builder-code .fam-tabs button { flex: 1 0 auto; padding-inline: 10px; }
+.builder-source { overflow: auto; max-height: 20rem; padding: 12px; background: var(--tray); border-radius: 8px; }
+.builder-source pre { margin: 0; }
+@media (min-width: 900px) {
+  .builder { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .builder-preview { position: sticky; top: 8px; }
+  .builder .stage svg { max-height: 56svh; }
+}
 /* The narrowest phones: the Japanese links stay in one row, and the words get the room of the longer language. */
 @media (max-width: 359px) { header nav { gap: 6px 2px; } header nav a { padding: 0; min-width: 24px; font-size: .8rem; } }
 @media (max-width: 339px) { header .intro { min-height: 9.5rem; } }
