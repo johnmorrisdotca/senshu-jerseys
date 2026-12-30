@@ -23,6 +23,7 @@ description: すべての関数とオプションと、スタイルごとの色�
 | `findPresets`, `presetTags`, `presetTagCounts`, `TAGS` (from `/presets`) | 種類、チーム、年代でのプリセット検索、1件の種類、種類ごとの数、種類の一覧：[種類からユニフォームを探す](../../tags.ja.md)。 |
 | `embedCode`, `EMBED_KINDS`, `SITE`, `CDN` | ジャージをページに置くためのコード。要素、iframe、モジュール、SVG、データアドレス。 |
 | `OPTION_ATTRIBUTES`, `attributesFromOptions`, `optionsFromAttributes`, `jerseyToParams`, `jerseyFromParams` | オプションを、属性やクエリとして扱います。 |
+| `JERSEY_OPTIONS`, `JERSEY_OPTION_GROUPS`, `JERSEY_OPTIONS_LEFT_OUT` | ビルダーの設定項目、分類、表示しない項目とその理由です。 |
 | `CUT_IDS`, `CUTS`, `COLLAR_IDS`, `SLEEVE_IDS`, `BADGE_IDS`, `PATTERN_IDS`, `TEXT_ANGLE_IDS`, `YOKE_IDS`, `CLOSURE_IDS`, `VIEW_IDS`, `LOOK_IDS`, `ARCH_IDS`, `PATCH_IDS`, `CHEST_KINDS`, `LANGUAGE_IDS` | オプションに使える値の一覧と、各形の寸法。 |
 | `CUT_NAMES`, `PATTERN_NAMES` | 英語、日本語、フランス語の名前。 |
 | `NATIONAL_COUNTRIES`, `NATIONAL_LAYOUTS`, `NATIONAL_DIRECTIONS`, `NATIONAL_NAMES` | 12の国、8つの国別の配置、斜めの名前が流れる向き（`down`、`up`）、各国が胸に置く言葉：[国別の配置](../../national.md)。 |

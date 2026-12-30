@@ -50,6 +50,7 @@ export type { ArchId, BadgeId, Bands, ChestBadge, ChestKind, ClosureId, JerseyOp
 export { NATIONAL_COUNTRIES, NATIONAL_DIRECTIONS, NATIONAL_LAYOUTS, NATIONAL_NAMES } from "./national.ts";
 export type { NationalCountry, NationalLayout, NationalOptions } from "./national.ts";
 export { CUT_NAMES, PATTERN_NAMES } from "./names.ts";
+export { JERSEY_OPTION_GROUPS, JERSEY_OPTIONS, JERSEY_OPTIONS_LEFT_OUT } from "./jerseyOptions.ts";
 export { contrast, readColour } from "./colour.ts";
 export { JERSEY_HEIGHT, JERSEY_WIDTH, jerseyBox } from "./jersey.ts";
 export type { JerseyBox } from "./jersey.ts";

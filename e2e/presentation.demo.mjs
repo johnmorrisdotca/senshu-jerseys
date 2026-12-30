@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const views = [
   { name: "Jersey playground", path: "/", ready: "#stage svg", snapshot: "playground.png" },
-  { name: "Jersey builder", path: "/builder.html", ready: 'body[data-ready="true"] #stage svg', snapshot: "builder.png" },
+  { name: "Jersey builder", path: "/builder.html", ready: 'html[data-ready="true"] #bld-stage svg', snapshot: "builder.png" },
   { name: "Judogi designer", path: "/judogi.html", ready: "#judo-stage canvas", snapshot: "judogi.png" },
   { name: "Uniforms gallery", path: "/uniforms.html", ready: "#uni-stage canvas", snapshot: "uniforms.png" },
   { name: "Jersey embed", path: "/embed.html", ready: '#frame[data-ready="true"] svg' },

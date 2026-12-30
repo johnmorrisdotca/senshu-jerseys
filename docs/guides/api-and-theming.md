@@ -23,6 +23,7 @@ description: Every function and option, and how the styles take colours.
 | `findPresets`, `presetTags`, `presetTagCounts`, `TAGS` (from `/presets`) | Presets by kind, team or years, the kinds of one, how many there are of each, and the kinds themselves: [find a uniform by kind](../tags.md). |
 | `embedCode`, `EMBED_KINDS`, `SITE`, `CDN` | The text that puts a jersey in a page: element, iframe, module, SVG or data address. |
 | `OPTION_ATTRIBUTES`, `attributesFromOptions`, `optionsFromAttributes`, `jerseyToParams`, `jerseyFromParams` | Options as attributes and as a query. |
+| `JERSEY_OPTIONS`, `JERSEY_OPTION_GROUPS`, `JERSEY_OPTIONS_LEFT_OUT` | The builder's controls, their sections and the reasons for leaving out some options. |
 | `CUT_IDS`, `CUTS`, `COLLAR_IDS`, `SLEEVE_IDS`, `BADGE_IDS`, `PATTERN_IDS`, `TEXT_ANGLE_IDS`, `YOKE_IDS`, `CLOSURE_IDS`, `VIEW_IDS`, `LOOK_IDS`, `ARCH_IDS`, `PATCH_IDS`, `CHEST_KINDS`, `LANGUAGE_IDS` | The lists of what an option may be, and each cut's measures. |
 | `CUT_NAMES`, `PATTERN_NAMES` | English, Japanese and French names. |
 | `NATIONAL_COUNTRIES`, `NATIONAL_LAYOUTS`, `NATIONAL_DIRECTIONS`, `NATIONAL_NAMES` | The twelve countries, the eight national layouts, the way the diagonal's name runs (`down`, `up`), and the words each country sets on the chest: [national layouts](../national.md). |

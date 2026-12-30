@@ -12,120 +12,47 @@
   <p><a href="./" data-say="builderBack">← The demo</a></p>
   <h2 data-say="builderHeading">Build a jersey, copy the code</h2>
   <p data-say="builderLede">Choose what you want and the jersey is drawn here by the package. The code under it puts the same jersey in a page.</p>
-  <section class="fam-panels builder">
-    <div class="fam-panel controls" id="controls" data-testid="controls"></div>
-    <div class="fam-panel">
-      <div class="stage" id="stage" data-testid="stage"></div>
-      <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size no-preview docs-href="docs/"></kazoku-embed-panel>
-      <p class="builder-links"><a href="https://github.com/johnmorrisdotca/senshu-jerseys/blob/main/docs/guides/getting-started.md" data-say="builderStart">Getting started</a> · <a href="https://github.com/johnmorrisdotca/senshu-jerseys/blob/main/docs/guides/architecture.md" data-say="builderArchitecture">Architecture</a> · <a href="./judogi.html" data-say="builderJudogi">The judogi designer</a> · <a href="./uniforms.html" data-say="uniformsTitle">Uniforms</a></p>
+  <section class="builder">
+    <div class="fam-panel builder-preview">
+      <h3 data-say="previewTitle">Preview</h3>
+      <div class="stage" id="bld-stage"></div>
+      <p id="bld-note" class="fam-fine" aria-live="polite"></p>
+      <div class="fam-actions">
+        <button class="fam-button" id="bld-link" type="button" data-say="copyLink">Copy a link to this setup</button>
+        <button class="fam-button" id="bld-reset" type="button" data-say="startAgain">Start again</button>
+      </div>
+      <p id="bld-copied" class="fam-fine" aria-live="polite"></p>
     </div>
+    <div class="fam-panel">
+      <div id="bld-makers" hidden></div>
+      <p id="bld-maker-says" hidden></p>
+      <!-- biome-ignore lint/a11y/useSemanticElements: A row of section buttons, not a form fieldset. -->
+      <div class="fam-seg" id="builder-sections" role="group" data-say-label="builderSections" aria-label="Jersey options"></div>
+      <div id="bld-groups"></div>
+    </div>
+    <section class="fam-panel builder-code" aria-labelledby="bld-code-title">
+      <h3 id="bld-code-title" data-say="codeTitle">The code</h3>
+      <div class="fam-tabs" role="tablist" id="bld-formats" aria-labelledby="bld-code-title"></div>
+      <div id="bld-panel" role="tabpanel">
+        <div class="builder-source">
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll long embed code. -->
+          <pre tabindex="0"><code id="bld-code"></code></pre>
+        </div>
+        <div class="fam-actions">
+          <button type="button" class="fam-button" data-primary="true" id="bld-copy" data-say="copy">Copy code</button>
+          <a id="builder-open" href="embed.html" data-say="builderOpen">Open the embed page</a>
+          <a id="builder-docs" href="docs/" data-say="pageDocs">Docs</a>
+        </div>
+        <p id="bld-code-copied" class="fam-fine" aria-live="polite"></p>
+      </div>
+      <p class="fam-fine" data-say="builderPanelCredit"></p>
+      <p class="builder-links"><a href="https://github.com/johnmorrisdotca/senshu-jerseys/blob/main/docs/guides/getting-started.md" data-say="builderStart">Getting started</a> · <a href="https://github.com/johnmorrisdotca/senshu-jerseys/blob/main/docs/guides/architecture.md" data-say="builderArchitecture">Architecture</a> · <a href="./judogi.html" data-say="builderJudogi">The judogi designer</a> · <a href="./uniforms.html" data-say="uniformsTitle">Uniforms</a></p>
+    </section>
   </section>
   <!--family:unreviewed-->
   <!--frame:credits-->
   <!--family:footer-->
 </main>
-<!--family:scripts none-->
-  <script type="module">
-    // The builder: the cut, the pattern, the colours, the look and the view are rows of buttons, the number and the name two fields; the jersey is drawn by the package's own build beside this
-    // page, and the code under it is what `embedCode` writes for the same options. Nothing is sent or stored.
-    import { CUT_IDS, CUT_NAMES, LOOK_IDS, PATTERN_IDS, PATTERN_NAMES, VIEW_IDS, attributesFromOptions, embedCode, jerseyToParams, renderJersey } from "./dist/index.js";
-    import { WORDS } from "./words.js";
-    import "./kazoku-ui/embed-panel/define.js";
-    import "./kazoku-ui/page-frame/define.js";
-    import { embedSnippet } from "./kazoku-ui/embed-panel/index.js";
-    import { KINDS, LABELS, panelCode } from "./embedPanel.js";
-
-    const PALETTES = {
-      "Red and navy": ["#af1e2d", "#ffffff", "#192168"],
-      "Blue and white": ["#1f3a8a", "#f4f0e4", "#d52b1e"],
-      "Green and gold": ["#0b6e4f", "#e8b900", "#f4f0e4"],
-      "Black and orange": ["#14181c", "#f58220", "#ffffff"],
-      "Sky and white": ["#6cace4", "#ffffff", "#1c2c5b"],
-    };
-    const CHOICES = {
-      cut: { label: "cut", values: CUT_IDS, name: (id) => CUT_NAMES[id][lang()], default: "hockey" },
-      pattern: { label: "pattern", values: PATTERN_IDS, name: (id) => PATTERN_NAMES[id][lang()], default: "stripes" },
-      palette: { label: "colours", values: Object.keys(PALETTES), swatch: true, default: "Red and navy" },
-      look: { label: "look", values: LOOK_IDS, name: (id) => (lang() === "ja" ? say(`look_${id}`) : id), default: "cloth" },
-      view: { label: "view", values: VIEW_IDS, name: (id) => (lang() === "ja" ? say(`view_${id}`) : id), default: "both" },
-    };
-    const state = Object.fromEntries(Object.entries(CHOICES).map(([key, one]) => [key, one.default]));
-    state.number = "9";
-    state.name = "Beaumont";
-    const query = new URLSearchParams(location.search);
-    for (const [key, one] of Object.entries(CHOICES)) if (one.values.includes(query.get(key))) state[key] = query.get(key);
-    const $ = (id) => document.getElementById(id);
-    const lang = () => (document.documentElement.lang === "ja" ? "ja" : "en");
-    const say = (key) => WORDS[lang()][key] ?? key;
-    const options = () => {
-      const out = { cut: state.cut, colors: PALETTES[state.palette], pattern: state.pattern, look: state.look, view: state.view };
-      if (/^\d{1,2}$/.test(state.number)) out.number = Number(state.number);
-      if (state.name.trim() !== "") out.name = state.name.trim().slice(0, 14);
-      return out;
-    };
-    const api = { embedSnippet, embedCode, attributesFromOptions };
-    const panel = $("embed-panel");
-    panel.kinds = KINDS;
-    panel.generate = ({ kind }) => panelCode(api, kind, options());
-    function draw() {
-      const o = options();
-      $("stage").innerHTML = renderJersey(o);
-      panel.openHref = `embed.html?${jerseyToParams(o).toString()}`;
-      panel.update();
-      for (const group of document.querySelectorAll("[data-choice]")) for (const button of group.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.value === state[group.dataset.choice]));
-      document.body.dataset.ready = "true";
-    }
-    const rows = () => Object.entries(CHOICES).map(([key, one]) => {
-      const row = document.createElement("div");
-      row.className = "fam-row";
-      const label = document.createElement("span");
-      label.className = "fam-label";
-      label.textContent = say(one.label);
-      const chips = document.createElement("div");
-      chips.className = "fam-seg";
-      chips.dataset.choice = key;
-      chips.setAttribute("role", "group");
-      chips.setAttribute("aria-label", say(one.label));
-      for (const value of one.values) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.dataset.value = value;
-        if (one.swatch) {
-          const paletteName = lang() === "ja" ? say(`palette_${value}`) : value;
-          button.className = "palette";
-          button.title = paletteName;
-          button.setAttribute("aria-label", paletteName);
-          button.innerHTML = PALETTES[value].map((colour) => `<i style="background:${colour}"></i>`).join("");
-        } else button.textContent = one.name(value);
-        button.addEventListener("click", () => { state[key] = value; draw(); });
-        chips.append(button);
-      }
-      row.append(label, chips);
-      return row;
-    });
-    function fields() {
-      const row = document.createElement("div");
-      row.className = "fields";
-      for (const [key, word, extra] of [["number", "number", 'inputmode="numeric" maxlength="2"'], ["name", "nameField", 'maxlength="14"']]) {
-        const wrap = document.createElement("label");
-        wrap.innerHTML = `<span>${say(word)}</span><input class="fam-field" id="f-${key}" data-testid="${key}" ${extra} />`;
-        const input = wrap.querySelector("input");
-        input.value = state[key];
-        input.addEventListener("input", () => { state[key] = input.value; draw(); });
-        row.append(wrap);
-      }
-      return row;
-    }
-    /** The controls and the panel's words, in the header's language. */
-    function words() {
-      $("controls").replaceChildren(...rows(), fields());
-      panel.labels = lang() === "ja" ? { ...LABELS, data: say("tabData") } : LABELS;
-      panel.credits = say("builderPanelCredit");
-      panel.setAttribute("docs-href", lang() === "ja" ? "docs/ja/index.html" : "docs/");
-    }
-    window.addEventListener("senshu-language", () => { words(); draw(); });
-    words();
-    draw();
-  </script>
+<!--family:scripts builder.js-->
 </body>
 </html>

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { transformSync } from "esbuild";
 
 import { WORDS } from "../demo/words.js";
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_EMBED_BUILDER_WORDS, FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
 const id = "senshu-jerseys";
@@ -16,7 +16,7 @@ const CREDITS = {
 };
 
 /** A page's text with the family's blocks put in where its comments say. The page's words (both languages) are the table in demo/words.js. */
-function withFamily(html, texts, credits = CREDITS) {
+function withFamily(html, texts, credits = CREDITS, words = WORDS) {
   const title = pageTitle(texts.en, "en");
   const head = familyHead({ id, title, description: texts.en.description })
     .replace("<title>", `<title data-text-en="${title}" data-text-ja="${pageTitle(texts.ja, "ja")}">`);
@@ -34,7 +34,7 @@ function withFamily(html, texts, credits = CREDITS) {
     .replace("<!--family:footer-->", familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: NOTICE }))
     .replace(
       /<!--family:scripts ([\w.-]+)-->/,
-      (_, script) => `<script>${FAMILY_SCRIPT}</script>\n<script>window.senshuLanguage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)}, onChange: function (lang) { window.dispatchEvent(new CustomEvent("senshu-language", { detail: lang })); } });</script>\n<script>(function () { var link = document.querySelector('header [data-say="pageDocs"]'); var set = function (lang) { link.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html"); }; set(window.senshuLanguage.lang); window.addEventListener("senshu-language", function (event) { set(event.detail); }); })();</script>\n<script type="module">import "./kazoku-ui/language-picker/define.js"; import "./kazoku-ui/theme-switch/define.js"; import "./kazoku-ui/menu/define.js"; import "./kazoku-ui/page-frame/define.js";</script>${script === "none" ? "" : `\n<script type="module" src="${script}"></script>`}`,
+      (_, script) => `<script>${FAMILY_SCRIPT}</script>\n<script>window.senshuLanguage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(words)}, onChange: function (lang) { window.dispatchEvent(new CustomEvent("senshu-language", { detail: lang })); } });</script>\n<script>(function () { var link = document.querySelector('header [data-say="pageDocs"]'); var set = function (lang) { link.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html"); }; set(window.senshuLanguage.lang); window.addEventListener("senshu-language", function (event) { set(event.detail); }); })();</script>\n<script type="module">import "./kazoku-ui/language-picker/define.js"; import "./kazoku-ui/theme-switch/define.js"; import "./kazoku-ui/menu/define.js"; import "./kazoku-ui/page-frame/define.js";</script>${script === "none" ? "" : `\n<script type="module" src="${script}"></script>`}`,
     );
 }
 
@@ -72,7 +72,11 @@ export function renderBuilder() {
     en: { name: "Senshu Jerseys", what: "Build a jersey and copy the code", description: "Choose the cut, the pattern, the colours, the number and the name, see the jersey, and copy the code that puts it in a page: a custom element, a frame, a module, an SVG or a data address." },
     ja: { name: "選手 Senshu Jerseys", what: "ユニフォーム作成とコードのコピー", description: "形、柄、色、背番号、名前を選んでユニフォームを作成し、ウェブページに組み込むコードをコピーできます。" },
   };
-  return withFamily(readFileSync(new URL("../demo/builder.html", import.meta.url), "utf8"), texts);
+  const words = {
+    en: { ...FAMILY_EMBED_BUILDER_WORDS.en, ...WORDS.en },
+    ja: { ...FAMILY_EMBED_BUILDER_WORDS.ja, ...WORDS.ja },
+  };
+  return withFamily(readFileSync(new URL("../demo/builder.html", import.meta.url), "utf8"), texts, CREDITS, words);
 }
 
 /** demo/embed.html, the frame a page puts in an iframe. */

@@ -70,7 +70,8 @@ The same row is on the [home page](https://johnmorrisdotca.github.io/senshu-jers
 - **Presets**: more than fifteen hundred eras of the NHL (more than four hundred, with its defunct teams), MLB, the NBA, the NFL, the CFL, soccer clubs and nations, rugby, and national hockey teams, as colours and stripes only.
 - **Officials**: referees, linesmen and umpires of hockey, basketball, football, soccer, baseball, rugby and lacrosse, with armbands, a chest pocket, a plain badge spot, zip and long-point collars, and a few historic looks ([docs/officials.md](../officials.md)).
 - **Turning** (`./turn`): drag, arrow keys, Home and Space, or an automatic turn that waits for you, in either direction (`direction: "clockwise"` or `"counterclockwise"`).
-- **A custom element** (`./element`) and an **embed page** for sites that cannot run script. The demo's "Put it in your page" and the builder (the family's `<kazoku-embed-panel>`) write the code for HTML, an ES module, React, Vue, Angular, Svelte, an iframe, the SVG and a data URI, with the size, Turnable, the drawing beside the code, Open the embed page and Read the docs.
+- **A custom element** (`./element`) and an **embed page** for sites that cannot run script. The demo's "Put it in your page" offers nine formats, with a choice of size and turning.
+- **[Build a jersey](https://johnmorrisdotca.github.io/senshu-jerseys/builder.html)** and copy a link to the design. Choose the cut, colours, trim, lettering and kit. The builder writes the custom element, a full HTML page, an ES module, React, Vue, Angular, Svelte, an iframe, the frame address, the SVG and a data URI.
 - English, Japanese and French labels. TypeScript types. No dependencies.
 
 ### What's in it

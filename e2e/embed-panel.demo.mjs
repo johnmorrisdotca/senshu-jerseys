@@ -1,4 +1,4 @@
-// "Put it in your page" is the family's <kazoku-embed-panel>, on the index page and on the builder. Nothing the old panels had is gone, and a test counts it: the five tabs (Element, Iframe, JavaScript, SVG,
+// "Put it in your page" is the family's <kazoku-embed-panel>, on the index page. Nothing the old panels had is gone, and a test counts it: the five tabs (Element, Iframe, JavaScript, SVG,
 // Data URI), a note for each, Turnable, Copy, Download SVG; and the panel adds React, Vue, Angular and Svelte, a size, the picture beside the code, the embed page, the docs and the credit.
 import { expect, test } from "@playwright/test";
 
@@ -69,15 +69,15 @@ test("a size is in the code when it is not the drawing's own 200, and the addres
   await expect(page).toHaveURL(/es=320/);
 });
 
-test("the builder keeps its five tabs and Copy, and adds the frameworks, the docs and the credit", async ({ page }) => {
+test("the builder keeps the embed formats, Copy, the docs and the credit", async ({ page }) => {
   await page.goto("/builder.html");
-  await page.waitForSelector('body[data-ready="true"]');
-  const panel = page.locator(PANEL);
-  await expect(panel.locator('[role="tab"]')).toHaveText(["HTML", "ES module", "React", "Vue", "Angular", "Svelte", "iframe", "SVG", "Data URI"]);
-  await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
-  await expect(panel.locator('[part="docs"]')).toHaveText("Read the docs");
-  await expect(panel.locator('[part="open"]')).toHaveText("Open the embed page");
-  await expect(panel.locator('[part="credits"]')).toContainText("Senshu Jerseys");
+  await expect(page.locator("#bld-formats [role=tab]")).toHaveText([
+    "Custom element", "ES module", "React 19", "Vue", "Angular", "Svelte", "iframe", "SVG", "Data URI", "Plain HTML", "iframe URL",
+  ]);
+  await expect(page.locator("#bld-copy")).toHaveText("Copy code");
+  await expect(page.locator("#builder-docs")).toHaveAttribute("href", "docs/");
+  await expect(page.locator("#builder-open")).toHaveText("Open the embed page");
+  await expect(page.locator('[data-say="builderPanelCredit"]')).toContainText("Senshu Jerseys");
 });
 
 test("the page stays still when it opens and when the language changes, whatever the panel draws", async ({ page }) => {
