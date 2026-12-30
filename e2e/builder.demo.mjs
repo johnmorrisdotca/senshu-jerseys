@@ -75,7 +75,7 @@ test("a shared link keeps the changes, cleared fields and selected format", asyn
   await page.goto("/builder.html");
   await page.goto(link);
   await expect(page.locator("#opt-name")).toHaveValue("");
-  await expect(page.locator('[data-format="svg"]')).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#bld-tab-svg")).toHaveAttribute("aria-selected", "true");
   expect(await code.textContent()).toBe(svg);
   expect(await page.locator("#bld-stage").innerHTML()).toBe(drawing);
   await page.locator("#bld-reset").click();
@@ -116,7 +116,7 @@ test("a shared name stays valid text when it ends in half a character", async ({
   await expect(page.locator("#bld-code")).toContainText('name="A\ufffd"');
   const link = page.url();
   expect(new URLSearchParams(new URL(link).hash.slice(1)).get("name")).toBe("A\ufffd");
-  await page.goto("/builder.html");
+  await page.goto("about:blank");
   await page.goto(link);
   await expect(name).toHaveValue("A\ufffd");
   await page.goto("/builder.html?name=ABCDEFGHIJKLM%F0%9F%8F%92");
