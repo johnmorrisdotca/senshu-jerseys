@@ -13,7 +13,7 @@ import { resolve } from "../src/options.ts";
 test("every jersey option has one row or a reason for leaving it out", () => {
   const source = readFileSync(new URL("../src/options.ts", import.meta.url), "utf8");
   const declaration = source.split("export interface JerseyOptions {")[1]!.split("\n}")[0]!;
-  const fields = [...declaration.matchAll(/^  (\w+)\??:/gm)].map((match) => match[1]!);
+  const fields = [...declaration.matchAll(/^ {2}(\w+)\??:/gm)].map((match) => match[1]!);
   const names: string[] = JERSEY_OPTIONS.map((row) => row.names.jersey);
   const elementOnly: string[] = [];
   for (const [key, reason] of Object.entries(JERSEY_OPTIONS_LEFT_OUT)) {
