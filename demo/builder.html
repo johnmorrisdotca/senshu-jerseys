@@ -26,6 +26,7 @@
     <div class="fam-panel">
       <div id="bld-makers" hidden></div>
       <p id="bld-maker-says" hidden></p>
+      <!-- biome-ignore lint/a11y/useSemanticElements: A row of section buttons, not a form fieldset. -->
       <div class="fam-seg" id="builder-sections" role="group" data-say-label="builderSections" aria-label="Jersey options"></div>
       <div id="bld-groups"></div>
     </div>
@@ -33,8 +34,9 @@
       <h3 id="bld-code-title" data-say="codeTitle">The code</h3>
       <div class="fam-tabs" role="tablist" id="bld-formats" aria-labelledby="bld-code-title"></div>
       <div id="bld-panel" role="tabpanel">
-        <div class="builder-source" tabindex="0" role="region" aria-labelledby="bld-code-title">
-          <pre><code id="bld-code"></code></pre>
+        <div class="builder-source">
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll long embed code. -->
+          <pre tabindex="0"><code id="bld-code"></code></pre>
         </div>
         <div class="fam-actions">
           <button type="button" class="fam-button" data-primary="true" id="bld-copy" data-say="copy">Copy code</button>
