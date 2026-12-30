@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-29
+
 - The jersey builder adds custom colours, trim, lettering and kit choices. Copy a link to reopen the same design and code tab. / ジャージを作るページに、好きな色の指定と、縁取り、文字、ユニフォーム一式の設定を追加しました。コピーしたリンクから、同じデザインとコードのタブをもう一度開けます。
 
 ## [1.3.1] - 2026-12-28
